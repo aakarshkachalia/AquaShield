@@ -17,3 +17,7 @@ build/
 # Project data / assets kept out of the repo
 data/raw/
 Screenshots/
+
+# Local scratch and marketing media (large / personal metadata)
+_tmp/
+Marketing/
