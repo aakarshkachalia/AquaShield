@@ -2784,6 +2784,9 @@
     "Certified by" : {
 
     },
+    "Certified for treated city water only" : {
+
+    },
     "Certified lab" : {
       "localizations" : {
         "es" : {
@@ -3135,6 +3138,15 @@
       }
     },
     "City water" : {
+
+    },
+    "Class A" : {
+
+    },
+    "Class B" : {
+
+    },
+    "Class B UV is only for water that's already safe" : {
 
     },
     "Clear checklist" : {
@@ -7654,6 +7666,9 @@
     "Only nicknames and risk flags are included, never symptoms." : {
 
     },
+    "Only NSF/ANSI 55 Class A counts for germs. Class B is for water that's already safe." : {
+
+    },
     "Only products certified for %@ at your levels. Sorted by coverage, then yearly cost." : {
 
     },
@@ -10791,6 +10806,9 @@
           }
         }
       }
+    },
+    "UV class" : {
+
     },
     "UV disinfection (NSF/ANSI 55)" : {
 

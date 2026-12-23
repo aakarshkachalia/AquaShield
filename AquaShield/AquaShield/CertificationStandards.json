@@ -42,8 +42,7 @@
       "id": "nsf55",
       "allowedTargets": [
         "bacteria",
-        "viruses",
-        "cysts"
+        "viruses"
       ],
       "source": {
         "sourceName": "NSF drinking water treatment standards",

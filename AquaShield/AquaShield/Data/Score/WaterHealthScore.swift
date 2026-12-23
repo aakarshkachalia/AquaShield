@@ -118,6 +118,10 @@ nonisolated enum FilterFlag: String, Sendable, Hashable {
     case showerChlorineOnly
     /// UV only affects germs.
     case uvMicrobesOnly
+    /// NSF/ANSI 55 Class B (or unknown class): supplemental UV for water that is already safe.
+    case uvClassBSupplemental
+    /// NSF/ANSI 244: certified for treated public water only, not well water.
+    case treatedWaterOnly
 
     var label: String {
         switch self {
@@ -128,6 +132,8 @@ nonisolated enum FilterFlag: String, Sendable, Hashable {
         case .notCovered: String(localized: "Not certified for this")
         case .showerChlorineOnly: String(localized: "Shower filters reduce chlorine only")
         case .uvMicrobesOnly: String(localized: "UV only treats germs")
+        case .uvClassBSupplemental: String(localized: "Class B UV is only for water that's already safe")
+        case .treatedWaterOnly: String(localized: "Certified for treated city water only")
         }
     }
 }
@@ -144,18 +150,35 @@ nonisolated struct FilterEffect: Sendable, Equatable {
 
 nonisolated enum FilterRules {
     /// What `filter` does to `target` at concentration `influent` (canonical units; nil for presence tests).
-    static func effect(of filter: InstalledFilter, on target: ClaimTarget, influent: Double?, at now: Date) -> FilterEffect {
+    /// `source` matters for germs: NSF/ANSI 244 is certified for already-treated public water only.
+    static func effect(of filter: InstalledFilter, on target: ClaimTarget, influent: Double?, at now: Date,
+                       source: WaterSource) -> FilterEffect {
         if filter.type == .uv && !target.isMicrobial { return .none(.uvMicrobesOnly) }
         if filter.type == .shower && target != .freeChlorine { return .none(.showerChlorineOnly) }
         if filter.isExpired(at: now) { return .none(.expired) }
         guard let product = filter.product, product.isCertified else { return .none(.uncertified) }
-        guard let claim = product.claims.first(where: { $0.target == target && $0.standard.allowedTargets.contains(target) })
-        else { return .none(.notCovered) }
+        let candidates = product.claims.filter { $0.target == target && $0.standard.allowedTargets.contains(target) }
+        guard let firstCandidate = candidates.first else { return .none(.notCovered) }
+        // Germ claims that don't apply here (NSF 55 Class B, NSF 244 on a well) are skipped, so another
+        // claim on the same product can still count.
+        guard let claim = candidates.first(where: { microbialRestriction($0, source: source) == nil }) else {
+            return .none(microbialRestriction(firstCandidate, source: source) ?? .notCovered)
+        }
         if !target.isMicrobial {
             guard let challenge = claim.influentChallengeConcentration else { return .none(.noChallengeLevel) }
             if let influent, influent > challenge { return .none(.aboveCertifiedLevel) }
         }
         return FilterEffect(reductionPercent: min(max(claim.reductionPercent, 0), 100), flag: nil, claim: claim)
+    }
+
+    /// Why a germ claim can't be used here, or nil if it can.
+    ///  - NSF/ANSI 55 Class B (or class not stated) is supplemental, for water that is already safe.
+    ///  - NSF/ANSI 244 is for treated public water; it never clears germs in a private well.
+    static func microbialRestriction(_ claim: CertificationClaim, source: WaterSource) -> FilterFlag? {
+        guard claim.target.isMicrobial else { return nil }
+        if claim.standard == .nsf55 && claim.nsf55Class != .classA { return .uvClassBSupplemental }
+        if claim.standard == .nsf244 && source != .publicWater { return .treatedWaterOnly }
+        return nil
     }
 
     /// Filters on the path to `tap`, in flow order: whole house first, then that tap's own.
@@ -315,7 +338,7 @@ extension WellHealthScore {
         // One reading per target: the most recent caller-supplied one wins (callers pass latest first).
         var seen: Set<ClaimTarget> = []
         for reading in readings where seen.insert(reading.target).inserted {
-            items.append(item(for: reading, path: path, isShower: isShower, now: now))
+            items.append(item(for: reading, path: path, isShower: isShower, source: source, now: now))
         }
 
         // Score.
@@ -366,7 +389,8 @@ extension WellHealthScore {
         return isShower ? targets.filter(\.mattersInShower) : targets
     }
 
-    nonisolated private static func item(for reading: Reading, path: [InstalledFilter], isShower: Bool, now: Date) -> TapItem {
+    nonisolated private static func item(for reading: Reading, path: [InstalledFilter], isShower: Bool,
+                                         source: WaterSource, now: Date) -> TapItem {
         let target = reading.target
         let limit = TargetLimit.limit(for: target)
         var flags: [FilterFlag] = []
@@ -377,9 +401,9 @@ extension WellHealthScore {
             var present = reading.present ?? false
             if present {
                 for filter in path {
-                    let effect = FilterRules.effect(of: filter, on: target, influent: nil, at: now)
+                    let effect = FilterRules.effect(of: filter, on: target, influent: nil, at: now, source: source)
                     if let flag = effect.flag { flags.append(flag) }
-                    if effect.reductionPercent >= 99.99 {
+                    if effect.reductionPercent >= target.requiredMicrobialReduction {
                         present = false
                         applied.append(filter.name)
                         break
@@ -406,7 +430,7 @@ extension WellHealthScore {
         // Filters, in order.
         var residual = reading.isNonDetect ? 0 : influent
         for filter in path where residual > 0 {
-            let effect = FilterRules.effect(of: filter, on: target, influent: residual, at: now)
+            let effect = FilterRules.effect(of: filter, on: target, influent: residual, at: now, source: source)
             if let flag = effect.flag {
                 // Only worth showing when the filter could have mattered.
                 if flag != .notCovered || filter.location != .wholeHouse { flags.append(flag) }

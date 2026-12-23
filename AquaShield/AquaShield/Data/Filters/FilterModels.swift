@@ -39,6 +39,13 @@ nonisolated enum ClaimTarget: String, Codable, CaseIterable, Sendable {
 
     var isMicrobial: Bool { self == .bacteria || self == .viruses || self == .cysts }
 
+    /// Reduction a certified microbial claim needs before the app treats this germ as removed: 4-log
+    /// (99.99%) for bacteria and viruses, 3-log (99.9%) for cysts (Giardia, Cryptosporidium), as in
+    /// NSF/ANSI 53/58 cyst reduction and the NSF P231 purifier protocol.
+    var requiredMicrobialReduction: Double {
+        self == .cysts ? 99.9 : 99.99
+    }
+
     /// Gases and volatile chemicals that also reach you as steam in the shower.
     var isVolatile: Bool { self == .radon || self == .vocs || self == .tthm }
 
@@ -100,7 +107,8 @@ nonisolated enum CertificationStandard: String, Codable, CaseIterable, Sendable 
         switch self {
         case .nsf42: [.freeChlorine, .chloramine, .iron, .manganese]
         case .nsf53: [.lead, .arsenic, .copper, .uranium, .pfoa, .pfos, .genx, .tthm, .vocs, .cysts, .radon]
-        case .nsf55: [.bacteria, .viruses, .cysts]
+        // Class A only (see NSF55Class); bacteria and viruses. Cyst credit comes from 53/58 cyst claims.
+        case .nsf55: [.bacteria, .viruses]
         case .nsf58: [.arsenic, .nitrate, .nitrite, .fluoride, .lead, .copper, .uranium, .pfoa, .pfos, .genx, .cysts]
         case .nsf62: [.arsenic, .nitrate, .nitrite, .fluoride, .lead, .copper, .uranium, .bacteria, .cysts]
         case .nsf177: [.freeChlorine]
@@ -125,6 +133,19 @@ nonisolated enum Certifier: String, Codable, CaseIterable, Sendable {
     }
 }
 
+/// NSF/ANSI 55 has two classes. Class A disinfects (40 mJ/cm²) and can make contaminated water safe to
+/// drink; Class B is supplemental, for water that is already safe, and never counts as treating germs.
+nonisolated enum NSF55Class: String, Codable, CaseIterable, Sendable {
+    case classA, classB
+
+    var name: String {
+        switch self {
+        case .classA: String(localized: "Class A")
+        case .classB: String(localized: "Class B")
+        }
+    }
+}
+
 nonisolated struct CertificationClaim: Codable, Hashable, Sendable, Identifiable {
     var id = UUID().uuidString
     var standard: CertificationStandard
@@ -138,6 +159,8 @@ nonisolated struct CertificationClaim: Codable, Hashable, Sendable, Identifiable
     var ratedCapacityGallons: Double?
     var ratedLifeMonths: Int?
     var source: SourceRef
+    /// NSF/ANSI 55 claims only. Nil (not stated) is treated like Class B: it doesn't count for germs.
+    var nsf55Class: NSF55Class?
 }
 
 nonisolated enum FilterType: String, Codable, CaseIterable, Sendable, Identifiable {

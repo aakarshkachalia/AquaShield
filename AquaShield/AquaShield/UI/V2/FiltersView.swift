@@ -243,6 +243,15 @@ struct CustomFilterFlow: View {
             Picker("Certified by", selection: $newClaim.certifier) {
                 ForEach(Certifier.allCases, id: \.self) { Text($0.name).tag($0) }
             }
+            if newClaim.standard == .nsf55 {
+                Picker("UV class", selection: $newClaim.uvClass) {
+                    Text("Not sure").tag(NSF55Class?.none)
+                    ForEach(NSF55Class.allCases, id: \.self) { Text($0.name).tag(Optional($0)) }
+                }
+                if newClaim.uvClass != .classA {
+                    FlagChip(text: String(localized: "Only NSF/ANSI 55 Class A counts for germs. Class B is for water that's already safe."))
+                }
+            }
             number(String(localized: "Reduction (%)"), value: $newClaim.reduction)
             number(String(localized: "Tested at (\(ReadingUnit.canonical(for: newClaim.target).label))"), value: $newClaim.challenge)
             if !newClaim.standard.allowedTargets.contains(newClaim.target) {
@@ -252,7 +261,8 @@ struct CustomFilterFlow: View {
                 product.claims.append(CertificationClaim(
                     standard: newClaim.standard, certifier: newClaim.certifier, target: newClaim.target,
                     reductionPercent: newClaim.reduction ?? 0, influentChallengeConcentration: newClaim.challenge,
-                    source: SourceRef(String(localized: "\(newClaim.certifier.name) listing, entered by you"))))
+                    source: SourceRef(String(localized: "\(newClaim.certifier.name) listing, entered by you")),
+                    nsf55Class: newClaim.standard == .nsf55 ? newClaim.uvClass : nil))
                 newClaim = ClaimDraft()
                 DS.Haptics.selection()
             } label: {
@@ -317,6 +327,8 @@ private struct ClaimDraft {
     var certifier: Certifier = .nsf
     var reduction: Double?
     var challenge: Double?
+    /// NSF/ANSI 55 only. Nil = not sure, which counts like Class B (not for germs).
+    var uvClass: NSF55Class?
 }
 
 extension TreatmentKind {

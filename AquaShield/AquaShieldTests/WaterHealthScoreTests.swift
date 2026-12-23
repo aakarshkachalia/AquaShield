@@ -14,9 +14,9 @@ final class WaterHealthScoreTests: XCTestCase {
     private let unverified = SourceRef("Test")
 
     private func claim(_ target: ClaimTarget, _ standard: CertificationStandard, reduction: Double = 99,
-                       challenge: Double? = 1000) -> CertificationClaim {
+                       challenge: Double? = 1000, uvClass: NSF55Class? = nil) -> CertificationClaim {
         CertificationClaim(standard: standard, certifier: .nsf, target: target, reductionPercent: reduction,
-                           influentChallengeConcentration: challenge, source: unverified)
+                           influentChallengeConcentration: challenge, source: unverified, nsf55Class: uvClass)
     }
 
     private func filter(_ type: FilterType, at location: TapLocation = .kitchen, claims: [CertificationClaim],
@@ -82,21 +82,21 @@ final class WaterHealthScoreTests: XCTestCase {
         let shower = TapLocation(kind: .shower)
         // Even a (wrong) lead claim on a shower filter doesn't count.
         let f = filter(.shower, at: shower, claims: [claim(.freeChlorine, .nsf177), claim(.lead, .nsf53)])
-        let effect = FilterRules.effect(of: f, on: .lead, influent: 10, at: now)
+        let effect = FilterRules.effect(of: f, on: .lead, influent: 10, at: now, source: .privateWell)
         XCTAssertEqual(effect.reductionPercent, 0)
         XCTAssertEqual(effect.flag, .showerChlorineOnly)
-        let chlorine = FilterRules.effect(of: f, on: .freeChlorine, influent: 1, at: now)
+        let chlorine = FilterRules.effect(of: f, on: .freeChlorine, influent: 1, at: now, source: .privateWell)
         XCTAssertEqual(chlorine.reductionPercent, 99)
     }
 
     func testStandard177ClaimForOtherTargetsNeverCounts() {
         let f = filter(.countertop, claims: [claim(.lead, .nsf177)])
-        XCTAssertEqual(FilterRules.effect(of: f, on: .lead, influent: 10, at: now).flag, .notCovered)
+        XCTAssertEqual(FilterRules.effect(of: f, on: .lead, influent: 10, at: now, source: .privateWell).flag, .notCovered)
     }
 
     func testUVOnlyTreatsGerms() {
-        let uv = filter(.uv, at: .wholeHouse, claims: [claim(.bacteria, .nsf55, reduction: 99.99)])
-        XCTAssertEqual(FilterRules.effect(of: uv, on: .arsenic, influent: 5, at: now).flag, .uvMicrobesOnly)
+        let uv = filter(.uv, at: .wholeHouse, claims: [claim(.bacteria, .nsf55, reduction: 99.99, uvClass: .classA)])
+        XCTAssertEqual(FilterRules.effect(of: uv, on: .arsenic, influent: 5, at: now, source: .privateWell).flag, .uvMicrobesOnly)
         let result = score([.presence(.bacteria, present: true)], filters: [uv])
         XCTAssertEqual(item(result, .bacteria).present, false)
     }

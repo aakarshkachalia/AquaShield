@@ -148,7 +148,7 @@ final class RemediationAndCalendarTests: XCTestCase {
         let softener = TreatmentSystem(kind: .softenerSalt, lastServiced: now, intervalMonths: 1)
         XCTAssertEqual(softener.location, .wholeHouse)
         XCTAssertEqual(pitcher.installed(product: nil).product, nil)
-        XCTAssertEqual(FilterRules.effect(of: pitcher.installed(product: nil), on: .lead, influent: 10, at: now).flag,
+        XCTAssertEqual(FilterRules.effect(of: pitcher.installed(product: nil), on: .lead, influent: 10, at: now, source: .privateWell).flag,
                        .uncertified)
     }
 

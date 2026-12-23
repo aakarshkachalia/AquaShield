@@ -130,7 +130,7 @@ nonisolated enum Remediation {
                                         intervalMonths: product.ratedLifeMonths, gallonsPerDay: nil)
             let covered = wanted.filter { target in
                 let influent = drinkingItems.first { $0.target == target }?.residual
-                return FilterRules.effect(of: trial, on: target, influent: influent, at: now).reductionPercent > 0
+                return FilterRules.effect(of: trial, on: target, influent: influent, at: now, source: source).reductionPercent > 0
             }
             if !covered.isEmpty {
                 matches.append(ProductMatch(product: product, covered: covered, drivers: wanted))

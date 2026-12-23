@@ -273,6 +273,7 @@
         {
           "id": "sample-uv-f-bacteria",
           "standard": "nsf55",
+          "nsf55Class": "classA",
           "certifier": "nsf",
           "target": "bacteria",
           "reductionPercent": 99.99,

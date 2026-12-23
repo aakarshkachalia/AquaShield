@@ -116,6 +116,8 @@ extension FilterFlag {
         case .notCovered: "minus.circle.fill"
         case .showerChlorineOnly: "shower.fill"
         case .uvMicrobesOnly: "sun.max.fill"
+        case .uvClassBSupplemental: "sun.min.fill"
+        case .treatedWaterOnly: "building.2.fill"
         }
     }
 }
