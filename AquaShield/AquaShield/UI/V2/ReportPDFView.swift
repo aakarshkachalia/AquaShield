@@ -133,7 +133,7 @@ struct ReportPDFPage: View {
                 ForEach(snapshot.plan.fixes) { Text("• \($0.title). \($0.detail)") }
                 if snapshot.alerts.isEmpty && snapshot.plan.fixes.isEmpty { Text("• \(snapshot.topNextStep)") }
             }
-            Text("\(ExposureRisk.disclaimer) \(DisclaimerFooter.standardText) Limits are from EPA and NC sources listed in the app and still need verification before release.")
+            Text("\(ExposureRisk.disclaimer) \(DisclaimerFooter.standardText) Limits are from the EPA, NC and USGS sources listed under Data & Sources.")
                 .font(.caption2).foregroundStyle(M.Colors.muted)
         }
         .foregroundStyle(.black)

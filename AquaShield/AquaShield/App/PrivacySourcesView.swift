@@ -53,7 +53,7 @@ struct PrivacySourcesView: View {
             }
 
             Section("Sources") {
-                NavigationLink("Sources and data") { SourcesView() }
+                NavigationLink("Data & Sources") { SourcesView() }
                 #if DEBUG
                 NavigationLink("Data review (needs verification)") { DataReviewView() }
                 #endif

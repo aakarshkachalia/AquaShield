@@ -2,7 +2,8 @@
 //  SourcesView.swift
 //  AquaShield
 //
-//  Every program and data source, with links, and which datasets are sample data.
+//  Settings > Data & Sources: every dataset with its date and link, which data is example data, help
+//  programs and references, under a one-line "information only" disclaimer.
 //
 
 import SwiftUI
@@ -19,16 +20,13 @@ struct SourcesView: View {
         let isSample: Bool
     }
 
+    private var datasets: [Dataset] {
+        DataSources.all(filterProducts: ReferenceDataStore.shared.filterProducts(custom: []))
+    }
+
+    /// Data that isn't from a real source yet (or never will be), labeled "Example data".
     private var dataSources: [DataSource] {
         [
-            DataSource(id: "water-systems", name: String(localized: "Water system service areas (address lookup)"),
-                       detail: WaterSystemIndex.info.map {
-                           String(localized: "\($0.sourceName). \($0.systems) NC systems, \($0.version), downloaded \($0.downloaded). Checked on your phone.")
-                       } ?? String(localized: "EPA Community Water System Service Area Boundaries."),
-                       isSample: false),
-            DataSource(id: "tracts", name: String(localized: "Census-tract well risk map"),
-                       detail: String(localized: "NCWELL database (Eaves et al. 2021, UNC Superfund Research Program), 1998–2019, with \(AppName.display)'s model estimates."),
-                       isSample: false),
             DataSource(id: "county", name: String(localized: "County well facts (Risk Check)"),
                        detail: countyData?.source ?? "", isSample: countyData?.sample ?? true),
             DataSource(id: "trends", name: String(localized: "Seasonal trends and forecast"),
@@ -40,9 +38,6 @@ struct SourcesView: View {
             DataSource(id: "demo", name: String(localized: "Demo Mode personas"),
                        detail: String(localized: "Made-up households and results, kept separate from your real data."),
                        isSample: true),
-            DataSource(id: "limits", name: String(localized: "Limits and health information"),
-                       detail: String(localized: "EPA drinking water standards and health advisories, CDC and NC DHHS guidance. See each Learn card for links."),
-                       isSample: false),
         ]
     }
 
@@ -62,7 +57,41 @@ struct SourcesView: View {
 
     var body: some View {
         List { Group {
-            Section("Data in this app") {
+            Section {
+                Label(DataSources.disclaimer, systemImage: "info.circle.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("data-sources-disclaimer")
+            }
+
+            Section("Datasets") {
+                ForEach(datasets) { dataset in
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
+                            Text(dataset.name).font(M.Font.section)
+                            Text(dataset.detail)
+                                .font(.subheadline)
+                                .foregroundStyle(Color.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Label(dataset.dateText, systemImage: "calendar")
+                                .font(.subheadline)
+                                .foregroundStyle(Color.textSecondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        Link(destination: dataset.url) {
+                            Label(dataset.url.host() ?? dataset.url.absoluteString, systemImage: "arrow.up.right.square")
+                                .font(.subheadline)
+                                .frame(minHeight: TapTarget.minimum)
+                        }
+                        .accessibilityLabel(Text("Open source for \(dataset.name)"))
+                    }
+                    .padding(.vertical, Spacing.xs)
+                    .accessibilityIdentifier("dataset-\(dataset.id)")
+                }
+            }
+
+            Section("Example data") {
                 ForEach(dataSources) { source in
                     VStack(alignment: .leading, spacing: Spacing.xs) {
                         HStack {
@@ -115,6 +144,6 @@ struct SourcesView: View {
         .listRowBackground(M.Colors.surface)
         }
         .modernistList()
-        .navigationTitle("Sources and data")
+        .navigationTitle("Data & Sources")
     }
 }

@@ -97,7 +97,7 @@ struct SettingsView: View {
 
             Section("About") {
                 NavigationLink("Privacy & Sources") { PrivacySourcesView() }
-                NavigationLink("Sources and data") { SourcesView() }
+                NavigationLink("Data & Sources") { SourcesView() }
                 if settings.waterSource.showsWellCare {
                     NavigationLink("How the estimates work") { HowItWorksView() }
                 }
