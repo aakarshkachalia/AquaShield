@@ -204,7 +204,7 @@ nonisolated extension ContaminantInfo {
         case .arsenic:
             return ContaminantInfo(
                 id: id, name: String(localized: "Arsenic"), unit: .ppb,
-                // SOURCE vr-001 (needs verification, see VerificationRegister.json): EPA MCL 0.010 mg/L (10 ppb), 40 CFR 141.62. NC 15A NCAC 02L groundwater standard is also 10 µg/L.
+                // SOURCE vr-001 (verified 2026-12-23, see VerificationRegister.json): EPA MCL 0.010 mg/L (10 ppb), 40 CFR 141.62. NC 15A NCAC 02L groundwater standard is also 10 µg/L.
                 limit: .maximum(10), limitSource: String(localized: "EPA MCL"), limitType: .health,
                 limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-002 (needs verification, see VerificationRegister.json): EPA / CDC list pregnancy and early childhood as sensitive periods for arsenic exposure.
@@ -218,9 +218,12 @@ nonisolated extension ContaminantInfo {
         case .lead:
             return ContaminantInfo(
                 id: id, name: String(localized: "Lead"), unit: .ppb,
-                // SOURCE vr-003 (needs verification, see VerificationRegister.json): EPA Lead and Copper Rule action level 0.015 mg/L (15 ppb); MCLG is zero (no known safe level).
-                // EPA's 2024 Lead and Copper Rule Improvements lower the action level to 10 ppb (compliance ~2027).
-                limit: .maximum(15), limitSource: String(localized: "EPA action level"), limitType: .health,
+                // SOURCE vr-003 (checked 2026-12-23, SourceRef.epaLeadCopperImprovements): EPA's 2024 Lead and Copper Rule
+                // Improvements set the action level at 0.010 mg/L (10 ppb), effective Nov 2027 (previously 15 ppb). MCLG is zero.
+                // Any detectable lead is shown as at least "Caution" (Interpretation.interpretMaximum).
+                limit: .maximum(10),
+                limitSource: String(localized: "EPA action level (10 ppb under the Lead and Copper Rule Improvements, effective Nov 2027; previously 15)"),
+                limitType: .health,
                 limitPhrase: String(localized: "action level"), healthAdvisory: nil,
                 // SOURCE vr-004 (needs verification, see VerificationRegister.json): EPA / CDC: infants, children and pregnancy are most at risk from lead.
                 sensitiveGroups: [.infants, .children, .pregnancy],
@@ -233,7 +236,7 @@ nonisolated extension ContaminantInfo {
         case .nitrate:
             return ContaminantInfo(
                 id: id, name: String(localized: "Nitrate"), unit: .mgL,
-                // SOURCE vr-005 (needs verification, see VerificationRegister.json): EPA MCL 10 mg/L as nitrogen (40 CFR 141.62). NC 02L standard is also 10 mg/L.
+                // SOURCE vr-005 (verified 2026-12-23, see VerificationRegister.json): EPA MCL 10 mg/L as nitrogen (40 CFR 141.62). NC 02L standard is also 10 mg/L.
                 limit: .maximum(10), limitSource: String(localized: "EPA MCL (as N)"), limitType: .health,
                 limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-006 (needs verification, see VerificationRegister.json): EPA / CDC: infants under 6 months are most at risk (methemoglobinemia); pregnancy also listed by CDC.
@@ -249,7 +252,7 @@ nonisolated extension ContaminantInfo {
         case .nitrite:
             return ContaminantInfo(
                 id: id, name: String(localized: "Nitrite"), unit: .mgL,
-                // SOURCE vr-008 (needs verification, see VerificationRegister.json): EPA MCL 1 mg/L as nitrogen (40 CFR 141.62).
+                // SOURCE vr-008 (verified 2026-12-23, see VerificationRegister.json): EPA MCL 1 mg/L as nitrogen (40 CFR 141.62).
                 limit: .maximum(1), limitSource: String(localized: "EPA MCL (as N)"), limitType: .health,
                 limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-009 (needs verification, see VerificationRegister.json): same sensitive groups as nitrate (EPA / CDC).
@@ -263,7 +266,7 @@ nonisolated extension ContaminantInfo {
         case .uranium:
             return ContaminantInfo(
                 id: id, name: String(localized: "Uranium"), unit: .ppb,
-                // SOURCE vr-010 (needs verification, see VerificationRegister.json): EPA MCL 30 µg/L (ppb), Radionuclides Rule (40 CFR 141.66).
+                // SOURCE vr-010 (verified 2026-12-23, see VerificationRegister.json): EPA MCL 30 µg/L (ppb), Radionuclides Rule (40 CFR 141.66).
                 limit: .maximum(30), limitSource: String(localized: "EPA MCL"), limitType: .health,
                 limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 sensitiveGroups: [],
@@ -276,10 +279,10 @@ nonisolated extension ContaminantInfo {
         case .manganese:
             return ContaminantInfo(
                 id: id, name: String(localized: "Manganese"), unit: .ppb,
-                // SOURCE vr-011 (needs verification, see VerificationRegister.json): EPA secondary standard (SMCL) 0.05 mg/L (50 ppb), aesthetic. NC 02L groundwater standard is also 50 µg/L.
+                // SOURCE vr-011 (verified 2026-12-23, see VerificationRegister.json): EPA secondary standard (SMCL) 0.05 mg/L (50 ppb), aesthetic. NC 02L groundwater standard is also 50 µg/L.
                 limit: .maximum(50), limitSource: String(localized: "EPA secondary standard"), limitType: .aesthetic,
                 limitPhrase: String(localized: "guideline"),
-                // SOURCE vr-012 (needs verification, see VerificationRegister.json): EPA lifetime health advisory 0.3 mg/L (300 ppb); EPA advises applying it to infants under 6 months.
+                // SOURCE vr-012 (verified 2026-12-23, see VerificationRegister.json): EPA lifetime health advisory 0.3 mg/L (300 ppb); EPA advises applying it to infants under 6 months.
                 healthAdvisory: SecondaryLimit(value: 300, source: String(localized: "EPA health advisory")),
                 sensitiveGroups: [.infants],
                 plainSummary: String(localized: "Manganese comes from rock and soil. Low levels mostly cause stains, but high levels are a concern for infants."),
@@ -292,7 +295,7 @@ nonisolated extension ContaminantInfo {
         case .iron:
             return ContaminantInfo(
                 id: id, name: String(localized: "Iron"), unit: .ppb,
-                // SOURCE vr-013 (needs verification, see VerificationRegister.json): EPA secondary standard (SMCL) 0.3 mg/L (300 ppb), aesthetic only.
+                // SOURCE vr-013 (verified 2026-12-23, see VerificationRegister.json): EPA secondary standard (SMCL) 0.3 mg/L (300 ppb), aesthetic only.
                 limit: .maximum(300), limitSource: String(localized: "EPA secondary standard"), limitType: .aesthetic,
                 limitPhrase: String(localized: "guideline"), healthAdvisory: nil,
                 sensitiveGroups: [],
@@ -306,7 +309,7 @@ nonisolated extension ContaminantInfo {
         case .copper:
             return ContaminantInfo(
                 id: id, name: String(localized: "Copper"), unit: .mgL,
-                // SOURCE vr-014 (needs verification, see VerificationRegister.json): EPA Lead and Copper Rule action level 1.3 mg/L (MCLG 1.3 mg/L). EPA SMCL is 1.0 mg/L (taste/staining).
+                // SOURCE vr-014 (verified 2026-12-23, see VerificationRegister.json): EPA Lead and Copper Rule action level 1.3 mg/L (MCLG 1.3 mg/L). EPA SMCL is 1.0 mg/L (taste/staining).
                 limit: .maximum(1.3), limitSource: String(localized: "EPA action level"), limitType: .health,
                 limitPhrase: String(localized: "action level"), healthAdvisory: nil,
                 // SOURCE vr-015 (needs verification, see VerificationRegister.json): EPA lists infants and people with Wilson's disease as more sensitive to copper.
@@ -320,7 +323,7 @@ nonisolated extension ContaminantInfo {
         case .fluoride:
             return ContaminantInfo(
                 id: id, name: String(localized: "Fluoride"), unit: .mgL,
-                // SOURCE vr-016 (needs verification, see VerificationRegister.json): EPA MCL 4.0 mg/L (bone effects); EPA SMCL 2.0 mg/L (dental fluorosis in children).
+                // SOURCE vr-016 (verified 2026-12-23, see VerificationRegister.json): EPA MCL 4.0 mg/L (bone effects); EPA SMCL 2.0 mg/L (dental fluorosis in children).
                 limit: .maximum(4.0), limitSource: String(localized: "EPA MCL"), limitType: .health,
                 limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-017 (needs verification, see VerificationRegister.json): EPA: children under 9 are at risk of dental fluorosis above 2 mg/L.
@@ -334,8 +337,10 @@ nonisolated extension ContaminantInfo {
         case .totalColiform:
             return ContaminantInfo(
                 id: id, name: String(localized: "Total coliform"), unit: .presence,
-                // SOURCE vr-018 (needs verification, see VerificationRegister.json): EPA Revised Total Coliform Rule: presence triggers corrective action; private wells should test absent.
-                limit: .mustBeAbsent, limitSource: String(localized: "EPA"), limitType: .health,
+                // SOURCE vr-018 (verified 2026-12-23, see VerificationRegister.json): EPA Revised Total Coliform Rule: presence triggers corrective action; private wells should test absent.
+                limit: .mustBeAbsent,
+                limitSource: String(localized: "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent"),
+                limitType: .health,
                 limitPhrase: String(localized: "standard"), healthAdvisory: nil,
                 // SOURCE vr-019 (needs verification, see VerificationRegister.json): CDC: infants, older adults and people with weakened immune systems are most at risk from waterborne germs.
                 sensitiveGroups: [.infants, .olderAdults, .weakenedImmunity],
@@ -348,8 +353,8 @@ nonisolated extension ContaminantInfo {
         case .eColi:
             return ContaminantInfo(
                 id: id, name: String(localized: "E. coli"), unit: .presence,
-                // SOURCE vr-020 (needs verification, see VerificationRegister.json): EPA MCL for E. coli: any confirmed presence is a violation (40 CFR 141.63).
-                limit: .mustBeAbsent, limitSource: String(localized: "EPA MCL"), limitType: .health,
+                // SOURCE vr-020 (verified 2026-12-23, see VerificationRegister.json): EPA MCL for E. coli: any confirmed presence is a violation (40 CFR 141.63).
+                limit: .mustBeAbsent, limitSource: String(localized: "EPA MCL (Revised Total Coliform Rule)"), limitType: .health,
                 limitPhrase: String(localized: "standard"), healthAdvisory: nil,
                 sensitiveGroups: [.infants, .olderAdults, .weakenedImmunity],
                 plainSummary: String(localized: "E. coli means human or animal waste is getting into your well. It can cause serious illness."),
@@ -361,7 +366,7 @@ nonisolated extension ContaminantInfo {
         case .pH:
             return ContaminantInfo(
                 id: id, name: String(localized: "pH"), unit: .pH,
-                // SOURCE vr-021 (needs verification, see VerificationRegister.json): EPA secondary standard 6.5–8.5, aesthetic.
+                // SOURCE vr-021 (verified 2026-12-23, see VerificationRegister.json): EPA secondary standard 6.5–8.5, aesthetic.
                 limit: .range(low: 6.5, high: 8.5), limitSource: String(localized: "EPA secondary standard"), limitType: .aesthetic,
                 limitPhrase: String(localized: "recommended range"), healthAdvisory: nil,
                 sensitiveGroups: [],
@@ -376,7 +381,7 @@ nonisolated extension ContaminantInfo {
         case .hardness:
             return ContaminantInfo(
                 id: id, name: String(localized: "Hardness"), unit: .mgLAsCaCO3,
-                // SOURCE vr-022 (needs verification, see VerificationRegister.json): no EPA or NC limit. Bands from USGS water-hardness classification (mg/L as CaCO₃).
+                // SOURCE vr-022 (verified 2026-12-23, see VerificationRegister.json): no EPA or NC limit. Bands from USGS water-hardness classification (mg/L as CaCO₃).
                 limit: .none, limitSource: String(localized: "No limit (USGS hardness scale)"), limitType: .aesthetic,
                 limitPhrase: String(localized: "scale"), healthAdvisory: nil,
                 sensitiveGroups: [],
@@ -386,7 +391,7 @@ nonisolated extension ContaminantInfo {
                 actionIfAbove: String(localized: "Consider a water softener if scale bothers you."),
                 actionIfWatch: String(localized: "No action needed."),
                 classBands: [
-                    // SOURCE vr-023 (needs verification, see VerificationRegister.json): USGS: 0–60 soft, 61–120 moderately hard, 121–180 hard, >180 very hard.
+                    // SOURCE vr-023 (verified 2026-12-23, see VerificationRegister.json): USGS: 0–60 soft, 61–120 moderately hard, 121–180 hard, >180 very hard.
                     ClassBand(upTo: 60, label: String(localized: "Soft"), isNoticeable: false),
                     ClassBand(upTo: 120, label: String(localized: "Moderately hard"), isNoticeable: false),
                     ClassBand(upTo: 180, label: String(localized: "Hard"), isNoticeable: true),
@@ -399,12 +404,15 @@ nonisolated extension ContaminantInfo {
         case .radon:
             return ContaminantInfo(
                 id: id, name: String(localized: "Radon in water"), unit: .pCiL,
-                // SOURCE vr-024 (needs verification, see VerificationRegister.json): there is NO final federal limit. EPA's 1999 proposal: MCL 300 pCi/L, or an alternative MCL of
+                // SOURCE vr-024 (verified 2026-12-23, see VerificationRegister.json): there is NO final federal limit. EPA's 1999 proposal: MCL 300 pCi/L, or an alternative MCL of
                 // 4,000 pCi/L where a state runs an indoor-air radon program. NC has no private-well radon standard.
-                limit: .maximum(4000), limitSource: String(localized: "EPA proposed alternative limit (not final)"), limitType: .health,
-                limitPhrase: String(localized: "proposed limit"), healthAdvisory: nil,
+                // Scored against 4,000 only; the stricter 300 pCi/L proposal is mentioned in the text, not scored.
+                limit: .maximum(4000),
+                limitSource: String(localized: "EPA proposed alternative level (never finalized; there is no enforceable federal limit)"),
+                limitType: .health,
+                limitPhrase: String(localized: "proposed level"), healthAdvisory: nil,
                 sensitiveGroups: [],
-                plainSummary: String(localized: "Radon is a radioactive gas from uranium in bedrock. It escapes from water into the air when you shower or run water, and breathing it raises lung cancer risk."),
+                plainSummary: String(localized: "Radon is a radioactive gas from uranium in bedrock. It escapes from water into the air when you shower or run water, and breathing it raises lung cancer risk. EPA also proposed a stricter level of 300 pCi/L. Neither level was finalized."),
                 practicalImpact: nil, practicalImpactHigh: nil, seasonalContext: nil,
                 actionIfAbove: String(localized: "Consider an aeration system, and test the air in your home for radon."),
                 actionIfWatch: String(localized: "Test the air in your home for radon, too."),
@@ -420,29 +428,33 @@ nonisolated extension ContaminantInfo {
     static func pfasInfo(for id: ContaminantID) -> ContaminantInfo {
         let name: String
         let limit: Double
+        var source = String(localized: "EPA MCL (2024 PFAS rule)")
+        var summary = String(localized: "PFAS are \"forever chemicals\" from industry and some products. They build up in the body, and long-term exposure is linked to some cancers and other health effects.")
         switch id {
         case .pfoa:
             name = String(localized: "PFOA")
-            // SOURCE vr-025 (needs verification, see VerificationRegister.json): EPA PFAS National Primary Drinking Water Regulation (April 2024): PFOA MCL 4.0 ppt (ng/L).
+            // SOURCE vr-025 (verified 2026-12-23, see VerificationRegister.json): EPA PFAS National Primary Drinking Water Regulation (April 2024): PFOA MCL 4.0 ppt (ng/L).
             // In 2025 EPA said it would keep the PFOA/PFOS MCLs but extend compliance to 2031.
             limit = 4.0
         case .pfos:
             name = String(localized: "PFOS")
-            // SOURCE vr-026 (needs verification, see VerificationRegister.json): EPA 2024 PFAS rule: PFOS MCL 4.0 ppt.
+            // SOURCE vr-026 (verified 2026-12-23, see VerificationRegister.json): EPA 2024 PFAS rule: PFOS MCL 4.0 ppt.
             limit = 4.0
         default:
             name = String(localized: "GenX (HFPO-DA)")
-            // SOURCE vr-027 (needs verification, see VerificationRegister.json): EPA 2024 PFAS rule: HFPO-DA (GenX) MCL 10 ppt. In 2025 EPA announced it intends to rescind and
-            // reconsider this limit; NC DEQ PFAS programs may use a different threshold.
+            // SOURCE vr-027 (checked 2026-12-23, SourceRef.epaPFAS): EPA 2024 PFAS rule: HFPO-DA (GenX) MCL 10 ppt, proposed for
+            // rescission. Kept at 10 ppt (the more protective value) for NC users near the Cape Fear River.
             limit = 10
+            source = String(localized: "EPA 2024 limit, proposed for rescission in May 2026")
+            summary += " " + String(localized: "EPA has proposed removing its 10 ppt GenX limit. AquaShield still uses 10 ppt because it is more protective. NC DHHS set an older health goal of 140 ppt.")
         }
         return ContaminantInfo(
             id: id, name: name, unit: .ppt,
-            limit: .maximum(limit), limitSource: String(localized: "EPA MCL (2024 PFAS rule)"), limitType: .health,
+            limit: .maximum(limit), limitSource: source, limitType: .health,
             limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
             // SOURCE vr-028 (needs verification, see VerificationRegister.json): EPA lists pregnancy, infants and children as sensitive to PFAS exposure.
             sensitiveGroups: [.pregnancy, .infants, .children],
-            plainSummary: String(localized: "PFAS are \"forever chemicals\" from industry and some products. They build up in the body, and long-term exposure is linked to some cancers and other health effects."),
+            plainSummary: summary,
             practicalImpact: nil, practicalImpactHigh: nil, seasonalContext: nil,
             actionIfAbove: String(localized: "Use bottled water or a filter certified for PFAS reduction (NSF/ANSI 53 or 58) for drinking and cooking. See Get Help: some programs test for free or help pay for treatment."),
             actionIfWatch: String(localized: "Retest, and consider a filter certified for PFAS reduction."),
@@ -455,7 +467,7 @@ nonisolated extension ContaminantInfo {
 /// External links used by disclaimers and the Learn tab.
 nonisolated enum WellResources {
     // SOURCE vr-029 (needs verification, see VerificationRegister.json): all URLs below were current to the best of our knowledge; confirm before release.
-    static let ncdhhsPrivateWells = URL(string: "https://epi.dph.ncdhhs.gov/oee/programs/wells.html")!
+    static let ncdhhsPrivateWells = URL(string: "https://epi.dph.ncdhhs.gov/oee/wellwater/")!
     static let ncCountyHealthDepartments = URL(string: "https://www.ncdhhs.gov/divisions/public-health/county-health-departments")!
     static let ncStateLab = URL(string: "https://slph.dph.ncdhhs.gov/")!
     static let ncRadon = URL(string: "https://www.ncradon.org/")!

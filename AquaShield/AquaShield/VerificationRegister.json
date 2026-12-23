@@ -5,10 +5,10 @@
       "id": "vr-001",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA MCL 0.010 mg/L (10 ppb), 40 CFR 141.62. NC 15A NCAC 02L groundwater standard is also 10 µg/L.",
-      "sourceName": "EPA / NC",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceName": "EPA",
+      "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-002",
@@ -22,11 +22,11 @@
     {
       "id": "vr-003",
       "file": "Data/Interpretation/ContaminantInfo.swift",
-      "note": "EPA Lead and Copper Rule action level 0.015 mg/L (15 ppb); MCLG is zero (no known safe level). EPA's 2024 Lead and Copper Rule Improvements lower the action level to 10 ppb (compliance ~2027).",
+      "note": "EPA Lead and Copper Rule Improvements (2024): action level 0.010 mg/L (10 ppb), effective Nov 2027; previously 0.015 mg/L (15 ppb). MCLG is zero (no known safe level).",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-004",
@@ -41,10 +41,10 @@
       "id": "vr-005",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA MCL 10 mg/L as nitrogen (40 CFR 141.62). NC 02L standard is also 10 mg/L.",
-      "sourceName": "EPA / NC",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceName": "EPA",
+      "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-006",
@@ -69,9 +69,9 @@
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA MCL 1 mg/L as nitrogen (40 CFR 141.62).",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-009",
@@ -87,45 +87,45 @@
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA MCL 30 µg/L (ppb), Radionuclides Rule (40 CFR 141.66).",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/dwreginfo/radionuclides-rule",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-011",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA secondary standard (SMCL) 0.05 mg/L (50 ppb), aesthetic. NC 02L groundwater standard is also 50 µg/L.",
-      "sourceName": "EPA / NC",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceName": "EPA",
+      "sourceURL": "https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-012",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA lifetime health advisory 0.3 mg/L (300 ppb); EPA advises applying it to infants under 6 months.",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/sdwa/drinking-water-health-advisories-has",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-013",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA secondary standard (SMCL) 0.3 mg/L (300 ppb), aesthetic only.",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-014",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA Lead and Copper Rule action level 1.3 mg/L (MCLG 1.3 mg/L). EPA SMCL is 1.0 mg/L (taste/staining).",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/dwreginfo/lead-and-copper-rule",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-015",
@@ -141,9 +141,9 @@
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA MCL 4.0 mg/L (bone effects); EPA SMCL 2.0 mg/L (dental fluorosis in children).",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-017",
@@ -159,9 +159,9 @@
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA Revised Total Coliform Rule: presence triggers corrective action; private wells should test absent.",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-019",
@@ -177,72 +177,72 @@
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA MCL for E. coli: any confirmed presence is a violation (40 CFR 141.63).",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-021",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA secondary standard 6.5–8.5, aesthetic.",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-022",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "no EPA or NC limit. Bands from USGS water-hardness classification (mg/L as CaCO₃).",
-      "sourceName": "EPA / NC / USGS",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceName": "USGS Water Science School: Hardness of water",
+      "sourceURL": "https://www.usgs.gov/water-science-school/science/hardness-water",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-023",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "USGS: 0–60 soft, 61–120 moderately hard, 121–180 hard, >180 very hard.",
-      "sourceName": "USGS",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceName": "USGS Water Science School: Hardness of water",
+      "sourceURL": "https://www.usgs.gov/water-science-school/science/hardness-water",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-024",
       "file": "Data/Interpretation/ContaminantInfo.swift",
-      "note": "there is NO final federal limit. EPA's 1999 proposal: MCL 300 pCi/L, or an alternative MCL of 4,000 pCi/L where a state runs an indoor-air radon program. NC has no private-well radon standard.",
-      "sourceName": "EPA / NC",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "note": "There is NO final federal limit. EPA's 1999 proposal: MCL 300 pCi/L, or an alternative level of 4,000 pCi/L where a state runs an indoor-air radon program. AquaShield scores against 4,000 and mentions 300 as the stricter level. The archived EPA fact sheet on the 1999 proposed rule states both values.",
+      "sourceName": "EPA archive: Proposed Radon in Drinking Water Rule fact sheet",
+      "sourceURL": "https://archive.epa.gov/water/archive/web/html/fact.html",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-025",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA PFAS National Primary Drinking Water Regulation (April 2024): PFOA MCL 4.0 ppt (ng/L). In 2025 EPA said it would keep the PFOA/PFOS MCLs but extend compliance to 2031.",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-026",
       "file": "Data/Interpretation/ContaminantInfo.swift",
       "note": "EPA 2024 PFAS rule: PFOS MCL 4.0 ppt.",
       "sourceName": "EPA",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "sourceURL": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-027",
       "file": "Data/Interpretation/ContaminantInfo.swift",
-      "note": "EPA 2024 PFAS rule: HFPO-DA (GenX) MCL 10 ppt. In 2025 EPA announced it intends to rescind and reconsider this limit; NC DEQ PFAS programs may use a different threshold.",
-      "sourceName": "EPA / NC DEQ",
-      "sourceURL": null,
-      "lastVerified": null,
-      "needsVerification": true
+      "note": "EPA 2024 PFAS rule: HFPO-DA (GenX) MCL 10 ppt; EPA proposed rescinding it (May 2026). AquaShield keeps 10 ppt as the more protective value. NC DHHS's older health goal was 140 ppt. The rescission proposal is at https://www.epa.gov/sdwa/proposed-pfas-rescission-rule.",
+      "sourceName": "EPA",
+      "sourceURL": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
+      "lastVerified": "2026-12-23T00:00:00Z",
+      "needsVerification": false
     },
     {
       "id": "vr-028",

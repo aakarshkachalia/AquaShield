@@ -60,12 +60,11 @@ nonisolated struct UtilityFinding: Sendable, Identifiable, Equatable {
 }
 
 nonisolated enum UtilityReportRules {
-    /// Federal limits for CCR values. All need a person to confirm against the source before release:
-    /// the lead action level drops to 10 ppb under the 2024 Lead and Copper Rule Improvements (compliance
-    /// around 2027), and EPA has said it may change the PFAS rule's timeline.
+    /// Federal limits for CCR values. Lead uses the 10 ppb action level from the 2024 Lead and Copper Rule
+    /// Improvements (effective Nov 2027; previously 15 ppb). EPA has proposed moving PFOA/PFOS compliance to 2031.
     static func limit(for kind: UtilityFinding.Kind) -> SourcedValue {
         switch kind {
-        case .lead: SourcedValue(value: 15, unit: "ppb", source: .epaLeadCopper)
+        case .lead: SourcedValue(value: 10, unit: "ppb", source: .epaLeadCopperImprovements)
         case .copper: SourcedValue(value: 1.3, unit: "mg/L", source: .epaLeadCopper)
         case .tthm: SourcedValue(value: 80, unit: "ppb", source: .epaDBP)
         case .haa5: SourcedValue(value: 60, unit: "ppb", source: .epaDBP)

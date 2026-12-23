@@ -9,9 +9,9 @@
       },
       "source": {
         "sourceName": "EPA MCL",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-001"
     },
@@ -19,13 +19,13 @@
       "id": "lead",
       "limit": {
         "kind": "maximum",
-        "value": 15.0
+        "value": 10.0
       },
       "source": {
-        "sourceName": "EPA action level",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceName": "EPA action level (10 ppb under the Lead and Copper Rule Improvements, effective Nov 2027; previously 15)",
+        "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-003"
     },
@@ -37,9 +37,9 @@
       },
       "source": {
         "sourceName": "EPA MCL (as N)",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-005"
     },
@@ -51,9 +51,9 @@
       },
       "source": {
         "sourceName": "EPA MCL (as N)",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-008"
     },
@@ -65,9 +65,9 @@
       },
       "source": {
         "sourceName": "EPA MCL",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/dwreginfo/radionuclides-rule",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-010"
     },
@@ -80,9 +80,9 @@
       "healthAdvisory": 300.0,
       "source": {
         "sourceName": "EPA secondary standard",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-011"
     },
@@ -94,9 +94,9 @@
       },
       "source": {
         "sourceName": "EPA secondary standard",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-013"
     },
@@ -108,9 +108,9 @@
       },
       "source": {
         "sourceName": "EPA action level",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/dwreginfo/lead-and-copper-rule",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-014"
     },
@@ -122,9 +122,9 @@
       },
       "source": {
         "sourceName": "EPA MCL",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-016"
     },
@@ -134,10 +134,10 @@
         "kind": "mustBeAbsent"
       },
       "source": {
-        "sourceName": "EPA",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceName": "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent",
+        "sourceURL": "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-018"
     },
@@ -147,10 +147,10 @@
         "kind": "mustBeAbsent"
       },
       "source": {
-        "sourceName": "EPA MCL",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceName": "EPA MCL (Revised Total Coliform Rule)",
+        "sourceURL": "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-020"
     },
@@ -163,9 +163,9 @@
       },
       "source": {
         "sourceName": "EPA secondary standard",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-021"
     },
@@ -176,9 +176,9 @@
       },
       "source": {
         "sourceName": "No limit (USGS hardness scale)",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceURL": "https://www.usgs.gov/water-science-school/science/hardness-water",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-022"
     },
@@ -189,10 +189,10 @@
         "value": 4000.0
       },
       "source": {
-        "sourceName": "EPA proposed alternative limit (not final)",
-        "sourceURL": null,
-        "lastVerified": null,
-        "needsVerification": true
+        "sourceName": "EPA proposed alternative level (never finalized; there is no enforceable federal limit)",
+        "sourceURL": "https://archive.epa.gov/water/archive/web/html/fact.html",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-024"
     },
@@ -205,8 +205,8 @@
       "source": {
         "sourceName": "EPA MCL (2024 PFAS rule)",
         "sourceURL": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
-        "lastVerified": null,
-        "needsVerification": true
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-025"
     },
@@ -219,8 +219,8 @@
       "source": {
         "sourceName": "EPA MCL (2024 PFAS rule)",
         "sourceURL": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
-        "lastVerified": null,
-        "needsVerification": true
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-026"
     },
@@ -231,10 +231,11 @@
         "value": 10.0
       },
       "source": {
-        "sourceName": "EPA MCL (2024 PFAS rule)",
+        "sourceName": "EPA 2024 limit, proposed for rescission in May 2026",
         "sourceURL": "https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas",
-        "lastVerified": null,
-        "needsVerification": true
+        "additionalURL": "https://www.epa.gov/sdwa/proposed-pfas-rescission-rule",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
       "register": "vr-027"
     }

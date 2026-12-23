@@ -90,14 +90,16 @@ final class WaterSourceModeTests: XCTestCase {
 
     func testUtilityFindingsSortedAndFlagged() {
         var report = UtilityReport()
-        report.leadP90PPB = 5          // 33% of 15
+        report.leadP90PPB = 3          // 30% of 10 (Lead and Copper Rule Improvements action level)
         report.tthmPPB = 85            // over 80
         report.pfoaPPT = 2             // 50% of 4
         let findings = UtilityReportRules.findings(for: report)
         XCTAssertEqual(findings.map(\.kind), [.tthm, .pfoa, .lead])
         XCTAssertTrue(findings[0].isAbove)
         XCTAssertFalse(findings[2].isAbove)
-        XCTAssertTrue(findings.allSatisfy { $0.limit.source.needsVerification })
+        // Every limit cites an agency page and the date it was checked.
+        XCTAssertTrue(findings.allSatisfy { $0.limit.source.sourceURL != nil && $0.limit.source.lastVerified != nil })
+        XCTAssertEqual(findings.first { $0.kind == .lead }?.limit.value, 10)
     }
 
     func testTapLeadTestRecommendedForOlderHomes() {

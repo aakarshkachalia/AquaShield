@@ -28,7 +28,8 @@ nonisolated enum Contaminant: String, CaseIterable, Codable, Sendable, Identifia
         case .arsenic: String(localized: "10 ppb (EPA limit)")
         case .manganese: String(localized: "50 ppb (NC standard)")
         case .nitrate: String(localized: "10 mg/L (EPA limit)")
-        case .lead: String(localized: "15 ppb (EPA action level)")
+        // The NCWELL area data counts wells above 15 ppb, the action level when it was collected.
+        case .lead: String(localized: "15 ppb (EPA action level when this data was collected; 10 ppb from Nov 2027)")
         }
     }
 

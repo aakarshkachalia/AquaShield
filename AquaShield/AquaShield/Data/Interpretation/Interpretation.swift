@@ -137,6 +137,11 @@ nonisolated struct Interpretation: Sendable {
                 } else {
                     tail = String(localized: "This is under the limit, but close enough that it's worth retesting.")
                 }
+            } else if info.id == .lead && value > 0 {
+                // No level of lead is known to be safe (EPA health goal is zero): any detection is a caution.
+                tier = .watch
+                chip = String(localized: "Caution")
+                tail = String(localized: "There is no known safe level of lead, and EPA's health goal is zero. Find the source and retest, especially if children or a pregnant person live here.")
             } else {
                 tier = .safe
                 chip = String(localized: "Low")

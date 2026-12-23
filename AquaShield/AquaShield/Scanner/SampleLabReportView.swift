@@ -20,7 +20,7 @@ struct SampleLabReportView: View {
     /// A clean report: everything under its limit, lead below detection.
     static let rows: [Row] = [
         Row(analyte: "Arsenic", result: "0.002", units: "mg/L", mcl: "0.010"),
-        Row(analyte: "Lead", result: "<0.001", units: "mg/L", mcl: "0.015"),
+        Row(analyte: "Lead", result: "<0.001", units: "mg/L", mcl: "0.010"),
         Row(analyte: "Nitrate as N", result: "1.2", units: "mg/L", mcl: "10"),
         Row(analyte: "Manganese", result: "0.018", units: "mg/L", mcl: "0.05"),
         Row(analyte: "Iron", result: "0.11", units: "mg/L", mcl: "0.3"),

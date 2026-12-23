@@ -24,7 +24,10 @@ nonisolated enum ReferenceData {
             return nil
         }
         do {
-            return try JSONDecoder().decode(T.self, from: Data(contentsOf: url))
+            let decoder = JSONDecoder()
+            // Reference files write dates as ISO 8601 ("2026-12-23T00:00:00Z"), e.g. `lastVerified`.
+            decoder.dateDecodingStrategy = .iso8601
+            return try decoder.decode(T.self, from: Data(contentsOf: url))
         } catch {
             debugPrint("ReferenceData: \(name).json: \(error)")
             return nil

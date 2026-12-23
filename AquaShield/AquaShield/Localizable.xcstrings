@@ -1091,6 +1091,9 @@
         }
       }
     },
+    "10 ppb" : {
+
+    },
     "10 ppb (EPA limit)" : {
       "localizations" : {
         "es" : {
@@ -1122,10 +1125,11 @@
         }
       }
     },
-    "15 ppb" : {
+    "15 ppb (EPA action level when this data was collected; 10 ppb from Nov 2027)" : {
 
     },
     "15 ppb (EPA action level)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2755,6 +2759,9 @@
         }
       }
     },
+    "Caution" : {
+
+    },
     "CDC: private water systems" : {
 
     },
@@ -4222,16 +4229,22 @@
     "Entered by you from a certifier listing" : {
 
     },
-    "EPA" : {
+    "EPA 2024 limit, proposed for rescission in May 2026" : {
 
     },
     "EPA action level" : {
+
+    },
+    "EPA action level (10 ppb under the Lead and Copper Rule Improvements, effective Nov 2027; previously 15)" : {
 
     },
     "EPA Community Water System Service Area Boundaries." : {
 
     },
     "EPA drinking water standards and health advisories, CDC and NC DHHS guidance. See each Learn card for links." : {
+
+    },
+    "EPA has proposed removing its 10 ppt GenX limit. AquaShield still uses 10 ppt because it is more protective. NC DHHS set an older health goal of 140 ppt." : {
 
     },
     "EPA health advisory" : {
@@ -4252,7 +4265,10 @@
     "EPA MCL (as N)" : {
 
     },
-    "EPA proposed alternative limit (not final)" : {
+    "EPA MCL (Revised Total Coliform Rule)" : {
+
+    },
+    "EPA proposed alternative level (never finalized; there is no enforceable federal limit)" : {
 
     },
     "EPA proposed limits in 1999 but never finalized them." : {
@@ -4261,10 +4277,14 @@
     "EPA recommends 6.5 to 8.5." : {
 
     },
+    "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent" : {
+
+    },
     "EPA secondary standard" : {
 
     },
     "EPA Total Coliform Rule" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -4541,7 +4561,7 @@
     "Filters change what comes out of each tap, so each one has its own score." : {
 
     },
-    "Filters count only if certified for that contaminant, tested at or above your level, and not expired. Health results take away up to 30 points each. Taste and staining issues take away 10 at most, all together. Anything over a health limit holds the score at 40 or lower; germs at a drinking tap hold it at 20 or lower." : {
+    "Filters count only if certified for that contaminant, tested at or above your level, and not expired. Health results take away up to 30 points each. Taste and staining issues take away 10 at most, all together. Anything over a health limit holds the score at 40 or lower; coliform bacteria hold it at 40 or lower, and E. coli at 10 or lower." : {
 
     },
     "Filters that cover your water" : {
@@ -8122,7 +8142,7 @@
     "Programs that may cover testing, safe water or treatment" : {
 
     },
-    "proposed limit" : {
+    "proposed level" : {
 
     },
     "Public water systems publish a yearly Consumer Confidence Report that shows what is in your water. Ask your water provider for a copy. You can still explore well-water risk in North Carolina." : {
@@ -8188,7 +8208,7 @@
     "Radon in water" : {
 
     },
-    "Radon is a radioactive gas from uranium in bedrock. It escapes from water into the air when you shower or run water, and breathing it raises lung cancer risk." : {
+    "Radon is a radioactive gas from uranium in bedrock. It escapes from water into the air when you shower or run water, and breathing it raises lung cancer risk. EPA also proposed a stricter level of 300 pCi/L. Neither level was finalized." : {
 
     },
     "Radon is a radioactive gas made as uranium in bedrock breaks down. It dissolves in groundwater, especially in granite areas." : {
@@ -9944,7 +9964,7 @@
     "The forecast stays below the limit, even at the top of the range." : {
 
     },
-    "The goal is zero because no level is known to be safe. 15 ppb is the action level for taking steps." : {
+    "The goal is zero because no level is known to be safe. 10 ppb is the action level for taking steps (from Nov 2027; it was 15 ppb)." : {
 
     },
     "The kidneys" : {
@@ -10046,6 +10066,9 @@
 
     },
     "The upper forecast range reaches the limit in %@." : {
+
+    },
+    "There is no known safe level of lead, and EPA's health goal is zero. Find the source and retest, especially if children or a pregnant person live here." : {
 
     },
     "There's a well head or pressure tank, and no water bill." : {

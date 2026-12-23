@@ -179,14 +179,17 @@ nonisolated struct TargetLimit: Sendable, Equatable {
 
     static func limit(for target: ClaimTarget) -> TargetLimit? {
         switch target {
-        // Not in ContaminantInfo yet: EPA values (needs verification, see SourceRef.epaDBP / epaNPDWR).
+        // Not in ContaminantInfo: EPA values (sources in SourceRef).
         case .tthm: return TargetLimit(kind: .health, value: 80, source: SourceRef.epaDBP.sourceName)
         case .haa5: return TargetLimit(kind: .health, value: 60, source: SourceRef.epaDBP.sourceName)
         case .freeChlorine, .chloramine:
-            // EPA maximum residual disinfectant level, 4 mg/L.
+            // EPA maximum residual disinfectant level, 4 mg/L as Cl₂ (Stage 1 DBP Rule).
             return TargetLimit(kind: .health, value: 4, source: SourceRef.epaDBP.sourceName)
-        case .bacteria, .viruses, .cysts:
-            return TargetLimit(kind: .mustBeAbsent, value: 0, source: String(localized: "EPA Total Coliform Rule"))
+        case .bacteria:
+            return TargetLimit(kind: .mustBeAbsent, value: 0, source: SourceRef.epaRTCR.sourceName)
+        case .viruses, .cysts:
+            // Treatment requirements: 4-log viruses, 3-log Giardia, 2-log Cryptosporidium.
+            return TargetLimit(kind: .mustBeAbsent, value: 0, source: SourceRef.epaSWTR.sourceName)
         case .vocs:
             return nil
         default:
@@ -452,6 +455,10 @@ extension WellHealthScore {
         case .aesthetic:
             penalty = aestheticWeight * min(ratio, aestheticMaxFraction)
             level = ratio >= 1 ? .poor : .good
+        }
+        // Lead has no known safe level: any detected amount is at least a caution (the score is unchanged).
+        if target == .lead && level == .good && residual > 0 && !reading.isNonDetect {
+            level = .fair
         }
         // Manganese: shared rule with the Well Health Score (health vs 300 ppb, staining vs 50 ppb).
         if target == .manganese {

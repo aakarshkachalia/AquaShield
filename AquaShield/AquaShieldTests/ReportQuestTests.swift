@@ -217,10 +217,15 @@ final class QuestPointsTests: XCTestCase {
     func testNextActionPriority() {
         XCTAssertEqual(QuestRun(report: DemoReport.problem.report()).nextAction.kind, .urgent)
         XCTAssertEqual(QuestRun(report: DemoReport.typical.report()).nextAction.kind, .fix)
-        let clean = report([.arsenic: 1, .lead: 1, .nitrate: 1, .manganese: 5, .pH: 7], presence: [.eColi: false])
+        // Lead 0: any detected lead is a caution (no known safe level), so a clean report has none.
+        let clean = report([.arsenic: 1, .lead: 0, .nitrate: 1, .manganese: 5, .pH: 7], presence: [.eColi: false])
         let score = WellHealthScore.compute(clean.scoreInput)
         XCTAssertEqual(QuestEngine.nextAction(score: score, reportDate: day(2026, 5, 1), now: day(2026, 6, 1), calendar: utc).kind, .allSet)
         XCTAssertEqual(QuestEngine.nextAction(score: score, reportDate: day(2025, 5, 1), now: day(2026, 6, 1), calendar: utc).kind, .retest)
+
+        let traceLead = report([.arsenic: 1, .lead: 1, .nitrate: 1, .manganese: 5, .pH: 7], presence: [.eColi: false])
+        XCTAssertEqual(QuestEngine.nextAction(score: WellHealthScore.compute(traceLead.scoreInput), reportDate: day(2026, 5, 1),
+                                              now: day(2026, 6, 1), calendar: utc).kind, .fix)
     }
 
     func testExplanationsAreAtMostTwoSentences() {
