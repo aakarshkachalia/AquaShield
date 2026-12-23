@@ -58,7 +58,7 @@ nonisolated enum ExposureRisk {
     }
 
     /// The tap result for the member's drinking water. Bottled water returns nil (no tap exposure).
-    static func drinkingResult(for member: HouseholdMember, results: [TapLocation: TapScoreResult]) -> TapScoreResult? {
+    static func drinkingResult(for member: HouseholdMember, results: [TapLocation: WaterHealthScoreResult]) -> WaterHealthScoreResult? {
         switch member.drinkingSource {
         case .bottled: nil
         case .tap(let tap): results[tap] ?? results[.kitchen]
@@ -68,7 +68,7 @@ nonisolated enum ExposureRisk {
     // MARK: Hard alerts
 
     static func safetyAlerts(members: [HouseholdMember], source: WaterSource,
-                             results: [TapLocation: TapScoreResult]) -> [SafetyAlert] {
+                             results: [TapLocation: WaterHealthScoreResult]) -> [SafetyAlert] {
         var alerts: [SafetyAlert] = []
 
         // Formula + nitrate.
@@ -111,7 +111,7 @@ nonisolated enum ExposureRisk {
     // MARK: Per member
 
     static func exposure(for member: HouseholdMember, source: WaterSource,
-                         results: [TapLocation: TapScoreResult]) -> MemberExposure {
+                         results: [TapLocation: WaterHealthScoreResult]) -> MemberExposure {
         let result = drinkingResult(for: member, results: results)
         let items = result?.items ?? []
         let untested = Set(result?.missingTests ?? (member.drinkingSource == .bottled ? [] :

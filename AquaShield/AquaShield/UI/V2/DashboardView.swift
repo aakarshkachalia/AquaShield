@@ -84,8 +84,8 @@ struct DashboardView: View {
             .toolbarVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: Route.self) { route in
                 switch route {
-                case .score: TapScoreView(tap: .kitchen)
-                case .taps: TapScoresListView()
+                case .score: WaterHealthScoreView(tap: .kitchen)
+                case .taps: WaterHealthScoresListView()
                 case .filters: FiltersView()
                 case .findTesting: FindTestingView()
                 case .modes: ModesView()
@@ -119,7 +119,7 @@ struct DashboardView: View {
     }
 
     /// The reading furthest over (or closest to) its limit.
-    private func worst(_ drinking: TapScoreResult) -> (name: String, ratio: Double)? {
+    private func worst(_ drinking: WaterHealthScoreResult) -> (name: String, ratio: Double)? {
         drinking.items.compactMap { item in item.ratio.map { (item.target.name, $0) } }.max { $0.1 < $1.1 }
     }
 
@@ -183,7 +183,7 @@ struct DashboardView: View {
 
     // MARK: Alert bar
 
-    private func alertBar(_ alerts: [AppAlert], drinking: TapScoreResult?) -> some View {
+    private func alertBar(_ alerts: [AppAlert], drinking: WaterHealthScoreResult?) -> some View {
         let top = alerts[0]
         let worstItem = drinking.flatMap(worst)
         let red = top.severity == .critical
@@ -261,7 +261,7 @@ struct DashboardView: View {
 
     // MARK: Metrics
 
-    private func metrics(_ drinking: TapScoreResult, snapshot: WaterSnapshot) -> some View {
+    private func metrics(_ drinking: WaterHealthScoreResult, snapshot: WaterSnapshot) -> some View {
         let recommended = WellHealthScore.recommendedTargets(for: snapshot.source, isShower: false)
         let done = recommended.count - drinking.missingTests.count
         let shower = snapshot.showers.first?.score
@@ -329,7 +329,7 @@ struct DashboardView: View {
         let countyRatio: Double?
     }
 
-    private func rows(_ drinking: TapScoreResult, snapshot: WaterSnapshot) -> [Row] {
+    private func rows(_ drinking: WaterHealthScoreResult, snapshot: WaterSnapshot) -> [Row] {
         var rows: [Row] = drinking.items.compactMap { item in
             guard let ratio = item.ratio else { return nil }
             return Row(id: item.target, name: item.target.name, ratio: ratio, countyRatio: countyRatio(item.target))
@@ -353,7 +353,7 @@ struct DashboardView: View {
         return value / limit.value
     }
 
-    private func contaminants(_ drinking: TapScoreResult, snapshot: WaterSnapshot) -> some View {
+    private func contaminants(_ drinking: WaterHealthScoreResult, snapshot: WaterSnapshot) -> some View {
         let rows = rows(drinking, snapshot: snapshot)
         return VStack(alignment: .leading, spacing: 10) {
             M.SectionHeader(title: String(localized: "Contaminants"), note: String(localized: "× of safe limit · log scale"))

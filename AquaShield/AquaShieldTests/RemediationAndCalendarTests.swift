@@ -21,8 +21,8 @@ final class RemediationAndCalendarTests: XCTestCase {
                       annualCostUSD: annual, source: source)
     }
 
-    private func kitchen(_ readings: [Reading?]) -> TapScoreResult {
-        WellHealthScore.tapScore(tap: .kitchen, source: .privateWell, readings: readings.compactMap { $0 }, filters: [], now: now)
+    private func kitchen(_ readings: [Reading?]) -> WaterHealthScoreResult {
+        WellHealthScore.waterHealthScore(tap: .kitchen, source: .privateWell, readings: readings.compactMap { $0 }, filters: [], now: now)
     }
 
     func testOnlyProductsCoveringDriversAtMeasuredLevels() {
@@ -67,7 +67,7 @@ final class RemediationAndCalendarTests: XCTestCase {
     }
 
     func testCityLeadGetsFlushAndServiceLineFixes() {
-        let drinking = WellHealthScore.tapScore(tap: .kitchen, source: .publicWater, readings: [.amount(.lead, 12)!],
+        let drinking = WellHealthScore.waterHealthScore(tap: .kitchen, source: .publicWater, readings: [.amount(.lead, 12)!],
                                                 filters: [], now: now)
         let plan = Remediation.plan(source: .publicWater, drinking: drinking, showers: [], home: HomeProfile(),
                                     members: [], products: [], now: now)
@@ -79,7 +79,7 @@ final class RemediationAndCalendarTests: XCTestCase {
     }
 
     func testVolatileContaminantsExplainWholeHouse() {
-        let shower = WellHealthScore.tapScore(tap: TapLocation(kind: .shower), source: .privateWell,
+        let shower = WellHealthScore.waterHealthScore(tap: TapLocation(kind: .shower), source: .privateWell,
                                               readings: [.amount(.tthm, 90)!], filters: [], now: now)
         let plan = Remediation.plan(source: .privateWell, drinking: kitchen([.amount(.tthm, 90)]), showers: [shower],
                                     home: HomeProfile(), members: [], products: [], now: now)

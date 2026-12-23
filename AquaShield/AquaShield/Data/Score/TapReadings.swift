@@ -2,7 +2,7 @@
 //  TapReadings.swift
 //  AquaShield
 //
-//  Turns stored lab results and the utility report into Readings for the tap score.
+//  Turns stored lab results and the utility report into Readings for the Water Health Score.
 //
 
 import Foundation

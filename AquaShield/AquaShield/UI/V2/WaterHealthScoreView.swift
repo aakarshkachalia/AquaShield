@@ -1,5 +1,5 @@
 //
-//  TapScoreView.swift
+//  WaterHealthScoreView.swift
 //  AquaShield
 //
 //  One tap's score: the ring, confidence, every reading after filters with a plain explanation, flags,
@@ -9,7 +9,7 @@
 import SwiftData
 import SwiftUI
 
-struct TapScoreView: View {
+struct WaterHealthScoreView: View {
     let tap: TapLocation
 
     @Environment(AppRouter.self) private var router
@@ -76,7 +76,7 @@ struct TapScoreView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func header(_ result: TapScoreResult) -> some View {
+    private func header(_ result: WaterHealthScoreResult) -> some View {
         VStack(spacing: DS.Space.m) {
             DS.ScoreRing(score: result.score, level: result.dsLevel,
                          title: tap.isDrinking ? String(localized: "Drinking water score") : String(localized: "Shower water score"))
@@ -146,7 +146,7 @@ private struct FlowChips: View {
 }
 
 /// Every tap's score, drinking first.
-struct TapScoresListView: View {
+struct WaterHealthScoresListView: View {
     @Environment(AppSettings.self) private var settings
     @State private var editingHome = false
     @Query(sort: \LabResult.date, order: .reverse) private var results: [LabResult]
@@ -165,7 +165,7 @@ struct TapScoresListView: View {
                     .foregroundStyle(DS.Colors.textSecondary)
                 ForEach(taps, id: \.tap) { result in
                     NavigationLink {
-                        TapScoreView(tap: result.tap)
+                        WaterHealthScoreView(tap: result.tap)
                     } label: {
                         HStack(spacing: DS.Space.l) {
                             DS.ScoreRing(score: result.score, level: result.dsLevel, scale: 0.45)

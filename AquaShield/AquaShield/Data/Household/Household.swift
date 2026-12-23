@@ -204,7 +204,7 @@ nonisolated struct HomeProfile: Codable, Equatable, Sendable {
     static let septicSetbackFeet = 100.0
     var septicTooClose: Bool { (septicDistanceFeet ?? .infinity) < Self.septicSetbackFeet }
 
-    /// Every tap in the home, for per-tap scores.
+    /// Every tap in the home, for per-tap Water Health Scores.
     var taps: [TapLocation] {
         var taps: [TapLocation] = [.kitchen]
         for i in 1...max(1, showerCount) { taps.append(TapLocation(kind: .shower, index: i)) }

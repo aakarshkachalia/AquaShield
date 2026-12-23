@@ -46,7 +46,7 @@ struct DataReviewView: View {
         }
         for target in [ClaimTarget.tthm, .haa5, .freeChlorine, .chloramine] {
             if let limit = TargetLimit.limit(for: target) {
-                rows.append(Row(id: "tap-\(target.rawValue)", area: "Tap score limits",
+                rows.append(Row(id: "tap-\(target.rawValue)", area: "Water Health Score limits",
                                 title: "\(target.name): \(formatNumber(limit.value))", detail: "", source: limit.source))
             }
         }

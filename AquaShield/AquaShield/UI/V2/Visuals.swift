@@ -13,7 +13,7 @@ import SwiftUI
 
 /// Drinking vs shower vs whole house, side by side.
 struct TapRingsRow: View {
-    let results: [TapScoreResult]
+    let results: [WaterHealthScoreResult]
 
     var body: some View {
         HStack(alignment: .top, spacing: DS.Space.m) {

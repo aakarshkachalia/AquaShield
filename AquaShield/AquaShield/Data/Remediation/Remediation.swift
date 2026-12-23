@@ -66,7 +66,7 @@ nonisolated struct SkinCareAdvice: Sendable, Equatable {
 }
 
 nonisolated enum Remediation {
-    static func plan(source: WaterSource, drinking: TapScoreResult?, showers: [TapScoreResult],
+    static func plan(source: WaterSource, drinking: WaterHealthScoreResult?, showers: [WaterHealthScoreResult],
                      home: HomeProfile, members: [HouseholdMember], products: [FilterProduct],
                      now: Date = .now) -> RemediationPlan {
         let drinkingItems = drinking?.items ?? []
@@ -157,7 +157,7 @@ nonisolated enum Remediation {
     }
 
     /// Water-related dryness and irritation only. Red flags go to a doctor.
-    static func skinCare(drinking: TapScoreResult?, showers: [TapScoreResult], members: [HouseholdMember],
+    static func skinCare(drinking: WaterHealthScoreResult?, showers: [WaterHealthScoreResult], members: [HouseholdMember],
                          source: WaterSource) -> SkinCareAdvice? {
         let items = showers.flatMap(\.items) + (drinking?.items ?? [])
         let hard = items.contains { $0.target == .hardness && ($0.ratio ?? 0) >= 1 }

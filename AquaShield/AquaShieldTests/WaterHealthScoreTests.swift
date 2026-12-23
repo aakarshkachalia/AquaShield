@@ -1,15 +1,15 @@
 //
-//  TapScoreTests.swift
+//  WaterHealthScoreTests.swift
 //  AquaShieldTests
 //
-//  Per-tap score: filter claims, challenge levels, expiry, shower and UV rules, caps, confidence,
+//  Per-tap Water Health Score: filter claims, challenge levels, expiry, shower and UV rules, caps, confidence,
 //  test-kit rule, units and non-detects. Plus household exposure alerts.
 //
 
 import XCTest
 @testable import AquaShield
 
-final class TapScoreTests: XCTestCase {
+final class WaterHealthScoreTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
     private let unverified = SourceRef("Test")
 
@@ -30,11 +30,11 @@ final class TapScoreTests: XCTestCase {
     }
 
     private func score(_ readings: [Reading?], filters: [InstalledFilter] = [], tap: TapLocation = .kitchen,
-                       source: WaterSource = .privateWell) -> TapScoreResult {
-        WellHealthScore.tapScore(tap: tap, source: source, readings: readings.compactMap { $0 }, filters: filters, now: now)
+                       source: WaterSource = .privateWell) -> WaterHealthScoreResult {
+        WellHealthScore.waterHealthScore(tap: tap, source: source, readings: readings.compactMap { $0 }, filters: filters, now: now)
     }
 
-    private func item(_ result: TapScoreResult, _ target: ClaimTarget) -> TapItem {
+    private func item(_ result: WaterHealthScoreResult, _ target: ClaimTarget) -> TapItem {
         result.items.first { $0.target == target }!
     }
 

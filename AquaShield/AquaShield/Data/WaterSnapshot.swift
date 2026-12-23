@@ -3,7 +3,7 @@
 //  AquaShield
 //
 //  Everything the dashboard and its detail screens show, computed in one place from stored data:
-//  per-tap scores, filters, alerts, household exposure and the remediation plan.
+//  per-tap Water Health Scores, filters, alerts, household exposure and the remediation plan.
 //
 
 import Foundation
@@ -13,7 +13,7 @@ struct WaterSnapshot {
     let source: WaterSource
     let readings: [Reading]
     let filters: [InstalledFilter]
-    let taps: [TapLocation: TapScoreResult]
+    let taps: [TapLocation: WaterHealthScoreResult]
     let alerts: [SafetyAlert]
     let exposures: [UUID: MemberExposure]
     let plan: RemediationPlan
@@ -22,8 +22,8 @@ struct WaterSnapshot {
     let members: [HouseholdMember]
     let now: Date
 
-    var drinking: TapScoreResult? { taps[.kitchen] }
-    var showers: [TapScoreResult] {
+    var drinking: WaterHealthScoreResult? { taps[.kitchen] }
+    var showers: [WaterHealthScoreResult] {
         taps.values.filter { $0.tap.kind == .shower }.sorted { $0.tap.index < $1.tap.index }
     }
     var hasReadings: Bool { !readings.isEmpty }
@@ -67,9 +67,9 @@ struct WaterSnapshot {
         for filter in filters where filter.location != .wholeHouse && !tapList.contains(filter.location) {
             tapList.append(filter.location)
         }
-        var taps: [TapLocation: TapScoreResult] = [:]
+        var taps: [TapLocation: WaterHealthScoreResult] = [:]
         for tap in tapList {
-            taps[tap] = WellHealthScore.tapScore(tap: tap, source: source, readings: readings, filters: filters, now: now)
+            taps[tap] = WellHealthScore.waterHealthScore(tap: tap, source: source, readings: readings, filters: filters, now: now)
         }
 
         let members = settings.householdMembers

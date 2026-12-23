@@ -102,7 +102,7 @@ extension TapItem.Level {
     }
 }
 
-extension TapScoreResult {
+extension WaterHealthScoreResult {
     var dsLevel: DS.Level { DS.Level(band) }
 }
 

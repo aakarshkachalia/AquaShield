@@ -1,8 +1,8 @@
 //
-//  TapScore.swift
+//  WaterHealthScore.swift
 //  AquaShield
 //
-//  The per-tap score: Well Health Score rules applied to the water that actually comes out of one tap,
+//  The Water Health Score: Well Health Score rules applied to the water that actually comes out of one tap,
 //  after the filters on its path. Pure and unit-tested; no UI, no SwiftData.
 //
 //  1. Filters apply in flow order: whole house first, then the tap's own (point-of-use) filters.
@@ -256,7 +256,7 @@ nonisolated struct TapItem: Sendable, Identifiable, Equatable {
     }
 }
 
-nonisolated struct TapScoreResult: Sendable, Equatable {
+nonisolated struct WaterHealthScoreResult: Sendable, Equatable {
     enum Confidence: String, Sendable { case high, medium, low }
 
     let tap: TapLocation
@@ -295,8 +295,8 @@ extension WellHealthScore {
     nonisolated static let tapBacteriaCap = 20
     nonisolated static let tapAestheticMaxTotal = 10.0
 
-    nonisolated static func tapScore(tap: TapLocation, source: WaterSource, readings: [Reading],
-                         filters: [InstalledFilter], now: Date = .now) -> TapScoreResult {
+    nonisolated static func waterHealthScore(tap: TapLocation, source: WaterSource, readings: [Reading],
+                         filters: [InstalledFilter], now: Date = .now) -> WaterHealthScoreResult {
         let path = FilterRules.path(to: tap, filters: filters)
         let isShower = tap.kind == .shower
         var items: [TapItem] = []
@@ -333,11 +333,11 @@ extension WellHealthScore {
         let usable = Set(items.filter { $0.level != .inconclusive }.map(\.target))
         let missing = recommended.filter { !usable.contains($0) }
         let critical = Array(recommended.prefix(3))
-        let confidence: TapScoreResult.Confidence =
+        let confidence: WaterHealthScoreResult.Confidence =
             missing.isEmpty ? .high : (missing.contains(where: critical.contains) || missing.count >= 3 ? .low : .medium)
 
         items.sort { severity($0) > severity($1) }
-        return TapScoreResult(tap: tap, score: score, band: Band.from(score: score), confidence: confidence,
+        return WaterHealthScoreResult(tap: tap, score: score, band: Band.from(score: score), confidence: confidence,
                               missingTests: missing, items: items, capReason: capReason)
     }
 
