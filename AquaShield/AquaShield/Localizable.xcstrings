@@ -148,12 +148,18 @@
         }
       }
     },
-    "%@ %@ Limits are from EPA and NC sources listed in the app and still need verification before release." : {
+    "%@ %@ Limits are from the EPA, NC and USGS sources listed under Data & Sources." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ %2$@ Limits are from EPA and NC sources listed in the app and still need verification before release."
+            "value" : "%1$@ %2$@ Limits are from the EPA, NC and USGS sources listed under Data & Sources."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@ %2$@ Los límites provienen de las fuentes de la EPA, Carolina del Norte y el USGS que aparecen en Datos y fuentes."
           }
         }
       }
@@ -342,6 +348,16 @@
     },
     "%@ is educational and is not medical advice. Only a state-certified lab test can tell you what is in your water." : {
 
+    },
+    "%@ is for information only. It is not a substitute for a test by a certified lab." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ es solo informativo. No reemplaza un análisis de un laboratorio certificado."
+          }
+        }
+      }
     },
     "%@ is high" : {
 
@@ -605,6 +621,22 @@
         }
       }
     },
+    "%@: latest %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: latest %2$@ %3$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$@: último %2$@ %3$@"
+          }
+        }
+      }
+    },
     "%@: not enough tests for a score yet" : {
 
     },
@@ -630,16 +662,6 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%1$@. %2$@"
-          }
-        }
-      }
-    },
-    "%@. %lld NC systems, %@, downloaded %@. Checked on your phone." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@. %2$lld NC systems, %3$@, downloaded %4$@. Checked on your phone."
           }
         }
       }
@@ -885,7 +907,14 @@
 
     },
     "%lld tests" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld análisis"
+          }
+        }
+      }
     },
     "%lld to check" : {
 
@@ -970,7 +999,14 @@
 
     },
     "× of EPA limit · log scale" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "× el límite de la EPA · escala logarítmica"
+          }
+        }
+      }
     },
     "× of limit" : {
 
@@ -1001,7 +1037,14 @@
 
     },
     "1 test" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1 análisis"
+          }
+        }
+      }
     },
     "1 year" : {
 
@@ -1092,7 +1135,14 @@
       }
     },
     "10 ppb" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "10 ppb"
+          }
+        }
+      }
     },
     "10 ppb (EPA limit)" : {
       "localizations" : {
@@ -1126,7 +1176,14 @@
       }
     },
     "15 ppb (EPA action level when this data was collected; 10 ppb from Nov 2027)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "15 ppb (nivel de acción de la EPA cuando se recopilaron estos datos; 10 ppb a partir de nov. de 2027)"
+          }
+        }
+      }
     },
     "15 ppb (EPA action level)" : {
       "extractionState" : "stale",
@@ -1240,6 +1297,16 @@
     },
     "100" : {
 
+    },
+    "117,960 NC private well tests (UNC Superfund Research Program, Eaves et al.). Used for the area risk map." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "117,960 análisis de pozos privados de Carolina del Norte (Programa de Investigación Superfund de UNC, Eaves et al.). Se usan para el mapa de riesgo de la zona."
+          }
+        }
+      }
     },
     "300 ppb (staining only, not a health limit)" : {
       "extractionState" : "stale",
@@ -1516,7 +1583,14 @@
 
     },
     "Above limit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Sobre el límite"
+          }
+        }
+      }
     },
     "Above the 10 mg/L EPA limit" : {
       "extractionState" : "stale",
@@ -2166,10 +2240,24 @@
 
     },
     "As nitrate (NO₃)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Como nitrato (NO₃)"
+          }
+        }
+      }
     },
     "As nitrogen (N)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Como nitrógeno (N)"
+          }
+        }
+      }
     },
     "Ask whether the lab is certified by the State of North Carolina for drinking water." : {
       "localizations" : {
@@ -2213,6 +2301,16 @@
     },
     "At least once, again after plumbing work, and if young children or a pregnant person live in the home." : {
 
+    },
+    "at or above the %@ limit" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "igual o por encima del límite de %@"
+          }
+        }
+      }
     },
     "At this level it shouldn't cause problems." : {
 
@@ -2432,6 +2530,16 @@
     "Below guideline" : {
 
     },
+    "below the %@ limit" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "por debajo del límite de %@"
+          }
+        }
+      }
+    },
     "Best time to test" : {
 
     },
@@ -2643,7 +2751,14 @@
       }
     },
     "Built by Aakarsh Kachalia" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Creado por Aakarsh Kachalia"
+          }
+        }
+      }
     },
     "By being breathed in after it escapes into the air" : {
 
@@ -2730,8 +2845,38 @@
         }
       }
     },
+    "Camera is off for %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La cámara está desactivada para %@"
+          }
+        }
+      }
+    },
     "Can you tell if your water has arsenic by its taste or smell?" : {
 
+    },
+    "Can't reach Apple Maps. Check your connection, or choose your county instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se puede conectar con Apple Maps. Revise su conexión o elija su condado."
+          }
+        }
+      }
+    },
+    "Can't scan on this device" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se puede escanear en este dispositivo"
+          }
+        }
+      }
     },
     "Cancel" : {
       "localizations" : {
@@ -2760,7 +2905,14 @@
       }
     },
     "Caution" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Precaución"
+          }
+        }
+      }
     },
     "CDC: private water systems" : {
 
@@ -2778,14 +2930,18 @@
         }
       }
     },
-    "Census-tract well risk map" : {
-
-    },
     "Certified by" : {
 
     },
     "Certified for treated city water only" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Certificado solo para agua municipal tratada"
+          }
+        }
+      }
     },
     "Certified lab" : {
       "localizations" : {
@@ -3105,6 +3261,16 @@
     "Choose photo" : {
 
     },
+    "Choose your water source on the next screen. A water bill means city water." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Elija su fuente de agua en la siguiente pantalla. Si recibe una factura de agua, tiene agua municipal."
+          }
+        }
+      }
+    },
     "City and county water systems must test regularly and publish a yearly water quality report, called a Consumer Confidence Report." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3141,13 +3307,34 @@
 
     },
     "Class A" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Clase A"
+          }
+        }
+      }
     },
     "Class B" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Clase B"
+          }
+        }
+      }
     },
     "Class B UV is only for water that's already safe" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La luz UV Clase B es solo para agua que ya es segura"
+          }
+        }
+      }
     },
     "Clear checklist" : {
 
@@ -3172,7 +3359,14 @@
 
     },
     "Coliform bacteria were found, so the score can't go above %lld." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se encontraron bacterias coliformes, así que la puntuación no puede superar %lld."
+          }
+        }
+      }
     },
     "Coliform bacteria were found. They are a warning sign that germs can get into your well. %@" : {
 
@@ -3422,6 +3616,26 @@
         }
       }
     },
+    "Couldn't open the photo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo abrir la foto"
+          }
+        }
+      }
+    },
+    "Couldn't read the photo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se pudo leer la foto"
+          }
+        }
+      }
+    },
     "Countertop" : {
 
     },
@@ -3514,8 +3728,15 @@
     "Dashed line and shaded band: forecast and its likely range. Predicted — not a test result." : {
 
     },
-    "Data in this app" : {
-
+    "Data & Sources" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Datos y fuentes"
+          }
+        }
+      }
     },
     "Data we checked and excluded" : {
       "localizations" : {
@@ -3549,6 +3770,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Datos: %1$@. Estimaciones por sector censal generadas el %2$@."
+          }
+        }
+      }
+    },
+    "Datasets" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Conjuntos de datos"
           }
         }
       }
@@ -3898,6 +4129,36 @@
     "Double-tap to mark this step done" : {
 
     },
+    "down from %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "menos que %@"
+          }
+        }
+      }
+    },
+    "Download date unknown" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fecha de descarga desconocida"
+          }
+        }
+      }
+    },
+    "Downloaded %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Descargado el %@"
+          }
+        }
+      }
+    },
     "Drinking" : {
 
     },
@@ -4055,7 +4316,14 @@
       }
     },
     "E. coli was found, so the score can't go above %lld." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Se encontró E. coli, así que la puntuación no puede superar %lld."
+          }
+        }
+      }
     },
     "E. coli was found. This means human or animal waste is getting into your well. %@" : {
 
@@ -4242,22 +4510,47 @@
 
     },
     "EPA 2024 limit, proposed for rescission in May 2026" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Límite de la EPA de 2024, propuesto para su anulación en mayo de 2026"
+          }
+        }
+      }
     },
     "EPA action level" : {
 
     },
     "EPA action level (10 ppb under the Lead and Copper Rule Improvements, effective Nov 2027; previously 15)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nivel de acción de la EPA (10 ppb según las Mejoras a la Regla de Plomo y Cobre, vigente desde nov. de 2027; antes 15)"
+          }
+        }
+      }
     },
-    "EPA Community Water System Service Area Boundaries." : {
-
-    },
-    "EPA drinking water standards and health advisories, CDC and NC DHHS guidance. See each Learn card for links." : {
-
+    "EPA drinking water limits" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Límites de la EPA para el agua potable"
+          }
+        }
+      }
     },
     "EPA has proposed removing its 10 ppt GenX limit. AquaShield still uses 10 ppt because it is more protective. NC DHHS set an older health goal of 140 ppt." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La EPA ha propuesto eliminar su límite de 10 ppt para GenX. AquaShield sigue usando 10 ppt porque protege más. El NC DHHS fijó una meta de salud anterior de 140 ppt."
+          }
+        }
+      }
     },
     "EPA health advisory" : {
 
@@ -4266,7 +4559,14 @@
 
     },
     "EPA limit" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Límite de la EPA"
+          }
+        }
+      }
     },
     "EPA MCL" : {
 
@@ -4278,10 +4578,24 @@
 
     },
     "EPA MCL (Revised Total Coliform Rule)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "MCL de la EPA (Regla Revisada de Coliformes Totales)"
+          }
+        }
+      }
     },
     "EPA proposed alternative level (never finalized; there is no enforceable federal limit)" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nivel alternativo propuesto por la EPA (nunca se finalizó; no hay un límite federal obligatorio)"
+          }
+        }
+      }
     },
     "EPA proposed limits in 1999 but never finalized them." : {
 
@@ -4290,7 +4604,14 @@
 
     },
     "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Regla Revisada de Coliformes Totales de la EPA; NC DHHS: en los pozos privados el resultado debe ser ausente"
+          }
+        }
+      }
     },
     "EPA secondary standard" : {
 
@@ -4302,6 +4623,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Regla de coliformes totales de la EPA"
+          }
+        }
+      }
+    },
+    "EPA water system service areas" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Áreas de servicio de los sistemas de agua (EPA)"
           }
         }
       }
@@ -4403,13 +4734,34 @@
 
     },
     "example data" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "datos de ejemplo"
+          }
+        }
+      }
     },
     "Example data" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Datos de ejemplo"
+          }
+        }
+      }
     },
     "Example data: this forecast uses made-up numbers" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Datos de ejemplo: este pronóstico usa números inventados"
+          }
+        }
+      }
     },
     "Excellent" : {
 
@@ -4523,7 +4875,14 @@
 
     },
     "Filter" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Filtro"
+          }
+        }
+      }
     },
     "Filter certified to NSF/ANSI 53 for lead" : {
 
@@ -4574,7 +4933,14 @@
 
     },
     "Filters count only if certified for that contaminant, tested at or above your level, and not expired. Health results take away up to 30 points each. Taste and staining issues take away 10 at most, all together. Anything over a health limit holds the score at 40 or lower; coliform bacteria hold it at 40 or lower, and E. coli at 10 or lower." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Los filtros cuentan solo si están certificados para ese contaminante, se probaron a su nivel o más, y no están vencidos. Cada resultado de salud resta hasta 30 puntos. Los problemas de sabor y manchas restan 10 como máximo, en total. Cualquier resultado por encima de un límite de salud deja la puntuación en 40 o menos; las bacterias coliformes la dejan en 40 o menos, y E. coli en 10 o menos."
+          }
+        }
+      }
     },
     "Filters that cover your water" : {
 
@@ -4650,6 +5016,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Encuentre su informe del agua"
+          }
+        }
+      }
+    },
+    "Finds which public water system serves an address, checked on your phone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Encuentra qué sistema público de agua abastece una dirección; se consulta en su teléfono."
+          }
+        }
+      }
+    },
+    "Finds which public water system serves an address. %lld NC systems, checked on your phone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Encuentra qué sistema público de agua abastece una dirección. %lld sistemas de Carolina del Norte; se consulta en su teléfono."
           }
         }
       }
@@ -4910,7 +5296,14 @@
 
     },
     "General information, not medical advice · County data is example data" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Información general, no es consejo médico · Los datos del condado son de ejemplo"
+          }
+        }
+      }
     },
     "GenX" : {
 
@@ -5131,8 +5524,15 @@
     "Health effects" : {
 
     },
-    "Health results take away up to 30 points each. Taste and staining issues like iron, hardness or pH take away less. Any result at or above a health limit holds the score at 40 or lower. E. coli holds it at 10 or lower." : {
-
+    "Health results take away up to 30 points each. Taste and staining issues like iron, hardness or pH take away 10 at most, all together. Any result at or above a health limit holds the score at 40 or lower; coliform bacteria hold it at 40 or lower, and E. coli at 10 or lower." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Cada resultado de salud resta hasta 30 puntos. Los problemas de sabor y manchas, como el hierro, la dureza o el pH, restan 10 como máximo, en total. Cualquier resultado igual o superior a un límite de salud deja la puntuación en 40 o menos; las bacterias coliformes la dejan en 40 o menos, y E. coli en 10 o menos."
+          }
+        }
+      }
     },
     "Health-based limit" : {
 
@@ -5479,6 +5879,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "In %1$@ County, %2$@%% of tested wells were above the %3$@ standard."
+          }
+        }
+      }
+    },
+    "In %lld days" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "En %lld días"
           }
         }
       }
@@ -6142,6 +6552,16 @@
         }
       }
     },
+    "Legal limits (MCLs), action levels and health advisories each result is compared with." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Límites legales (MCL), niveles de acción y avisos de salud con los que se compara cada resultado."
+          }
+        }
+      }
+    },
     "Let's get your water tested" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -6218,9 +6638,6 @@
           }
         }
       }
-    },
-    "Limits and health information" : {
-
     },
     "Link to the report (optional)" : {
       "localizations" : {
@@ -6399,7 +6816,14 @@
       }
     },
     "Low pH can pull lead and copper from pipes. Test for both." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Un pH bajo puede sacar plomo y cobre de las tuberías. Analice ambos."
+          }
+        }
+      }
     },
     "Low-pH water corrodes plumbing." : {
 
@@ -6675,7 +7099,14 @@
 
     },
     "Monthly county medians for the seasonal model. Example data: made-up values, not real test results." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Medianas mensuales del condado para el modelo estacional. Datos de ejemplo: valores inventados, no resultados reales."
+          }
+        }
+      }
     },
     "Monthly median and top 10%% of wells, %@" : {
 
@@ -6854,8 +7285,15 @@
     "NCDEQ: PFAS Treatment System Assistance Program" : {
 
     },
-    "NCWELL database (Eaves et al. 2021, UNC Superfund Research Program), 1998–2019, with %@'s model estimates." : {
-
+    "NCWELL private well tests" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Análisis de pozos privados NCWELL"
+          }
+        }
+      }
     },
     "Near guideline" : {
 
@@ -6996,7 +7434,14 @@
       }
     },
     "Nitrate reported as" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nitrato reportado como"
+          }
+        }
+      }
     },
     "Nitrate, arsenic and other metals" : {
 
@@ -7057,6 +7502,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sin fecha"
+          }
+        }
+      }
+    },
+    "No filters added" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No hay filtros agregados"
           }
         }
       }
@@ -7185,6 +7640,16 @@
     },
     "No results for this yet." : {
 
+    },
+    "No results found" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se encontraron resultados"
+          }
+        }
+      }
     },
     "No results yet. Start with the Risk Check." : {
 
@@ -7436,6 +7901,16 @@
         }
       }
     },
+    "Not scheduled" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No programado"
+          }
+        }
+      }
+    },
     "Not set" : {
 
     },
@@ -7466,6 +7941,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Sin analizar"
+          }
+        }
+      }
+    },
+    "Not yet checked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Aún no verificado"
           }
         }
       }
@@ -7524,6 +8009,16 @@
     },
     "Now" : {
 
+    },
+    "NSF certified filter listings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Listados de filtros certificados por NSF"
+          }
+        }
+      }
     },
     "NSF, IAPMO, WQA, CSA and UL all list certified products online. Look for a claim for your contaminant tested at or above your level." : {
 
@@ -7670,7 +8165,14 @@
 
     },
     "Only NSF/ANSI 55 Class A counts for germs. Class B is for water that's already safe." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Solo la NSF/ANSI 55 Clase A cuenta para los gérmenes. La Clase B es para agua que ya es segura."
+          }
+        }
+      }
     },
     "Only products certified for %@ at your levels. Sorted by coverage, then yearly cost." : {
 
@@ -7684,6 +8186,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Abrir Configuración"
+          }
+        }
+      }
+    },
+    "Open source for %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Abrir la fuente de %@"
           }
         }
       }
@@ -7742,6 +8254,16 @@
     "Our household may qualify for income-based help" : {
 
     },
+    "Our water system maps only cover North Carolina. Choose your water source on the next screen." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Nuestros mapas de sistemas de agua solo cubren Carolina del Norte. Elija su fuente de agua en la siguiente pantalla."
+          }
+        }
+      }
+    },
     "out of 100" : {
       "localizations" : {
         "es" : {
@@ -7764,7 +8286,14 @@
       }
     },
     "Outside range" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Fuera de rango"
+          }
+        }
+      }
     },
     "Over" : {
 
@@ -8161,7 +8690,14 @@
 
     },
     "proposed level" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "nivel propuesto"
+          }
+        }
+      }
     },
     "Public water systems publish a yearly Consumer Confidence Report that shows what is in your water. Ask your water provider for a copy. You can still explore well-water risk in North Carolina." : {
       "extractionState" : "stale",
@@ -8227,7 +8763,14 @@
 
     },
     "Radon is a radioactive gas from uranium in bedrock. It escapes from water into the air when you shower or run water, and breathing it raises lung cancer risk. EPA also proposed a stricter level of 300 pCi/L. Neither level was finalized." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El radón es un gas radiactivo que proviene del uranio de la roca. Pasa del agua al aire cuando se ducha o abre la llave, y respirarlo aumenta el riesgo de cáncer de pulmón. La EPA también propuso un nivel más estricto de 300 pCi/L. Ninguno de los dos niveles se finalizó."
+          }
+        }
+      }
     },
     "Radon is a radioactive gas made as uranium in bedrock breaks down. It dissolves in groundwater, especially in granite areas." : {
 
@@ -9460,12 +10003,16 @@
       }
     },
     "Something went wrong" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Algo salió mal"
+          }
+        }
+      }
     },
     "Sources" : {
-
-    },
-    "Sources and data" : {
 
     },
     "Spring" : {
@@ -9913,6 +10460,16 @@
     "tests" : {
 
     },
+    "Tests from 1998–2019, published 2021" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Análisis de 1998 a 2019, publicados en 2021"
+          }
+        }
+      }
+    },
     "Tests still needed" : {
 
     },
@@ -9983,7 +10540,14 @@
 
     },
     "The goal is zero because no level is known to be safe. 10 ppb is the action level for taking steps (from Nov 2027; it was 15 ppb)." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "La meta es cero porque no se conoce ningún nivel seguro. 10 ppb es el nivel de acción para tomar medidas (desde nov. de 2027; antes era 15 ppb)."
+          }
+        }
+      }
     },
     "The kidneys" : {
 
@@ -10012,10 +10576,24 @@
 
     },
     "The lab reported nitrate as NO₃. We converted it to nitrate as nitrogen (÷ 4.43) to compare with the EPA limit." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El laboratorio reportó el nitrato como NO₃. Lo convertimos a nitrato como nitrógeno (÷ 4.43) para compararlo con el límite de la EPA."
+          }
+        }
+      }
     },
     "The lab's detection limit is at or above the EPA limit, so this result can't confirm the water is under the limit." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El límite de detección del laboratorio es igual o mayor que el límite de la EPA, así que este resultado no puede confirmar que el agua esté por debajo del límite."
+          }
+        }
+      }
     },
     "The name was hard to read; we matched it to the closest test." : {
 
@@ -10035,7 +10613,14 @@
       }
     },
     "The report doesn't say if nitrate is \"as N\" or \"as NO₃\". Choose the one your lab used." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "El informe no dice si el nitrato está «como N» o «como NO₃». Elija la que usó su laboratorio."
+          }
+        }
+      }
     },
     "The rock beneath you" : {
       "localizations" : {
@@ -10087,7 +10672,14 @@
 
     },
     "There is no known safe level of lead, and EPA's health goal is zero. Find the source and retest, especially if children or a pregnant person live here." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No se conoce ningún nivel seguro de plomo y la meta de salud de la EPA es cero. Busque el origen y vuelva a analizar, sobre todo si aquí viven niños o una persona embarazada."
+          }
+        }
+      }
     },
     "There's a well head or pressure tank, and no water bill." : {
       "localizations" : {
@@ -10113,7 +10705,14 @@
       }
     },
     "These charts use made-up numbers to show how the forecast works. They are not real well-test results." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Estos gráficos usan números inventados para mostrar cómo funciona el pronóstico. No son resultados reales de análisis de pozos."
+          }
+        }
+      }
     },
     "These estimates come from private well tests. If your home uses city or county water, they don't describe your tap water. Your utility's yearly water quality report does." : {
       "localizations" : {
@@ -10156,6 +10755,16 @@
     },
     "Thin gray line: county median from past tests" : {
 
+    },
+    "This address is outside North Carolina" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Esta dirección está fuera de Carolina del Norte"
+          }
+        }
+      }
     },
     "This can't be undone." : {
 
@@ -10363,7 +10972,14 @@
       }
     },
     "Trend" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tendencia"
+          }
+        }
+      }
     },
     "Trend data isn't available" : {
 
@@ -10575,6 +11191,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "hasta que toque cambiar %@"
+          }
+        }
+      }
+    },
+    "up from %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "más que %@"
           }
         }
       }
@@ -10811,7 +11437,14 @@
       }
     },
     "UV class" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Clase de UV"
+          }
+        }
+      }
     },
     "UV disinfection (NSF/ANSI 55)" : {
 
@@ -10872,7 +11505,14 @@
 
     },
     "Watch" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Vigilar"
+          }
+        }
+      }
     },
     "Watch out for water scams" : {
 
@@ -10963,9 +11603,6 @@
         }
       }
     },
-    "Water system service areas (address lookup)" : {
-
-    },
     "Water that sat in pipes overnight picks up more copper." : {
 
     },
@@ -10982,8 +11619,15 @@
         }
       }
     },
-    "We couldn't find that address. Try again, or choose your county." : {
-
+    "We couldn't find that address. Check the spelling, or choose your county instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No encontramos esa dirección. Revise cómo está escrita o elija su condado."
+          }
+        }
+      }
     },
     "We couldn't find that address. Try including the town and \"NC\", for example \"123 Main St, Monroe, NC\"." : {
       "localizations" : {
@@ -11019,6 +11663,16 @@
         }
       }
     },
+    "We couldn't get your location. Type your address, or choose your county." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No pudimos obtener su ubicación. Escriba su dirección o elija su condado."
+          }
+        }
+      }
+    },
     "We couldn't look up that address. Check your internet connection and try again." : {
       "localizations" : {
         "es" : {
@@ -11032,8 +11686,15 @@
     "We couldn't open that photo. Try another photo or enter manually." : {
 
     },
-    "We couldn't read this photo. Try better lighting or enter manually." : {
-
+    "We couldn't read this photo. Lay the report flat in good light and try again, or enter your results by hand." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No pudimos leer esta foto. Ponga el informe plano con buena luz e inténtelo de nuevo, o escriba sus resultados a mano."
+          }
+        }
+      }
     },
     "We couldn't search right now. Check your internet connection." : {
       "localizations" : {
@@ -11056,6 +11717,16 @@
     },
     "We read %lld results" : {
 
+    },
+    "We read the page but found no test results. Make sure it's the page with the results table, or enter them by hand." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Leímos la página pero no encontramos resultados. Asegúrese de que sea la página con la tabla de resultados, o escríbalos a mano."
+          }
+        }
+      }
     },
     "We use it for local facts and help programs. It stays on this phone." : {
       "extractionState" : "stale",
@@ -11515,6 +12186,16 @@
     },
     "Which filter type can reduce PFAS?" : {
 
+    },
+    "Which filters are certified, and for what. %lld products included." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Qué filtros están certificados y para qué. Incluye %lld productos."
+          }
+        }
+      }
     },
     "Which is a common source of nitrate?" : {
 
