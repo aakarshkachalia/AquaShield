@@ -5,6 +5,19 @@
   A private, on-device iOS app for North Carolina homes on city water or private wells.
 </p>
 
+<p align="center">
+  <img src="AppStore-Screenshots/iPhone-6.3in/03-dashboard-city.png" width="230" alt="Dashboard with the Water Health Score dial">
+  <img src="AppStore-Screenshots/iPhone-6.3in/05-kitchen-water-health-score.png" width="230" alt="Kitchen tap Water Health Score with filter effects">
+  <img src="AppStore-Screenshots/iPhone-6.3in/06-what-to-do.png" width="230" alt="What to do: free fixes first, then certified treatment">
+</p>
+
+---
+
+## Try it
+
+- **TestFlight:** _coming soon — public link will be added here._ <!-- TESTFLIGHT_LINK -->
+- **Build it yourself:** see [Getting started](#getting-started). Turn on **Demo Mode** in Settings to explore with sample households.
+
 ---
 
 ## The problem
@@ -41,6 +54,7 @@ AquaShield turns test results, utility data and filter certifications into a cle
 - Add the drinking-water, whole-house and shower filters installed in your home.
 - Reductions are based on **individual NSF/ANSI certification claims**, not marketing. A claim only counts if your water is within the level it was tested at and the filter isn't past its replacement date.
 - Shower filters count for chlorine only, because that's all the shower standard (NSF/ANSI 177) covers.
+- Germs are held to a stricter bar: UV counts only if it is **NSF/ANSI 55 Class A**, NSF/ANSI 244 units count only on treated city water, and cyst claims count for cysts only.
 
 ### Household risk
 - Optional profiles for each family member (nickname only): age group, pregnancy, infants on formula, how much tap water they drink.
@@ -72,25 +86,26 @@ AquaShield turns test results, utility data and filter certifications into a cle
 - **All household and health data stays on your phone.** No accounts, no analytics, no tracking, no server.
 - Your address is sent only to Apple to find its location. The water-system lookup runs entirely on the device.
 - Weather alerts (National Weather Service) and nearby-help search (Apple Maps) are **opt-in** and use the coarsest location that works.
-- Every outbound request is listed in **Settings → Privacy & Sources**.
+- Every outbound request is listed in **Settings → Privacy & Sources**, and every dataset, with its date and link, in **Settings → Data & Sources**.
 
 ---
 
 ## Data and research
 
-| Data | Source |
-|---|---|
-| Drinking water limits (MCLs, action levels, health advisories) | U.S. EPA drinking water regulations |
-| Water system service areas | U.S. EPA Community Water System Service Area Boundaries |
-| Census-tract well water data | NCWELL tract- and county-level distributions |
-| Census tract geometry | U.S. Census TIGER/Line, NC tracts |
-| Filter certification standards | NSF/ANSI 42, 53, 55, 58, 62, 177, 401, 44, 244, P231 |
+| Data | Source | Date |
+|---|---|---|
+| Drinking water limits (MCLs, action levels, health advisories) | [U.S. EPA National Primary Drinking Water Regulations](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations) and the linked EPA rule pages | Checked Dec 23, 2026 |
+| Water system service areas | [U.S. EPA Community Water System Service Area Boundaries](https://www.epa.gov/ground-water-and-drinking-water/community-water-system-service-area-boundaries) | Downloaded Oct 24, 2026 |
+| Private well test data | [NCWELL database](https://doi.org/10.15139/S3/BDQG9O) (Eaves et al., UNC Superfund Research Program) | Tests 1998–2019, published 2021 |
+| Census tract geometry | U.S. Census TIGER/Line, NC tracts | — |
+| Certified filters | [NSF certified product listings](https://info.nsf.org/Certified/DWTU/) | Checked Dec 23, 2026 |
+| Hardness scale | [USGS Water Science School](https://www.usgs.gov/water-science-school/science/hardness-water) | Checked Dec 23, 2026 |
 
-**Source tracking.** Every regulatory value and certification note carries its source, URL and last-verified date, recorded in `VerificationRegister.json`. Values still awaiting manual verification are listed in a debug-only Data Review screen.
+**Source tracking.** Every limit carries its source name, URL and the date it was checked against that page (`ContaminantLimits.json`, with the notes in `VerificationRegister.json`). Lead uses EPA's 10 ppb action level under the Lead and Copper Rule Improvements; radon is compared with EPA's never-finalized 4,000 pCi/L proposal and says so; GenX keeps EPA's 10 ppt limit and notes its proposed rescission.
 
 **Well risk model.** The repo includes a Python pipeline that estimates, for each NC census tract, the likelihood of elevated **arsenic, lead, manganese and nitrate** in private wells. It combines NCWELL testing data with local geology features, compares against a baseline, checks calibration and feature importance, and exports the results the app uses for its area maps. These are area-level estimates, not a substitute for testing your own well.
 
-**Sample data.** Filter products, county trend data and some county well figures bundled with the app are clearly labeled samples for demonstration. They are not presented as real measurements.
+**Example data.** County trend data and some county well figures are placeholders until real aggregates are available. Every screen that uses them says **"Example data"**, and they are never shown as real measurements. The bundled filters are real NSF-listed models, each linked to its listing.
 
 ---
 
@@ -102,7 +117,7 @@ AquaShield turns test results, utility data and filter certifications into a cle
 - **MapKit** for address search and service-area maps
 - **VisionKit + Vision** for on-device lab report scanning
 - **XCTest** unit and UI tests, including relaunch/persistence tests and automated screenshots
-- **Python** (pandas/geopandas-style pipeline) for the well risk model and boundary data
+- **Python** (pandas, geopandas, scikit-learn, matplotlib) for the well risk model and boundary data
 
 ---
 
@@ -136,17 +151,19 @@ AquaShield/
 
 ## Getting started
 
-**Requirements:** a Mac with the latest Xcode and an iOS simulator or device. <!-- add minimum iOS version from the project's deployment target -->
+**Requirements:** a Mac with Xcode 27 or later, and an iPhone or iPhone simulator running iOS 26 or later. No third-party packages to install.
 
 ```bash
-git clone https://github.com/<your-username>/AquaShield.git
+git clone https://github.com/aakarshkachalia/AquaShield.git
 cd AquaShield
 open AquaShield/AquaShield.xcodeproj
 ```
 
-Choose an iPhone simulator and press **⌘R**. To explore without your own data, turn on **Demo Mode** in Settings to load sample households; demo data never mixes with real data.
+1. Choose the **AquaShield** scheme and an iPhone (or simulator).
+2. To run on your own iPhone, pick your team under **Signing & Capabilities** for the app and both test targets.
+3. Press **⌘R**. To explore without your own data, turn on **Demo Mode** in Settings to load sample households; demo data never mixes with real data.
 
-**Run tests:** press **⌘U** in Xcode.
+**Run tests:** press **⌘U** with the **AquaShield** scheme. (The **AquaShieldDemo** scheme only records a paced demo tour.)
 
 **Rebuild the water-system boundaries:**
 ```bash
