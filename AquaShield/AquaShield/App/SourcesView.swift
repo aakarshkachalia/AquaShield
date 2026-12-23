@@ -32,7 +32,7 @@ struct SourcesView: View {
             DataSource(id: "county", name: String(localized: "County well facts (Risk Check)"),
                        detail: countyData?.source ?? "", isSample: countyData?.sample ?? true),
             DataSource(id: "trends", name: String(localized: "Seasonal trends and forecast"),
-                       detail: String(localized: "Monthly county medians used by the seasonal model. Placeholder values for development."),
+                       detail: String(localized: "Monthly county medians for the seasonal model. Example data: made-up values, not real test results."),
                        isSample: trends?.isSample ?? true),
             DataSource(id: "sampleReport", name: String(localized: "Sample lab report"),
                        detail: String(localized: "A made-up report for trying the scanner. Not a real test result."),

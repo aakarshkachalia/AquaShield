@@ -215,7 +215,7 @@ struct SeasonalChallengeCard: View {
         let earned = wellCare.state.isUnlocked(.seasonalScout)
         VStack(alignment: .leading, spacing: 0) {
             if challenge.isSampleData {
-                SampleDataBanner(text: "Sample data: forecast uses placeholder numbers")
+                SampleDataBanner(text: "Example data: this forecast uses made-up numbers")
             }
             HStack(alignment: .top, spacing: Spacing.m) {
                 IconTile(systemImage: "leaf.fill", color: .statusSafe)

@@ -21,7 +21,7 @@ nonisolated struct TestingContact: Identifiable, Sendable {
     static func samples(county: String?, source: WaterSource = .notSure) -> [TestingContact] {
         let countyName = county.map { String(localized: "\($0) County Health Department") }
             ?? String(localized: "Your county health department")
-        return [
+        var contacts = [
             TestingContact(id: "county", name: countyName,
                            detail: source.showsWellCare
                                ? String(localized: "Sample entry: most NC counties test private wells. Call to ask about kits, fees and free testing.")
@@ -34,11 +34,20 @@ nonisolated struct TestingContact: Identifiable, Sendable {
                            url: WellResources.ncStateLab,
                            source: SourceRef(String(localized: "NC State Laboratory of Public Health"),
                                              url: WellResources.ncStateLab.absoluteString)),
-            TestingContact(id: "sample-lab", name: String(localized: "Sample Certified Lab A"),
-                           detail: String(localized: "Placeholder. Replace with a lab certified by NC for drinking water."),
-                           url: nil, source: SourceRef(String(localized: "Sample data — not a real lab"))),
         ]
+        #if DEBUG
+        // Development placeholder only; never shipped in Release builds.
+        contacts.append(debugPlaceholderLab)
+        #endif
+        return contacts
     }
+
+    #if DEBUG
+    static let debugPlaceholderLab = TestingContact(
+        id: "sample-lab", name: "Sample Certified Lab A",
+        detail: "Placeholder. Replace with a lab certified by NC for drinking water.",
+        url: nil, source: SourceRef("Example data — not a real lab"))
+    #endif
 }
 
 /// How to take a sample, by test. General guidance; the lab's own instructions come first.

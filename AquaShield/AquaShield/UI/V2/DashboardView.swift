@@ -341,10 +341,12 @@ struct DashboardView: View {
         return rows
     }
 
-    /// The county's mean as a multiple of the limit (sample data until real county data is added).
+    /// The county's mean as a multiple of the limit. Hidden while the bundled county means are example
+    /// (made-up) values, so no fake number is ever drawn next to a real result.
     private func countyRatio(_ target: ClaimTarget) -> Double? {
         guard let county = settings.county, let id = target.contaminantID,
               let record = countyData?.reportable(for: county).first(where: { $0.contaminantID == id }),
+              record.hasRealMean,
               let limit = TargetLimit.limit(for: target), limit.value > 0 else { return nil }
         let unit = ReadingUnit(rawValue: record.unit.replacingOccurrences(of: "/", with: "").replacingOccurrences(of: "µg", with: "ug"))
             ?? ReadingUnit.allCases.first { $0.label == record.unit }

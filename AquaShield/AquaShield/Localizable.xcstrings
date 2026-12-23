@@ -4355,6 +4355,15 @@
     "Everyone in the home, especially people who smoke." : {
 
     },
+    "example data" : {
+
+    },
+    "Example data" : {
+
+    },
+    "Example data: this forecast uses made-up numbers" : {
+
+    },
     "Excellent" : {
 
     },
@@ -4853,7 +4862,7 @@
     "General information, not medical advice" : {
 
     },
-    "General information, not medical advice · County data is sample" : {
+    "General information, not medical advice · County data is example data" : {
 
     },
     "GenX" : {
@@ -6614,7 +6623,7 @@
     "Month" : {
 
     },
-    "Monthly county medians used by the seasonal model. Placeholder values for development." : {
+    "Monthly county medians for the seasonal model. Example data: made-up values, not real test results." : {
 
     },
     "Monthly median and top 10%% of wells, %@" : {
@@ -7893,9 +7902,6 @@
         }
       }
     },
-    "Placeholder. Replace with a lab certified by NC for drinking water." : {
-
-    },
     "Places within about 25 miles of %@." : {
       "localizations" : {
         "es" : {
@@ -8682,13 +8688,8 @@
     "SAMPLE — Demo Lab" : {
 
     },
-    "Sample Certified Lab A" : {
-
-    },
-    "sample data" : {
-
-    },
     "Sample data" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -8697,9 +8698,6 @@
           }
         }
       }
-    },
-    "Sample data — not a real lab" : {
-
     },
     "Sample data · Demo Mode" : {
       "localizations" : {
@@ -8712,6 +8710,7 @@
       }
     },
     "Sample data: forecast uses placeholder numbers" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -10053,7 +10052,7 @@
         }
       }
     },
-    "These charts use made-up placeholder numbers for testing the app. They are not real well-test results." : {
+    "These charts use made-up numbers to show how the forecast works. They are not real well-test results." : {
 
     },
     "These estimates come from private well tests. If your home uses city or county water, they don't describe your tap water. Your utility's yearly water quality report does." : {

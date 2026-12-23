@@ -21,6 +21,10 @@ nonisolated struct CountyWellRecord: Codable, Sendable, Hashable {
     let sample: Bool
 
     var contaminantID: ContaminantID? { ContaminantID(rawValue: contaminant) }
+
+    /// False while `meanConcentration` is an example (made-up) value. Screens never draw a county
+    /// average from example data next to a real result.
+    var hasRealMean: Bool { !sample }
 }
 
 nonisolated struct CountyWellData: Codable, Sendable {

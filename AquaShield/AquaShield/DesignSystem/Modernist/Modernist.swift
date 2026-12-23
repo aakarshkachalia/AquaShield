@@ -260,7 +260,7 @@ extension M {
     struct Footer: View {
         var sample: Bool = false
         var body: some View {
-            Text(sample ? String(localized: "General information, not medical advice · County data is sample")
+            Text(sample ? String(localized: "General information, not medical advice · County data is example data")
                         : String(localized: "General information, not medical advice"))
                 .font(M.Font.tiny)
                 .foregroundStyle(M.Colors.muted)

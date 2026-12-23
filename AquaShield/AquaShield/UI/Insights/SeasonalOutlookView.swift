@@ -48,8 +48,8 @@ struct SeasonalOutlookView: View {
     private var sampleBanner: some View {
         Label {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("Sample data").font(M.Font.section)
-                Text("These charts use made-up placeholder numbers for testing the app. They are not real well-test results.")
+                Text("Example data").font(M.Font.section)
+                Text("These charts use made-up numbers to show how the forecast works. They are not real well-test results.")
                     .font(.subheadline)
             }
         } icon: {

@@ -374,10 +374,10 @@ struct SampleDataBanner: View {
     }
 }
 
-/// Inline "Sample data" tag for cards.
+/// Inline "Example data" tag for cards that show made-up placeholder values.
 struct SampleDataTag: View {
     var body: some View {
-        Label("Sample data", systemImage: "info.circle.fill")
+        Label("Example data", systemImage: "info.circle.fill")
             .font(.caption.weight(.semibold))
             .foregroundStyle(Color.textPrimary)
             .padding(.horizontal, Spacing.s)

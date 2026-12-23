@@ -69,7 +69,7 @@ struct ContaminantDetailView: View {
                         .font(M.Font.tiny).foregroundStyle(M.Colors.muted)
                         .padding(.horizontal, 20).padding(.top, 10)
 
-                    if let value = latest.value, let limit, let record = countyRecord {
+                    if let value = latest.value, let limit, let record = countyRecord, record.hasRealMean {
                         versusCounty(value: value, limit: limit, record: record)
                             .padding(.horizontal, 20).padding(.top, 24)
                     }
@@ -164,7 +164,7 @@ struct ContaminantDetailView: View {
     private func versusCounty(value: Double, limit: Double, record: CountyWellRecord) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             M.SectionHeader(title: String(localized: "You vs. \(record.nWells) \(record.county) County wells"),
-                            note: record.sample ? String(localized: "sample data") : nil)
+                            note: record.sample ? String(localized: "example data") : nil)
             HStack(spacing: 10) {
                 Text("× of limit").font(M.Font.tiny).foregroundStyle(M.Colors.muted).frame(width: 64, alignment: .leading)
                 M.LimitTrack(ratio: value / limit, countyRatio: record.meanConcentration / limit)
