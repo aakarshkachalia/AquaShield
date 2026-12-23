@@ -327,7 +327,8 @@ nonisolated struct WaterHealthScoreResult: Sendable, Equatable {
 // MARK: - Engine
 
 extension WellHealthScore {
-    nonisolated static let tapAestheticMaxTotal = 10.0
+    /// Same cap as the Well Health Score (`aestheticMaxTotal`).
+    nonisolated static var tapAestheticMaxTotal: Double { aestheticMaxTotal }
 
     nonisolated static func waterHealthScore(tap: TapLocation, source: WaterSource, readings: [Reading],
                          filters: [InstalledFilter], now: Date = .now) -> WaterHealthScoreResult {
@@ -343,16 +344,17 @@ extension WellHealthScore {
 
         // Score.
         var healthPenalty = 0.0
-        var aestheticPenalty = 0.0
+        var aestheticPenalties: [Double] = []
         for item in items {
             switch item.limit?.kind {
             case .health, .mustBeAbsent: healthPenalty += item.penalty
-            case .aesthetic: aestheticPenalty += item.penalty
+            case .aesthetic: aestheticPenalties.append(item.penalty)
             case nil: break
             }
-            aestheticPenalty += item.stainingPenalty
+            aestheticPenalties.append(item.stainingPenalty)
         }
-        var score = Int(max(0, 100 - healthPenalty - min(aestheticPenalty, tapAestheticMaxTotal)).rounded())
+        // Shared aesthetic rule (same as the Well Health Score): all taste/staining points together ≤ 10.
+        var score = Int(max(0, 100 - healthPenalty - aestheticTotal(aestheticPenalties)).rounded())
         var capReason: String?
         if items.contains(where: { $0.level == .unsafe && $0.limit?.kind == .health }) {
             score = min(score, healthExceedanceCap)

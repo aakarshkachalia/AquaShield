@@ -75,11 +75,15 @@ nonisolated struct Interpretation: Sendable {
         case .range(let low, let high):
             let inRange = (low...high).contains(value)
             let range = "\(formatNumber(low))–\(formatNumber(high))"
-            let sentence: String
+            var sentence: String
             if inRange {
                 sentence = String(localized: "Your \(info.name) is \(reading), inside the recommended range of \(range). There is no health-based limit for \(info.name).")
             } else if value < low {
                 sentence = String(localized: "Your \(info.name) is \(reading), below the recommended range of \(range). There is no health-based limit for \(info.name), but \(info.practicalImpact ?? "").")
+                // Low pH only costs aesthetic points; lead and copper are scored on their own readings.
+                if id == .pH {
+                    sentence += " " + String(localized: "Low pH can pull lead and copper from pipes. Test for both.")
+                }
             } else {
                 sentence = String(localized: "Your \(info.name) is \(reading), above the recommended range of \(range). There is no health-based limit for \(info.name), but \(info.practicalImpactHigh ?? info.practicalImpact ?? "").")
             }

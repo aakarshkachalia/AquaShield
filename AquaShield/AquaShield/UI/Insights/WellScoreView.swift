@@ -147,7 +147,7 @@ struct WellScoreView: View {
             .dsCard()
             DS.InfoCard(systemImage: DS.Icon.score, title: String(localized: "Starts at 100"),
                         message: String(localized: "Each result close to its limit takes points away."),
-                        learnMore: String(localized: "Health results take away up to 30 points each. Taste and staining issues like iron, hardness or pH take away less. Any result at or above a health limit holds the score at 40 or lower. E. coli holds it at 10 or lower."))
+                        learnMore: String(localized: "Health results take away up to 30 points each. Taste and staining issues like iron, hardness or pH take away 10 at most, all together. Any result at or above a health limit holds the score at 40 or lower; coliform bacteria hold it at 40 or lower, and E. coli at 10 or lower."))
         }
     }
 

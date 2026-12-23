@@ -14,11 +14,14 @@ import Foundation
 /// | Reading                         | Penalty                                              |
 /// |---------------------------------|------------------------------------------------------|
 /// | Health-based, numeric           | `30 × min(value / limit, 1)`                         |
-/// | Aesthetic guideline, numeric    | `10 × min(value / guideline, 1.5)` (max 15)          |
-/// | Manganese                       | `10 × value / 50 ppb` (max 10) **plus** `30 × min(value / 300 ppb advisory, 1)` |
-/// | pH outside 6.5–8.5              | `10 × min(pH units outside the range, 1.5)` (max 15) |
-/// | Hardness                        | Hard: 3, Very hard: 5, otherwise 0                   |
+/// | Aesthetic guideline, numeric    | `10 × min(value / guideline, 1.5)` (taste/staining)  |
+/// | Manganese                       | `10 × value / 50 ppb` (staining) **plus** `30 × min(value / 300 ppb advisory, 1)` (health) |
+/// | pH outside 6.5–8.5              | `10 × min(pH units outside the range, 1.5)` (taste/corrosion) |
+/// | Hardness                        | Hard: 3, Very hard: 5, otherwise 0 (scale)           |
 /// | Bacteria detected               | 30                                                   |
+///
+/// All taste/staining points together (iron, pH, manganese staining, hardness, …) take at most 10
+/// (`aestheticTotal`, shared with the Water Health Score). Health points are not capped this way.
 ///
 /// Then apply hard caps, in this order:
 /// 1. Any health-based limit (or health advisory) met or exceeded → score ≤ 40 (always the "Unsafe" band).
@@ -41,8 +44,17 @@ nonisolated enum WellHealthScore {
     static let bacteriaPenalty = 30.0
     static let healthExceedanceCap = 40
     static let eColiCap = 10
+    /// The most points all taste and staining issues together can take, in both scores.
+    static let aestheticMaxTotal = 10.0
 
     // MARK: Shared rules (Well Health Score and Water Health Score)
+
+    /// The one aesthetic rule both scores use: taste and staining points (iron, pH, manganese staining,
+    /// hardness, …) are added together and capped at `aestheticMaxTotal`, so nuisance issues alone can
+    /// never pull a score below 90.
+    static func aestheticTotal(_ penalties: [Double]) -> Double {
+        min(penalties.reduce(0, +), aestheticMaxTotal)
+    }
 
     /// The one germ rule both scores use, so they can't drift apart: E. coli → at most 10; total coliform
     /// without E. coli → at most 40 (a health exceedance). Nil when no germs were found.
@@ -53,7 +65,8 @@ nonisolated enum WellHealthScore {
     }
 
     /// The one manganese rule both scores use: a health penalty against the 300 ppb EPA health advisory
-    /// (up to 30), plus a staining/taste penalty against the 50 ppb secondary standard, capped at 10.
+    /// (up to 30), plus a staining/taste penalty against the 50 ppb secondary standard, capped at 10
+    /// (and shared with the other aesthetic points through `aestheticTotal`).
     static let manganeseAestheticCap = 10.0
 
     static func manganesePenalty(ppb value: Double) -> (health: Double, aesthetic: Double) {
@@ -132,6 +145,8 @@ nonisolated enum WellHealthScore {
         let id: ContaminantID
         let penalty: Double
         let interpretation: Interpretation
+        /// The taste/staining part of `penalty`, before the shared aesthetic cap.
+        var aestheticPenalty = 0.0
         var nextAction: String { interpretation.nextAction }
     }
 
@@ -160,9 +175,10 @@ nonisolated enum WellHealthScore {
 
         for (id, value) in input.values {
             let interpretation = Interpretation.interpret(id, value: value)
-            let penalty = penalty(for: id, value: value)
-            if penalty > 0 {
-                factors.append(Factor(id: id, penalty: penalty, interpretation: interpretation))
+            let parts = penaltyParts(for: id, value: value)
+            if parts.health + parts.aesthetic > 0 {
+                factors.append(Factor(id: id, penalty: parts.health + parts.aesthetic, interpretation: interpretation,
+                                      aestheticPenalty: parts.aesthetic))
             }
         }
         for (id, present) in input.presence where present {
@@ -173,7 +189,8 @@ nonisolated enum WellHealthScore {
         let eColiPositive = input.presence[.eColi] == true
         let healthExceeded = factors.contains { $0.interpretation.isHealthExceedance }
 
-        let raw = max(0, 100 - factors.reduce(0) { $0 + $1.penalty })
+        let healthPoints = factors.reduce(0) { $0 + $1.penalty - $1.aestheticPenalty }
+        let raw = max(0, 100 - healthPoints - aestheticTotal(factors.map(\.aestheticPenalty)))
         var score = Int(raw.rounded())
         if healthExceeded { score = min(score, healthExceedanceCap) }
         if let cap = germCap(eColi: eColiPositive, coliform: input.presence[.totalColiform] == true) {
@@ -199,35 +216,41 @@ nonisolated enum WellHealthScore {
                       factors: factors, eColiPositive: eColiPositive, healthLimitExceeded: healthExceeded)
     }
 
+    /// One reading's points before any cap (health + taste/staining).
     static func penalty(for id: ContaminantID, value: Double) -> Double {
-        if id == .manganese {
-            let parts = manganesePenalty(ppb: value)
-            return parts.health + parts.aesthetic
-        }
+        let parts = penaltyParts(for: id, value: value)
+        return parts.health + parts.aesthetic
+    }
+
+    /// One reading's points, split into health and taste/staining. pH and hardness are aesthetic only:
+    /// low pH can free lead and copper from pipes, but those are scored on their own readings.
+    static func penaltyParts(for id: ContaminantID, value: Double) -> (health: Double, aesthetic: Double) {
+        if id == .manganese { return manganesePenalty(ppb: value) }
         let info = id.info
         switch info.limit {
         case .maximum(let limit):
-            var total: Double
+            var health = 0.0
+            var aesthetic = 0.0
             switch info.limitType {
-            case .health: total = healthWeight * min(value / limit, 1)
-            case .aesthetic: total = aestheticWeight * min(value / limit, aestheticMaxFraction)
+            case .health: health = healthWeight * min(value / limit, 1)
+            case .aesthetic: aesthetic = aestheticWeight * min(value / limit, aestheticMaxFraction)
             }
             if let advisory = info.healthAdvisory {
-                total += healthWeight * min(value / advisory.value, 1)
+                health += healthWeight * min(value / advisory.value, 1)
             }
-            return total
+            return (health, aesthetic)
         case .range(let low, let high):
             let outside = value < low ? low - value : (value > high ? value - high : 0)
-            return pHWeight * min(outside, pHMaxUnits)
+            return (0, pHWeight * min(outside, pHMaxUnits))
         case .none:
             let band = info.classBands.firstIndex { b in b.upTo.map { value <= $0 } ?? true }
             switch band {
-            case 2: return hardPenalty
-            case 3: return veryHardPenalty
-            default: return 0
+            case 2: return (0, hardPenalty)
+            case 3: return (0, veryHardPenalty)
+            default: return (0, 0)
             }
         case .mustBeAbsent:
-            return value > 0 ? bacteriaPenalty : 0
+            return (value > 0 ? bacteriaPenalty : 0, 0)
         }
     }
 }
