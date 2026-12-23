@@ -231,4 +231,32 @@ final class RiskEngineTests: XCTestCase {
     func testNorfolkVirginiaIsOutsideNC() throws {
         XCTAssertNil(try database().tract(containing: CLLocationCoordinate2D(latitude: 36.85, longitude: -76.29)))
     }
+
+    /// The UI uses the background-thread lookup; it must give the same answers.
+    func testOffMainTractLookupMatches() async throws {
+        let db = try database()
+        let monroe = CLLocationCoordinate2D(latitude: 34.9716, longitude: -80.5510)
+        let offMain = await db.tractOffMain(containing: monroe)
+        XCTAssertEqual(offMain?.fips, db.tract(containing: monroe)?.fips)
+        let norfolk = await db.tractOffMain(containing: CLLocationCoordinate2D(latitude: 36.85, longitude: -76.29))
+        XCTAssertNil(norfolk)
+    }
+
+    func testAreaSelectionOutsideNCThrows() async throws {
+        let db = try database()
+        do {
+            _ = try await AreaLookup.selection(at: CLLocationCoordinate2D(latitude: 36.85, longitude: -76.29),
+                                               placeName: "Norfolk", in: db)
+            XCTFail("Expected outsideNC")
+        } catch AreaLookupError.outsideNC {
+            // expected
+        }
+    }
+
+    /// Bundled reference files are parsed once and shared.
+    func testBundledDataIsCached() {
+        XCTAssertNotNil(CountyWellData.bundled)
+        XCTAssertNotNil(CountyTrendData.bundled)
+        XCTAssertFalse(HelpLibrary.bundled.programs.isEmpty)
+    }
 }

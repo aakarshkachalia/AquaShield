@@ -16,7 +16,7 @@ struct ContaminantDetailView: View {
     @Environment(AppSettings.self) private var settings
     @Query(sort: \LabResult.date, order: .reverse) private var results: [LabResult]
     @Query(sort: \TreatmentSystem.addedAt) private var systems: [TreatmentSystem]
-    @State private var countyData = CountyWellData.loadBundled()
+    @State private var countyData = CountyWellData.bundled
 
     private var analyte: Analyte? { Analyte.allCases.first { $0.contaminant == id } }
 

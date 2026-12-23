@@ -16,8 +16,8 @@ struct CountyTrendChart: View {
     /// Your latest value, in the contaminant's stored unit.
     let yours: Double
 
-    @State private var trends = CountyTrendData.loadBundled()
-    @State private var countyData = CountyWellData.loadBundled()
+    @State private var trends = CountyTrendData.bundled
+    @State private var countyData = CountyWellData.bundled
 
     private struct Point: Identifiable {
         let date: Date

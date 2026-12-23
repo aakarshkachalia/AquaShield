@@ -49,6 +49,10 @@ nonisolated struct CountyTrendData: Sendable {
             .map { SeasonalForecast.Point(year: $0.year, month: $0.month, value: $0.median) }
     }
 
+    /// The app's bundled file, parsed once. Views use this instead of `loadBundled()`, because a
+    /// `@State` initial value is re-evaluated every time the view is re-created.
+    static let bundled: CountyTrendData? = loadBundled()
+
     static func loadBundled(from bundle: Bundle = .main) -> CountyTrendData? {
         guard let url = bundle.url(forResource: resourceName, withExtension: "csv"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return nil }

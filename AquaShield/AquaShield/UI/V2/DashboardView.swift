@@ -23,8 +23,8 @@ struct DashboardView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \LabResult.date, order: .reverse) private var results: [LabResult]
     @Query(sort: \TreatmentSystem.addedAt) private var systems: [TreatmentSystem]
-    @State private var trends = CountyTrendData.loadBundled()
-    @State private var countyData = CountyWellData.loadBundled()
+    @State private var trends = CountyTrendData.bundled
+    @State private var countyData = CountyWellData.bundled
     @State private var path: [Route] = []
     @State private var alertsOpen = false
     @State private var showingSource = false
@@ -102,8 +102,11 @@ struct DashboardView: View {
                 wellCare.reload()
                 wellCare.refreshBadges(testDates: wellCareContext.testDates, highRiskMonths: wellCareContext.highRiskMonths)
             }
-            .task(id: settings.waterSourceEstimate?.pwsid) {
-                guard let pwsid = settings.waterSourceEstimate?.pwsid else { sourceArea = nil; return }
+            // The service-area outline is only drawn in the source sheet, so don't parse the 2.4 MB
+            // boundary file during launch: load it (off the main thread) when the sheet opens.
+            .task(id: showingSource ? settings.waterSourceEstimate?.pwsid : nil) {
+                guard showingSource, let pwsid = settings.waterSourceEstimate?.pwsid else { return }
+                guard sourceArea?.pwsid != pwsid else { return }
                 sourceArea = await Task.detached { WaterSystemIndex.bundled?.areas.first { $0.pwsid == pwsid } }.value
             }
         }

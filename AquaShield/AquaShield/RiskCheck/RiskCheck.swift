@@ -36,6 +36,9 @@ nonisolated struct CountyWellData: Codable, Sendable {
     /// Stats from fewer tested wells than this are hidden.
     static let minimumWells = 10
 
+    /// The app's bundled file, decoded once (about 100 KB of JSON). Views use this instead of `loadBundled()`.
+    static let bundled: CountyWellData? = loadBundled()
+
     static func loadBundled(from bundle: Bundle = .main) -> CountyWellData? {
         guard let url = bundle.url(forResource: resourceName, withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return nil }

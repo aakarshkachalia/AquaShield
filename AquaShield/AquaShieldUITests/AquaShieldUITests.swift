@@ -84,6 +84,28 @@ final class AquaShieldUITests: XCTestCase {
         XCTAssertTrue(element.isSelected, "Expected \(element) to be selected", file: file, line: line)
     }
 
+    /// Target: launch to a usable dashboard (score dial on screen) in under 2 seconds on an iPhone 12-class
+    /// device. Measured from the launch call, so it also counts the test runner's own overhead.
+    @MainActor
+    func testLaunchToDashboardUnderTwoSeconds() throws {
+        let app = XCUIApplication()
+        // Set up a returning user with results, then measure a fresh cold launch.
+        app.launchArguments = ["-uiTestReset", "-uiTestSkipOnboarding", "-uiTestSource", "privateWell", "-uiTestSeedResults"]
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any)["dashboard.score"].waitForExistence(timeout: 15))
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
+
+        app.launchArguments = ["-uiTestSkipOnboarding", "-uiTestSource", "privateWell"]
+        let start = Date()
+        app.launch()
+        let dial = app.descendants(matching: .any)["dashboard.score"]
+        XCTAssertTrue(dial.waitForExistence(timeout: 10), "Dashboard never appeared")
+        let elapsed = Date().timeIntervalSince(start)
+        XCTContext.runActivity(named: "Launch to dashboard: \(String(format: "%.2f", elapsed)) s") { _ in }
+        XCTAssertLessThan(elapsed, 2.0, "Launch to dashboard took \(elapsed) s")
+    }
+
     @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.

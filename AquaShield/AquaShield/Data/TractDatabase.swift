@@ -144,9 +144,16 @@ nonisolated struct TractDatabase: Sendable {
         byFIPS[fips].map { tracts[$0] }
     }
 
-    /// The tract containing a coordinate, or nil if it is outside North Carolina.
+    /// The tract containing a coordinate, or nil if it is outside North Carolina. Scans every tract's
+    /// bounding box, then tests polygons: use `tractOffMain(containing:)` from UI code.
     func tract(containing coordinate: CLLocationCoordinate2D) -> Tract? {
         tracts.first { $0.contains(coordinate) }
+    }
+
+    /// `tract(containing:)` on a background thread, so the point-in-polygon test never blocks the UI.
+    func tractOffMain(containing coordinate: CLLocationCoordinate2D) async -> Tract? {
+        let database = self
+        return await Task.detached(priority: .userInitiated) { database.tract(containing: coordinate) }.value
     }
 
     /// Loads tracts.geojson and meta.json from the bundle. Slow (parses several MB); call off the main thread.

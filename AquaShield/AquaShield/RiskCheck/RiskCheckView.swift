@@ -17,8 +17,8 @@ struct RiskCheckView: View {
     @State private var pristine = RiskCheckDraft()
     @State private var resume: StepFlowResume?
     @State private var loaded = false
-    @State private var countyData = CountyWellData.loadBundled()
-    @State private var trends = CountyTrendData.loadBundled()
+    @State private var countyData = CountyWellData.bundled
+    @State private var trends = CountyTrendData.bundled
 
     private let order = RiskCheckStep.allCases
 

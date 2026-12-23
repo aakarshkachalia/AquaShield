@@ -79,6 +79,9 @@ nonisolated struct HelpProgram: Codable, Sendable, Identifiable, Hashable {
 nonisolated struct HelpLibrary: Codable, Sendable {
     let programs: [HelpProgram]
 
+    /// The app's bundled file, decoded once. Views use this instead of `loadBundled()`.
+    static let bundled: HelpLibrary = loadBundled()
+
     static func loadBundled(from bundle: Bundle = .main) -> HelpLibrary {
         guard let url = bundle.url(forResource: "HelpPrograms", withExtension: "json"),
               let data = try? Data(contentsOf: url),
@@ -88,7 +91,7 @@ nonisolated struct HelpLibrary: Codable, Sendable {
 
     /// Counties eligible for free PFAS sampling (from the program's own data).
     static var pfasTestingCounties: Set<String> {
-        Set(loadBundled().programs.first { $0.triggers.contains("pfas") && !$0.isStatewide }?.counties ?? [])
+        Set(bundled.programs.first { $0.triggers.contains("pfas") && !$0.isStatewide }?.counties ?? [])
     }
 
     func program(id: String) -> HelpProgram? { programs.first { $0.id == id } }

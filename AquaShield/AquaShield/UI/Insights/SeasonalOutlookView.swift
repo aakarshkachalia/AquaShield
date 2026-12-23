@@ -12,7 +12,7 @@ struct SeasonalOutlookView: View {
     let initialCounty: String?
 
     @Query(sort: \LabResult.date) private var results: [LabResult]
-    @State private var data = CountyTrendData.loadBundled()
+    @State private var data = CountyTrendData.bundled
     @State private var county = ""
     @State private var contaminant: ContaminantID = .nitrate
 

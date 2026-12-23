@@ -85,7 +85,7 @@ struct MyWaterView: View {
             .fullScreenCover(item: $questSession) { session in
                 ReportQuestView(report: session.report,
                                 context: WellCareContext.make(results: results, county: county,
-                                                              trends: CountyTrendData.loadBundled()))
+                                                              trends: CountyTrendData.bundled))
             }
             .sheet(item: $editingResult) { LabResultForm(existing: $0) }
         }

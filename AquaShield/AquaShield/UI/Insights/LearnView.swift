@@ -16,7 +16,7 @@ struct LearnView: View {
     private var context: WellCareContext {
         WellCareContext.make(results: results,
                              county: settings.effectiveCounty(savedWellCounty: savedWellCounty(savedWells, store: store)),
-                             trends: CountyTrendData.loadBundled())
+                             trends: CountyTrendData.bundled)
     }
 
     var body: some View {

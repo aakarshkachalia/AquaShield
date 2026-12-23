@@ -9,9 +9,9 @@
 import SwiftUI
 
 struct SourcesView: View {
-    @State private var programs = HelpLibrary.loadBundled().programs
-    @State private var countyData = CountyWellData.loadBundled()
-    @State private var trends = CountyTrendData.loadBundled()
+    @State private var programs = HelpLibrary.bundled.programs
+    @State private var countyData = CountyWellData.bundled
+    @State private var trends = CountyTrendData.bundled
 
     private struct DataSource: Identifiable {
         let id: String

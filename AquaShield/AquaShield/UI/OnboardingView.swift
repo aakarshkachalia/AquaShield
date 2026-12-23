@@ -379,7 +379,7 @@ struct OnboardingView: View {
     }
 
     private func setLocation(address: String, coordinate: CLLocationCoordinate2D) async {
-        let tract = tractStore.database?.tract(containing: coordinate)
+        let tract = await tractStore.database?.tractOffMain(containing: coordinate)
         draft.location = HomeLocation(address: address, latitude: coordinate.latitude, longitude: coordinate.longitude,
                                       county: tract?.countyName)
         draft.county = tract?.countyName ?? draft.county

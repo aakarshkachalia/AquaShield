@@ -64,7 +64,7 @@ enum AreaLookup {
         guard let placemark = placemarks.first, let location = placemark.location else {
             throw AreaLookupError.addressNotFound
         }
-        return try selection(at: location.coordinate, placeName: name(for: placemark) ?? trimmed, in: db)
+        return try await selection(at: location.coordinate, placeName: name(for: placemark) ?? trimmed, in: db)
     }
 
     static func lookupCurrentLocation(using fetcher: LocationFetcher, in db: TractDatabase) async throws -> AreaSelection {
@@ -76,12 +76,13 @@ enum AreaLookup {
         } catch {
             throw AreaLookupError.locationUnavailable
         }
-        return try selection(at: location.coordinate, placeName: String(localized: "Your current location"), in: db)
+        return try await selection(at: location.coordinate, placeName: String(localized: "Your current location"), in: db)
     }
 
+    /// The point-in-polygon test runs off the main thread.
     static func selection(at coordinate: CLLocationCoordinate2D, placeName: String,
-                          in db: TractDatabase) throws -> AreaSelection {
-        guard let tract = db.tract(containing: coordinate) else { throw AreaLookupError.outsideNC }
+                          in db: TractDatabase) async throws -> AreaSelection {
+        guard let tract = await db.tractOffMain(containing: coordinate) else { throw AreaLookupError.outsideNC }
         return AreaSelection(tract: tract, coordinate: coordinate, placeName: placeName)
     }
 

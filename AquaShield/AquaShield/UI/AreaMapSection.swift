@@ -80,14 +80,16 @@ struct AreaMapSection: View {
     }
 
     private func select(_ coordinate: CLLocationCoordinate2D) {
-        do {
-            selection = try AreaLookup.selection(at: coordinate,
-                                                 placeName: String(localized: "Point selected on the map"),
-                                                 in: database)
-            tapError = nil
-        } catch {
-            selection = nil
-            tapError = (error as? AreaLookupError)?.errorDescription
+        Task {
+            do {
+                selection = try await AreaLookup.selection(at: coordinate,
+                                                           placeName: String(localized: "Point selected on the map"),
+                                                           in: database)
+                tapError = nil
+            } catch {
+                selection = nil
+                tapError = (error as? AreaLookupError)?.errorDescription
+            }
         }
     }
 }

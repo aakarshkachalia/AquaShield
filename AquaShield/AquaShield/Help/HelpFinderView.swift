@@ -67,7 +67,7 @@ struct HelpFinderContent: View {
     @Environment(TractStore.self) private var store
     @Query(sort: \LabResult.date, order: .reverse) private var results: [LabResult]
     @Query(sort: \SavedWell.savedAt, order: .reverse) private var savedWells: [SavedWell]
-    @State private var library = HelpLibrary.loadBundled()
+    @State private var library = HelpLibrary.bundled
 
     private var county: String? {
         settings.effectiveCounty(savedWellCounty: savedWellCounty(savedWells, store: store))

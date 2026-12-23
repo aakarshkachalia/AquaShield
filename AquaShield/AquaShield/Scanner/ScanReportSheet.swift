@@ -60,7 +60,7 @@ struct ScanReportSheet: View {
                                 context: WellCareContext.make(
                                     results: results,
                                     county: settings.effectiveCounty(savedWellCounty: savedWellCounty(savedWells, store: store)),
-                                    trends: CountyTrendData.loadBundled()))
+                                    trends: CountyTrendData.bundled))
             }
             .onChange(of: photoItems) { _, items in
                 guard !items.isEmpty else { return }

@@ -42,7 +42,7 @@ nonisolated enum StormChecklist {
 struct StormModeView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(TractStore.self) private var store
-    @State private var library = HelpLibrary.loadBundled()
+    @State private var library = HelpLibrary.bundled
 
     var body: some View {
         ScrollView {

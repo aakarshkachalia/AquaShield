@@ -67,7 +67,7 @@ struct SettingsView: View {
                 }
                 NavigationLink("Report Quest reminders & badges") {
                     WellCareProgressView(context: WellCareContext.make(results: results, county: settings.county,
-                                                                      trends: CountyTrendData.loadBundled()))
+                                                                      trends: CountyTrendData.bundled))
                         .navigationTitle(settings.waterSource.careTitle)
                 }
             }
