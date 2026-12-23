@@ -1,5 +1,19 @@
+# Python
 .venv/
+__pycache__/
+
+# macOS
 .DS_Store
-data/raw/
+
+# Xcode
 xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+
+# Backups
+*.backup
+
+# Project data / assets kept out of the repo
+data/raw/
 Screenshots/
