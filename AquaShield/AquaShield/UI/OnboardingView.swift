@@ -67,6 +67,7 @@ struct OnboardingView: View {
     @State private var locating = false
     @State private var pickingCounty = false
     @State private var area: WaterSystemArea?
+    @State private var locationFailed = false
     @State private var lookingUp = false
 
     private var order: [OnboardingStep] {
@@ -208,9 +209,17 @@ struct OnboardingView: View {
                 .buttonStyle(.plain)
             }
             if search.isSearching || locating { ProgressView().frame(maxWidth: .infinity) }
-            if search.failed {
-                Text("We couldn't find that address. Try again, or choose your county.")
+            if let problem = search.problem {
+                Label(problem.message, systemImage: problem.symbol)
                     .font(DS.Typography.footnote).foregroundStyle(DS.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("onboarding.address.problem")
+            }
+            if locationFailed {
+                Label("We couldn't get your location. Type your address, or choose your county.",
+                      systemImage: "location.slash.fill")
+                    .font(DS.Typography.footnote).foregroundStyle(DS.Colors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             DS.ActionCard(systemImage: "location.fill", title: String(localized: "Use my current location")) {
                 Task { await useCurrentLocation() }
@@ -260,7 +269,7 @@ struct OnboardingView: View {
                     }
                     HStack(alignment: .top, spacing: DS.Space.m) {
                         DS.IconBadge(systemImage: estimate.kind == .likelyWell ? "drop.circle.fill"
-                                     : (estimate.kind == .unknown ? "questionmark.circle.fill" : "building.2.fill"))
+                                     : (estimate.suggestedSource == nil ? "questionmark.circle.fill" : "building.2.fill"))
                         VStack(alignment: .leading, spacing: DS.Space.xs) {
                             Text(estimate.headline).font(DS.Typography.headline).foregroundStyle(DS.Colors.textPrimary)
                             if estimate.confidence != .none {
@@ -270,6 +279,12 @@ struct OnboardingView: View {
                     }
                     if estimate.kind == .likelyWell, let tested = estimate.tractWellsTested, tested > 0 {
                         WellsTestedBar(count: tested)
+                    }
+                    if let nextStep = estimate.nextStep {
+                        Text(nextStep)
+                            .font(DS.Typography.subheadline)
+                            .foregroundStyle(DS.Colors.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .dsCard()
@@ -353,9 +368,11 @@ struct OnboardingView: View {
 
     private func useCurrentLocation() async {
         locating = true
+        locationFailed = false
         defer { locating = false }
         guard let location = try? await locationFetcher.currentLocation() else {
             search.query = ""
+            locationFailed = true
             return
         }
         await setLocation(address: String(localized: "Current location"), coordinate: location.coordinate)
@@ -369,11 +386,13 @@ struct OnboardingView: View {
         lookingUp = true
         draft.flow.advance(in: order)
         let tested = tract.map { $0.data.values.map(\.tests).max() ?? 0 }
+        // The tract map covers North Carolina: no tract means no guess (not "private well").
+        let insideCoverage: Bool? = tractStore.database == nil ? nil : (tract != nil)
         let lat = coordinate.latitude, lon = coordinate.longitude
         // Parsing the bundled boundaries takes a moment the first time: do it off the main thread.
         let estimate = await Task.detached(priority: .userInitiated) {
             WaterSourceEstimate.estimate(latitude: lat, longitude: lon, index: WaterSystemIndex.bundled,
-                                         tractWellsTested: tested)
+                                         tractWellsTested: tested, insideCoverage: insideCoverage)
         }.value
         draft.estimate = estimate
         lookingUp = false

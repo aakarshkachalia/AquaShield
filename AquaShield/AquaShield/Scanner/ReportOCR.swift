@@ -13,11 +13,26 @@ import ImageIO
 import Vision
 
 nonisolated enum ReportOCR {
-    enum OCRError: LocalizedError {
+    enum OCRError: LocalizedError, Equatable {
+        /// No readable text at all (blurry, dark, not a document).
         case unreadable
+        /// Text was read, but no water test results were found in it.
+        case noResults
 
         var errorDescription: String? {
-            String(localized: "We couldn't read this photo. Try better lighting or enter manually.")
+            switch self {
+            case .unreadable:
+                String(localized: "We couldn't read this photo. Lay the report flat in good light and try again, or enter your results by hand.")
+            case .noResults:
+                String(localized: "We read the page but found no test results. Make sure it's the page with the results table, or enter them by hand.")
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .unreadable: String(localized: "Couldn't read the photo")
+            case .noResults: String(localized: "No results found")
+            }
         }
     }
 

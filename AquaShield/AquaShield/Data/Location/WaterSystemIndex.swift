@@ -105,6 +105,8 @@ nonisolated struct WaterSourceEstimate: Codable, Equatable, Sendable {
         case likelyWell
         /// No address, or the lookup couldn't run.
         case unknown
+        /// The address is outside the area the bundled maps cover (North Carolina), so no guess is made.
+        case outsideCoverage
     }
 
     enum Confidence: String, Codable, Sendable { case high, medium, none }
@@ -120,7 +122,7 @@ nonisolated struct WaterSourceEstimate: Codable, Equatable, Sendable {
         switch kind {
         case .likelyCity: .high
         case .probablyCity, .likelyWell: .medium
-        case .unknown: .none
+        case .unknown, .outsideCoverage: .none
         }
     }
 
@@ -129,7 +131,7 @@ nonisolated struct WaterSourceEstimate: Codable, Equatable, Sendable {
         switch kind {
         case .likelyCity, .probablyCity: .publicWater
         case .likelyWell: .privateWell
-        case .unknown: nil
+        case .unknown, .outsideCoverage: nil
         }
     }
 
@@ -140,14 +142,29 @@ nonisolated struct WaterSourceEstimate: Codable, Equatable, Sendable {
         case .probablyCity: String(localized: "Probably city water from \(name)")
         case .likelyWell: String(localized: "Likely a private well")
         case .unknown: String(localized: "We can't guess without an address")
+        case .outsideCoverage: String(localized: "This address is outside North Carolina")
+        }
+    }
+
+    /// What to do when there's no guess. Nil when there is one.
+    var nextStep: String? {
+        switch kind {
+        case .likelyCity, .probablyCity, .likelyWell: nil
+        case .unknown:
+            String(localized: "Choose your water source on the next screen. A water bill means city water.")
+        case .outsideCoverage:
+            String(localized: "Our water system maps only cover North Carolina. Choose your water source on the next screen.")
         }
     }
 
     static let storageKey = "waterSourceEstimate"
 
+    /// `insideCoverage`: whether the point is inside the area the maps cover (North Carolina). False means
+    /// "no system found" can't be read as "private well". Nil if unknown.
     static func estimate(latitude: Double?, longitude: Double?, index: WaterSystemIndex?,
-                         tractWellsTested: Int? = nil) -> WaterSourceEstimate {
+                         tractWellsTested: Int? = nil, insideCoverage: Bool? = nil) -> WaterSourceEstimate {
         guard let latitude, let longitude, let index else { return WaterSourceEstimate(kind: .unknown) }
+        if insideCoverage == false { return WaterSourceEstimate(kind: .outsideCoverage) }
         if let system = index.systems(containingLatitude: latitude, longitude: longitude).first {
             return WaterSourceEstimate(kind: system.sourced ? .likelyCity : .probablyCity,
                                        systemName: system.displayName, pwsid: system.pwsid,

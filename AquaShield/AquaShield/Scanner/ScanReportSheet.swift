@@ -31,6 +31,7 @@ struct ScanReportSheet: View {
     @State private var showingCamera = false
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var errorMessage: String?
+    @State private var errorTitle: String?
     @State private var cameraDenied = false
     @State private var questSession: QuestSession?
 
@@ -125,7 +126,7 @@ struct ScanReportSheet: View {
 
                 if let errorMessage {
                     InfoCard(style: .status(.watch), systemImage: "exclamationmark.circle.fill",
-                             title: String(localized: "Something went wrong"), message: errorMessage) {
+                             title: errorTitle ?? String(localized: "Something went wrong"), message: errorMessage) {
                         if cameraDenied, let url = URL(string: UIApplication.openSettingsURLString) {
                             SecondaryButton(title: "Open Settings", systemImage: "gear") { openURL(url) }
                         }
@@ -190,14 +191,17 @@ struct ScanReportSheet: View {
 
     private func startCamera() {
         errorMessage = nil
+        errorTitle = nil
         Task {
             switch await DocumentCameraView.availability() {
             case .available:
                 showingCamera = true
             case .denied:
                 cameraDenied = true
+                errorTitle = String(localized: "Camera is off for \(AppName.display)")
                 errorMessage = String(localized: "\(AppName.display) doesn't have permission to use the camera. You can allow it in Settings, choose a photo, or enter results manually.")
             case .unsupported:
+                errorTitle = String(localized: "Can't scan on this device")
                 errorMessage = String(localized: "This device can't scan documents. Choose a photo or enter results manually.")
             }
         }
@@ -205,6 +209,7 @@ struct ScanReportSheet: View {
 
     private func loadPhotos(_ items: [PhotosPickerItem]) {
         errorMessage = nil
+        errorTitle = nil
         isReading = true
         Task {
             var images: [UIImage] = []
@@ -215,7 +220,8 @@ struct ScanReportSheet: View {
             }
             photoItems = []
             if images.isEmpty {
-                fail(String(localized: "We couldn't open that photo. Try another photo or enter manually."))
+                fail(String(localized: "We couldn't open that photo. Try another photo or enter manually."),
+                     title: String(localized: "Couldn't open the photo"))
             } else {
                 read(images)
             }
@@ -224,6 +230,7 @@ struct ScanReportSheet: View {
 
     private func read(_ images: [UIImage]) {
         errorMessage = nil
+        errorTitle = nil
         isReading = true
         Task {
             do {
@@ -231,20 +238,25 @@ struct ScanReportSheet: View {
                 let lines = try await ReportOCR.recognizeLines(in: pages)
                 let result = LabReportParser.parse(lines: lines)
                 if result.rows.isEmpty {
-                    fail(ReportOCR.OCRError.unreadable.errorDescription ?? "")
+                    fail(.noResults)
                 } else {
                     startReview(result, images: images)
                 }
             } catch {
-                fail((error as? LocalizedError)?.errorDescription ?? ReportOCR.OCRError.unreadable.errorDescription ?? "")
+                fail(error as? ReportOCR.OCRError ?? .unreadable)
             }
         }
     }
 
-    private func fail(_ message: String) {
+    private func fail(_ message: String, title: String? = nil) {
         cameraDenied = false
+        errorTitle = title
         errorMessage = message
         isReading = false
+    }
+
+    private func fail(_ error: ReportOCR.OCRError) {
+        fail(error.errorDescription ?? "", title: error.title)
     }
 
     // MARK: Draft
