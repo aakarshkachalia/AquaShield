@@ -79,6 +79,7 @@ struct RemediationView: View {
                     Button { router.openHelp(plan.drivers.first?.contaminantID.map { .contaminant($0) } ?? .payToFix) } label: {
                         HStack(spacing: 12) {
                             Image(systemName: "dollarsign.circle").font(.system(.title3, weight: .light))
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Help paying").font(M.Font.section)
                                 Text("Programs that may cover testing, safe water or treatment")

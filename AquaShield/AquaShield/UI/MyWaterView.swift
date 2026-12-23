@@ -99,7 +99,7 @@ struct MyWaterView: View {
             Spacer()
             if let latest = results.first {
                 Label(subtitle(for: latest), systemImage: "doc.text")
-                    .font(M.Font.small).foregroundStyle(M.Colors.muted).lineLimit(1)
+                    .font(M.Font.small).foregroundStyle(M.Colors.muted).singleLineUnlessLargeText()
             }
             if savedWells.first != nil {
                 Menu {
@@ -189,7 +189,7 @@ struct MyWaterView: View {
                 questSession = QuestSession(report: report.markingSample(settings.demoEnabled))
             } label: {
                 HStack {
-                    Image(systemName: "map").font(.system(.body, weight: .light))
+                    Image(systemName: "map").font(.system(.body, weight: .light)).accessibilityHidden(true)
                     Text("Play Report Quest").font(M.Font.section)
                     Spacer()
                     Text("3 min").font(M.Font.small).foregroundStyle(M.Colors.muted)
@@ -221,7 +221,7 @@ struct MyWaterView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(interpretation.id.info.name).font(M.Font.row)
                 Text(verbatim: "\(interpretation.readingText) · \(interpretation.limitText)")
-                    .font(M.Font.small).foregroundStyle(M.Colors.muted).lineLimit(1)
+                    .font(M.Font.small).foregroundStyle(M.Colors.muted).singleLineUnlessLargeText()
             }
             Spacer(minLength: 8)
             HStack(spacing: 6) {

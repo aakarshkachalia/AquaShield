@@ -27,7 +27,7 @@ extension M {
         static let muted = Color(light: 0x554B42, dark: 0xB3A99E)
 
         // Zones: low → over the limit.
-        static let good = Color(light: 0x1E7546, dark: 0x60BB83)
+        static let good = Color(light: 0x1B693F, dark: 0x60BB83)
         static let fine = Color(light: 0x6E9441, dark: 0x9EC773)
         static let watch = Color(light: 0xCD9C1F, dark: 0xEEC05B)
         static let poor = Color(light: 0xD36C00, dark: 0xF59145)

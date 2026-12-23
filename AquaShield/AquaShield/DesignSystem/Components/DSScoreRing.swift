@@ -56,10 +56,14 @@ extension DS {
                     Text("out of 100").font(DS.Typography.caption).foregroundStyle(DS.Colors.textSecondary)
                 }
                 if let level {
-                    Label(level.label, systemImage: level.symbol)
-                        .font(DS.Typography.caption)
-                        .foregroundStyle(level.color)
-                        .labelStyle(.titleAndIcon)
+                    // Colored icon, primary-color word: the level colors are below 4.5:1 as small text.
+                    Label {
+                        Text(level.label).foregroundStyle(DS.Colors.textPrimary)
+                    } icon: {
+                        Image(systemName: level.symbol).foregroundStyle(level.color)
+                    }
+                    .font(DS.Typography.caption)
+                    .labelStyle(.titleAndIcon)
                 } else {
                     Text("Not enough tests")
                         .font(DS.Typography.caption)

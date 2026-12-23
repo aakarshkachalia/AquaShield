@@ -45,7 +45,7 @@ extension DS {
         static let textSecondary = Color.textSecondary
 
         // Status, one per level. Pick through `DS.Level.color`, never directly, so color always matches the label.
-        static let excellent = Color(light: 0x1E7546, dark: 0x60BB83)
+        static let excellent = Color(light: 0x1B693F, dark: 0x60BB83)
         static let good = Color(light: 0x4F7330, dark: 0x9EC773)
         static let fair = Color(light: 0x8F6A00, dark: 0xEEC05B)
         static let poor = Color(light: 0xB35A00, dark: 0xF59145)

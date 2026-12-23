@@ -20,6 +20,7 @@ struct DashboardView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(WeatherAlertsStore.self) private var alertsStore
     @Environment(WellCareStore.self) private var wellCare
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \LabResult.date, order: .reverse) private var results: [LabResult]
     @Query(sort: \TreatmentSystem.addedAt) private var systems: [TreatmentSystem]
     @State private var trends = CountyTrendData.loadBundled()
@@ -131,8 +132,9 @@ struct DashboardView: View {
                 HStack(spacing: 6) {
                     Image(systemName: snapshot.source.hasUtility && !snapshot.source.hasWell ? "building.2" : "drop")
                         .font(.system(.footnote, weight: .light))
-                    Text(sourceLine(snapshot)).font(.system(.footnote, weight: .semibold)).lineLimit(1)
-                    Image(systemName: "chevron.down").font(.system(.caption2, weight: .light))
+                        .accessibilityHidden(true)
+                    Text(sourceLine(snapshot)).font(.system(.footnote, weight: .semibold)).singleLineUnlessLargeText()
+                    Image(systemName: "chevron.down").font(.system(.caption2, weight: .light)).accessibilityHidden(true)
                 }
                 .frame(minHeight: DS.Size.tapTarget)
             }
@@ -201,7 +203,7 @@ struct DashboardView: View {
                             Text(worstItem.name).font(M.Font.section)
                             Text(M.times(worstItem.ratio)).font(M.Font.section.monospacedDigit()).foregroundStyle(M.Colors.overText)
                         } else {
-                            Text(top.title).font(M.Font.section).lineLimit(1)
+                            Text(top.title).font(M.Font.section).singleLineUnlessLargeText()
                         }
                         Spacer(minLength: 4)
                         Text(alerts.count == 1 ? String(localized: "1 alert") : String(localized: "\(alerts.count) alerts"))
@@ -376,9 +378,13 @@ struct DashboardView: View {
                     Button {
                         if let id = row.id.contaminantID { path.append(.contaminant(id)) }
                     } label: {
-                        HStack(spacing: 10) {
-                            Text(row.name).font(M.Font.row).frame(width: 84, alignment: .leading).lineLimit(1)
-                                .minimumScaleFactor(0.8)
+                        // At accessibility text sizes the name sits above the bar instead of in an 84-pt column.
+                        let rowLayout = dynamicTypeSize.isAccessibilitySize
+                            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 10))
+                        rowLayout {
+                            Text(row.name).font(M.Font.row)
+                                .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : 84, alignment: .leading)
+                                .singleLineUnlessLargeText(minimumScale: 0.8)
                             M.LimitTrack(ratio: row.ratio, countyRatio: row.countyRatio)
                                 .overlay(alignment: .leading) {
                                     GeometryReader { geo in
@@ -389,9 +395,9 @@ struct DashboardView: View {
                             Text(row.ratio.map(M.times) ?? "—")
                                 .font(M.Font.value)
                                 .foregroundStyle(row.ratio.map { M.Zone(ratio: $0).textColor } ?? M.Colors.muted)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
-                                .frame(width: 54, alignment: .trailing)
+                                .singleLineUnlessLargeText(minimumScale: 0.7)
+                                .frame(width: dynamicTypeSize.isAccessibilitySize ? nil : 54,
+                                       alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
                         }
                         .frame(minHeight: 40)
                         .contentShape(Rectangle())
@@ -449,7 +455,10 @@ struct DashboardView: View {
                 tile(symbol: "line.3.horizontal.decrease", value: snapshot.filtersByDue.first.map { f in
                         f.days.map { $0 <= 0 ? String(localized: "Now") : String(localized: "\($0)d") } ?? f.filter.name
                     } ?? String(localized: "None"),
-                     label: String(localized: "Filter")) {
+                     label: String(localized: "Filter"),
+                     spoken: snapshot.filtersByDue.first.map { f in
+                        f.days.map { $0 <= 0 ? String(localized: "Replace now") : String(localized: "Replace in \($0) days") } ?? f.filter.name
+                     } ?? String(localized: "No filters added")) {
                     if let soonest = snapshot.filtersByDue.first {
                         ProgressRing(fraction: Double(soonest.days ?? 0) / Double((soonest.filter.lifeMonths ?? 6) * 30))
                     } else {
@@ -464,7 +473,9 @@ struct DashboardView: View {
                 let due = snapshot.nextTest
                 let days = due.map { max(0, Calendar.current.dateComponents([.day], from: snapshot.now, to: $0.due).day ?? 0) }
                 tile(symbol: "calendar", value: due.map { $0.isOverdue(at: snapshot.now) ? String(localized: "Now") : String(localized: "\(days ?? 0)d") } ?? "—",
-                     label: String(localized: "Next test")) {
+                     label: String(localized: "Next test"),
+                     spoken: due.map { $0.isOverdue(at: snapshot.now) ? String(localized: "Due now") : String(localized: "In \(days ?? 0) days") }
+                        ?? String(localized: "Not scheduled")) {
                     ProgressRing(fraction: 1 - Double(days ?? 0) / 365)
                 }
             }
@@ -494,7 +505,9 @@ struct DashboardView: View {
                 let count = Set(results.map(\.date)).count
                 tile(symbol: "chart.line.uptrend.xyaxis",
                      value: count == 1 ? String(localized: "1 test") : String(localized: "\(count) tests"),
-                     label: String(localized: "Trend")) {
+                     label: String(localized: "Trend"),
+                     spoken: [count == 1 ? String(localized: "1 test") : String(localized: "\(count) tests"),
+                              MiniTrend.summary(results: results)].compactMap { $0 }.joined(separator: ". ")) {
                     MiniTrend(results: results).frame(width: 44, height: 30)
                 }
             }
@@ -503,19 +516,23 @@ struct DashboardView: View {
         }
     }
 
-    private func tile<Mini: View>(symbol: String, value: String, label: String, @ViewBuilder mini: () -> Mini) -> some View {
+    /// `spoken`: what VoiceOver reads for the value, when the short on-screen form ("10d") doesn't read well.
+    private func tile<Mini: View>(symbol: String, value: String, label: String, spoken: String? = nil,
+                                  @ViewBuilder mini: () -> Mini) -> some View {
         M.Cell {
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 6) {
                     Image(systemName: symbol).font(.system(.footnote, weight: .light)).accessibilityHidden(true)
-                    Text(value).font(.system(.subheadline, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(value).font(.system(.subheadline, weight: .semibold)).singleLineUnlessLargeText(minimumScale: 0.7)
                     Text(label).font(M.Font.tiny).foregroundStyle(M.Colors.muted)
                 }
                 Spacer(minLength: 0)
                 mini().accessibilityHidden(true)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(spoken ?? value))
     }
 
     private var dashedPlus: some View {
@@ -613,6 +630,30 @@ struct ProgressRing: View {
 /// The most-tested reading as a tiny line, with its limit dotted in red.
 struct MiniTrend: View {
     let results: [LabResult]
+
+    /// The reading the line shows: the one with the most results, oldest first.
+    static func series(_ results: [LabResult]) -> (Analyte, [(Date, Double)])? {
+        Analyte.allCases
+            .map { analyte in (analyte, results.compactMap { r in r.value(for: analyte).map { (r.date, $0) } }.sorted { $0.0 < $1.0 }) }
+            .filter { !$0.1.isEmpty }
+            .max { $0.1.count < $1.1.count }
+    }
+
+    /// Words for VoiceOver: "Arsenic: latest 12 ppb, above the 10 ppb limit, up from 8".
+    static func summary(results: [LabResult]) -> String? {
+        guard let (analyte, points) = series(results), let last = points.last?.1 else { return nil }
+        let info = analyte.info
+        var text = String(localized: "\(info.name): latest \(formatNumber(last)) \(info.unit.label)")
+        if let limit = info.maximumLimit {
+            text += ", " + (last >= limit ? String(localized: "at or above the \(formatNumber(limit)) limit")
+                                          : String(localized: "below the \(formatNumber(limit)) limit"))
+        }
+        if points.count > 1, let previous = points.dropLast().last?.1, previous != last {
+            text += ", " + (last > previous ? String(localized: "up from \(formatNumber(previous))")
+                                            : String(localized: "down from \(formatNumber(previous))"))
+        }
+        return text
+    }
 
     var body: some View {
         let series = Analyte.allCases

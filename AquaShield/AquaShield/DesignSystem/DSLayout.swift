@@ -46,3 +46,26 @@ extension View {
         dsScreen()
     }
 }
+
+// MARK: - Dynamic Type
+
+/// One line at normal text sizes (with gentle shrinking); wraps freely at accessibility sizes, so nothing
+/// is cut off at the largest text.
+private struct SingleLineUnlessLargeText: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    var minimumScale: CGFloat
+
+    func body(content: Content) -> some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            content.lineLimit(nil).fixedSize(horizontal: false, vertical: true)
+        } else {
+            content.lineLimit(1).minimumScaleFactor(minimumScale)
+        }
+    }
+}
+
+extension View {
+    func singleLineUnlessLargeText(minimumScale: CGFloat = 1) -> some View {
+        modifier(SingleLineUnlessLargeText(minimumScale: minimumScale))
+    }
+}
