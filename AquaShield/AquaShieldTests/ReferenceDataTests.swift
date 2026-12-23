@@ -92,7 +92,7 @@ final class ReferenceDataTests: XCTestCase {
         let store = ReferenceDataStore()
         XCTAssertGreaterThanOrEqual(store.filterCatalogVersion, 1)
         XCTAssertFalse(store.sampleFilters.isEmpty)
-        XCTAssertNotNil(store.product(id: "sample-pitcher-a", custom: []))
+        XCTAssertNotNil(store.product(id: "brita-tidal-ob06", custom: []))
         XCTAssertNil(store.product(id: "", custom: []))
     }
 }

@@ -175,15 +175,68 @@ final class RemediationAndCalendarTests: XCTestCase {
         XCTAssertEqual(NetworkFeature.coarse(-78.638_17), -78.64)
     }
 
-    func testSampleCatalogIsAllFlaggedSamples() throws {
+    /// The bundled catalog holds only real products, each tied to its NSF listing and the date it was checked.
+    func testBundledCatalogIsRealNSFListings() throws {
         let url = try XCTUnwrap(Bundle(for: AppSettingsBundleToken.self).url(forResource: "SampleFilterProducts", withExtension: "json")
             ?? Bundle.main.url(forResource: "SampleFilterProducts", withExtension: "json"))
-        let catalog = try JSONDecoder().decode(FilterCatalog.self, from: Data(contentsOf: url))
-        XCTAssertFalse(catalog.products.isEmpty)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let catalog = try decoder.decode(FilterCatalog.self, from: Data(contentsOf: url))
+        XCTAssertGreaterThanOrEqual(catalog.products.count, 8)
         for product in catalog.products {
-            XCTAssertEqual(product.brand, "Sample")
-            XCTAssertTrue(product.needsVerification)
+            XCTAssertNotEqual(product.brand, "Sample", product.id)
+            XCTAssertFalse(product.id.hasPrefix("sample-"), product.id)
+            XCTAssertFalse(product.needsVerification, product.id)
+            XCTAssertTrue(product.isCertified, product.id)
+            XCTAssertEqual(product.source.sourceURL?.host(), "info.nsf.org", product.id)
+            XCTAssertNotNil(product.source.lastVerified, product.id)
+            // No made-up prices: the listing doesn't state them.
+            XCTAssertNil(product.priceUSD, product.id)
+            for claim in product.claims {
+                XCTAssertEqual(claim.certifier, .nsf, claim.id)
+                XCTAssertTrue(claim.standard.allowedTargets.contains(claim.target), claim.id)
+                XCTAssertNotNil(claim.source.lastVerified, claim.id)
+                if !claim.target.isMicrobial {
+                    XCTAssertNotNil(claim.influentChallengeConcentration, "\(claim.id) would never count without one")
+                }
+                if claim.standard == .nsf55 { XCTAssertNotNil(claim.nsf55Class, claim.id) }
+            }
         }
+        // Each filter type the app recommends has at least one real product.
+        let types = Set(catalog.products.map(\.type))
+        for type in [FilterType.pitcher, .faucet, .underSinkCarbon, .reverseOsmosis, .wholeHouse, .shower, .uv] {
+            XCTAssertTrue(types.contains(type), "\(type)")
+        }
+    }
+
+    /// Real UV listings: a Class A unit clears germs in a well; a Class B unit never does.
+    @MainActor
+    func testBundledUVProductsFollowTheirClass() throws {
+        let store = ReferenceDataStore.shared
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        func germsAfter(_ id: String) throws -> Bool? {
+            let product = try XCTUnwrap(store.product(id: id, custom: []))
+            let filter = InstalledFilter(id: id, name: product.displayName, type: product.type, location: .wholeHouse,
+                                         product: product, installedAt: now.addingTimeInterval(-86_400), intervalMonths: 12)
+            return WellHealthScore.waterHealthScore(tap: .kitchen, source: .privateWell,
+                                                    readings: [.presence(.bacteria, present: true)],
+                                                    filters: [filter], now: now)
+                .items.first { $0.target == .bacteria }?.present
+        }
+        XCTAssertEqual(try germsAfter("viqua-pro10"), false)
+        XCTAssertEqual(try germsAfter("viqua-arros-15-v"), true)
+    }
+
+    /// A real cyst claim (NSF/ANSI 53) counts for cysts but not for bacteria.
+    @MainActor
+    func testBundledCystClaimIsCystsOnly() throws {
+        let product = try XCTUnwrap(ReferenceDataStore.shared.product(id: "multipure-aquaversa-cb6", custom: []))
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let filter = InstalledFilter(id: "mp", name: product.displayName, type: product.type, location: .kitchen,
+                                     product: product, installedAt: now.addingTimeInterval(-86_400), intervalMonths: 12)
+        XCTAssertNil(FilterRules.effect(of: filter, on: .cysts, influent: nil, at: now, source: .privateWell).flag)
+        XCTAssertEqual(FilterRules.effect(of: filter, on: .bacteria, influent: nil, at: now, source: .privateWell).flag,
+                       .notCovered)
     }
 }
 

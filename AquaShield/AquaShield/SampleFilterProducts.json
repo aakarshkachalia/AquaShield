@@ -1,340 +1,380 @@
 {
-  "version": 1,
+  "version": 2,
   "products": [
     {
-      "id": "sample-pitcher-a",
-      "brand": "Sample",
-      "model": "Pitcher A",
+      "id": "brita-tidal-ob06",
+      "brand": "Brita",
+      "model": "Tidal pitcher (OB63) with OB06 filter",
       "type": "pitcher",
       "claims": [
         {
-          "id": "sample-pitcher-a-chlorine",
-          "standard": "nsf42",
-          "certifier": "nsf",
-          "target": "freeChlorine",
-          "reductionPercent": 97,
-          "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
-          },
-          "influentChallengeConcentration": 2.0
-        },
-        {
-          "id": "sample-pitcher-a-lead",
+          "id": "brita-tidal-ob06-nsf53-lead",
           "standard": "nsf53",
           "certifier": "nsf",
           "target": "lead",
-          "reductionPercent": 99,
+          "reductionPercent": 96.7,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 53 lead reduction: 150 ppb challenge, 5 ppb maximum in filtered water",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Brita&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 150
+          "influentChallengeConcentration": 150.0
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
+        "sourceName": "NSF certified product listing: Brita",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Brita&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
-      "ratedCapacityGallons": 40,
-      "ratedLifeMonths": 2,
-      "priceUSD": 30,
-      "annualCostUSD": 90
+      "ratedCapacityGallons": 120
     },
     {
-      "id": "sample-faucet-b",
-      "brand": "Sample",
-      "model": "Faucet B",
+      "id": "pur-fm-3700b",
+      "brand": "PUR",
+      "model": "FM-3700B faucet mount (RF-9999 filter)",
       "type": "faucet",
       "claims": [
         {
-          "id": "sample-faucet-b-lead",
+          "id": "pur-fm-3700b-nsf42-freeChlorine",
+          "standard": "nsf42",
+          "certifier": "nsf",
+          "target": "freeChlorine",
+          "reductionPercent": 50.0,
+          "source": {
+            "sourceName": "NSF/ANSI 42 chlorine reduction: 2.0 mg/L challenge, at least 50% reduction",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Helen%20of%20Troy&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          },
+          "influentChallengeConcentration": 2.0
+        },
+        {
+          "id": "pur-fm-3700b-nsf53-lead",
           "standard": "nsf53",
-          "certifier": "wqa",
+          "certifier": "nsf",
           "target": "lead",
-          "reductionPercent": 99,
+          "reductionPercent": 96.7,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 53 lead reduction: 150 ppb challenge, 5 ppb maximum in filtered water",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Helen%20of%20Troy&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 150
-        },
-        {
-          "id": "sample-faucet-b-pfoa",
-          "standard": "nsf53",
-          "certifier": "wqa",
-          "target": "pfoa",
-          "reductionPercent": 96,
-          "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
-          },
-          "influentChallengeConcentration": 1000
-        },
-        {
-          "id": "sample-faucet-b-pfos",
-          "standard": "nsf53",
-          "certifier": "wqa",
-          "target": "pfos",
-          "reductionPercent": 96,
-          "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
-          },
-          "influentChallengeConcentration": 1000
+          "influentChallengeConcentration": 150.0
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
+        "sourceName": "NSF certified product listing: PUR",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Helen%20of%20Troy&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
-      "ratedCapacityGallons": 100,
-      "ratedLifeMonths": 3,
-      "priceUSD": 40,
-      "annualCostUSD": 80
+      "ratedCapacityGallons": 100
     },
     {
-      "id": "sample-undersink-c",
-      "brand": "Sample",
-      "model": "Under-Sink C",
+      "id": "multipure-aquaversa-cb6",
+      "brand": "Multipure",
+      "model": "Aquaversa (CB6 filter)",
       "type": "underSinkCarbon",
       "claims": [
         {
-          "id": "sample-undersink-c-lead",
+          "id": "multipure-aquaversa-cb6-nsf53-lead",
           "standard": "nsf53",
-          "certifier": "iapmo",
+          "certifier": "nsf",
           "target": "lead",
-          "reductionPercent": 99,
+          "reductionPercent": 96.7,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 53 lead reduction: 150 ppb challenge, 5 ppb maximum in filtered water",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Multipure&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 150
+          "influentChallengeConcentration": 150.0
         },
         {
-          "id": "sample-undersink-c-tthm",
+          "id": "multipure-aquaversa-cb6-nsf53-cysts",
           "standard": "nsf53",
-          "certifier": "iapmo",
-          "target": "tthm",
-          "reductionPercent": 95,
+          "certifier": "nsf",
+          "target": "cysts",
+          "reductionPercent": 99.95,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
-          },
-          "influentChallengeConcentration": 450
+            "sourceName": "NSF/ANSI 53 cyst reduction: at least 99.95%",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Multipure&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          }
         },
         {
-          "id": "sample-undersink-c-chlorine",
-          "standard": "nsf42",
-          "certifier": "iapmo",
-          "target": "freeChlorine",
-          "reductionPercent": 97,
+          "id": "multipure-aquaversa-cb6-nsf53-vocs",
+          "standard": "nsf53",
+          "certifier": "nsf",
+          "target": "vocs",
+          "reductionPercent": 95.0,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 53 VOC reduction (chloroform surrogate): 300 ppb challenge, 15 ppb maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Multipure&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 2.0
+          "influentChallengeConcentration": 300.0
+        },
+        {
+          "id": "multipure-aquaversa-cb6-nsf53-tthm",
+          "standard": "nsf53",
+          "certifier": "nsf",
+          "target": "tthm",
+          "reductionPercent": 95.0,
+          "source": {
+            "sourceName": "NSF/ANSI 53 VOC reduction covers TTHM (chloroform surrogate): 300 ppb challenge, 15 ppb maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Multipure&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          },
+          "influentChallengeConcentration": 300.0
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
+        "sourceName": "NSF certified product listing: Multipure",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Multipure&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
-      "ratedCapacityGallons": 750,
-      "ratedLifeMonths": 6,
-      "priceUSD": 150,
-      "annualCostUSD": 90
+      "ratedCapacityGallons": 750
     },
     {
-      "id": "sample-ro-d",
-      "brand": "Sample",
-      "model": "RO System D",
+      "id": "aosmith-aoro-50",
+      "brand": "A. O. Smith",
+      "model": "AORO-50 reverse osmosis",
       "type": "reverseOsmosis",
       "claims": [
         {
-          "id": "sample-ro-d-arsenic",
+          "id": "aosmith-aoro-50-nsf58-arsenic",
           "standard": "nsf58",
           "certifier": "nsf",
           "target": "arsenic",
-          "reductionPercent": 96,
+          "reductionPercent": 96.7,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 58 arsenic (pentavalent) reduction: 300 ppb challenge, 10 ppb maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 300
+          "influentChallengeConcentration": 300.0
         },
         {
-          "id": "sample-ro-d-nitrate",
-          "standard": "nsf58",
-          "certifier": "nsf",
-          "target": "nitrate",
-          "reductionPercent": 85,
-          "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
-          },
-          "influentChallengeConcentration": 30
-        },
-        {
-          "id": "sample-ro-d-lead",
+          "id": "aosmith-aoro-50-nsf58-lead",
           "standard": "nsf58",
           "certifier": "nsf",
           "target": "lead",
-          "reductionPercent": 99,
+          "reductionPercent": 96.7,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 58 lead reduction: 150 ppb challenge, 5 ppb maximum in filtered water",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 150
+          "influentChallengeConcentration": 150.0
         },
         {
-          "id": "sample-ro-d-pfoa",
+          "id": "aosmith-aoro-50-nsf58-nitrate",
           "standard": "nsf58",
           "certifier": "nsf",
-          "target": "pfoa",
-          "reductionPercent": 95,
+          "target": "nitrate",
+          "reductionPercent": 63.0,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 58 nitrate/nitrite reduction: 27 mg/L nitrate-N challenge, 10 mg/L maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 1000
+          "influentChallengeConcentration": 27.0
         },
         {
-          "id": "sample-ro-d-pfos",
+          "id": "aosmith-aoro-50-nsf58-nitrite",
           "standard": "nsf58",
           "certifier": "nsf",
-          "target": "pfos",
-          "reductionPercent": 95,
+          "target": "nitrite",
+          "reductionPercent": 66.7,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 58 nitrate/nitrite reduction: 3 mg/L nitrite-N challenge, 1 mg/L maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 1000
+          "influentChallengeConcentration": 3.0
         },
         {
-          "id": "sample-ro-d-uranium",
+          "id": "aosmith-aoro-50-nsf58-fluoride",
           "standard": "nsf58",
           "certifier": "nsf",
-          "target": "uranium",
-          "reductionPercent": 95,
+          "target": "fluoride",
+          "reductionPercent": 81.2,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 58 fluoride reduction: 8.0 mg/L challenge, 1.5 mg/L maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
-          "influentChallengeConcentration": 150
+          "influentChallengeConcentration": 8.0
+        },
+        {
+          "id": "aosmith-aoro-50-nsf58-copper",
+          "standard": "nsf58",
+          "certifier": "nsf",
+          "target": "copper",
+          "reductionPercent": 56.7,
+          "source": {
+            "sourceName": "NSF/ANSI 58 copper reduction: 3.0 mg/L challenge, 1.3 mg/L maximum",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          },
+          "influentChallengeConcentration": 3.0
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
-      },
-      "ratedLifeMonths": 24,
-      "priceUSD": 350,
-      "annualCostUSD": 120
+        "sourceName": "NSF certified product listing: A. O. Smith",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
+      }
     },
     {
-      "id": "sample-shower-e",
-      "brand": "Sample",
-      "model": "Shower E",
-      "type": "shower",
+      "id": "aosmith-ao-wh-filter",
+      "brand": "A. O. Smith",
+      "model": "AO-WH-FILTER whole house",
+      "type": "wholeHouse",
       "claims": [
         {
-          "id": "sample-shower-e-chlorine",
-          "standard": "nsf177",
+          "id": "aosmith-ao-wh-filter-nsf42-freeChlorine",
+          "standard": "nsf42",
           "certifier": "nsf",
           "target": "freeChlorine",
-          "reductionPercent": 50,
+          "reductionPercent": 50.0,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 42 chlorine reduction: 2.0 mg/L challenge, at least 50% reduction",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           },
           "influentChallengeConcentration": 2.0
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
+        "sourceName": "NSF certified product listing: A. O. Smith",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=A.%20O.%20Smith&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
       },
-      "ratedLifeMonths": 6,
-      "priceUSD": 35,
-      "annualCostUSD": 50
+      "ratedCapacityGallons": 600000
     },
     {
-      "id": "sample-uv-f",
-      "brand": "Sample",
-      "model": "UV System F",
+      "id": "jolie-filtered-showerhead",
+      "brand": "Jolie",
+      "model": "Filtered Showerhead",
+      "type": "shower",
+      "claims": [
+        {
+          "id": "jolie-filtered-showerhead-nsf177-freeChlorine",
+          "standard": "nsf177",
+          "certifier": "nsf",
+          "target": "freeChlorine",
+          "reductionPercent": 50.0,
+          "source": {
+            "sourceName": "NSF/ANSI 177 free available chlorine reduction: 2.0 mg/L challenge, at least 50% reduction",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Jolie&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          },
+          "influentChallengeConcentration": 2.0
+        }
+      ],
+      "isUserEntered": false,
+      "source": {
+        "sourceName": "NSF certified product listing: Jolie",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Jolie&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
+      }
+    },
+    {
+      "id": "viqua-pro10",
+      "brand": "VIQUA",
+      "model": "PRO10 UV (Class A)",
       "type": "uv",
       "claims": [
         {
-          "id": "sample-uv-f-bacteria",
+          "id": "viqua-pro10-nsf55-bacteria",
           "standard": "nsf55",
           "nsf55Class": "classA",
           "certifier": "nsf",
           "target": "bacteria",
           "reductionPercent": 99.99,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
+            "sourceName": "NSF/ANSI 55 Class A: disinfection dose of 40 mJ/cm² for bacteria and viruses",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=VIQUA&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          }
+        },
+        {
+          "id": "viqua-pro10-nsf55-viruses",
+          "standard": "nsf55",
+          "nsf55Class": "classA",
+          "certifier": "nsf",
+          "target": "viruses",
+          "reductionPercent": 99.99,
+          "source": {
+            "sourceName": "NSF/ANSI 55 Class A: disinfection dose of 40 mJ/cm² for bacteria and viruses",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=VIQUA&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
           }
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
-      },
-      "ratedLifeMonths": 12,
-      "priceUSD": 600,
-      "annualCostUSD": 90
+        "sourceName": "NSF certified product listing: VIQUA",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=VIQUA&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
+      }
     },
     {
-      "id": "sample-wholehouse-g",
-      "brand": "Sample",
-      "model": "Whole House G",
-      "type": "wholeHouse",
+      "id": "viqua-arros-15-v",
+      "brand": "VIQUA",
+      "model": "Arros 15-V UV (Class B)",
+      "type": "uv",
       "claims": [
         {
-          "id": "sample-wholehouse-g-chlorine",
-          "standard": "nsf42",
-          "certifier": "csa",
-          "target": "freeChlorine",
-          "reductionPercent": 95,
+          "id": "viqua-arros-15-v-nsf55-bacteria",
+          "standard": "nsf55",
+          "nsf55Class": "classB",
+          "certifier": "nsf",
+          "target": "bacteria",
+          "reductionPercent": 0.0,
           "source": {
-            "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-            "needsVerification": true
-          },
-          "influentChallengeConcentration": 2.0
+            "sourceName": "NSF/ANSI 55 Class B: supplemental treatment of water that is already safe; no disinfection claim",
+            "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=VIQUA&",
+            "lastVerified": "2026-12-23T00:00:00Z",
+            "needsVerification": false
+          }
         }
       ],
       "isUserEntered": false,
       "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
-      },
-      "ratedCapacityGallons": 100000,
-      "ratedLifeMonths": 12,
-      "priceUSD": 500,
-      "annualCostUSD": 150
-    },
-    {
-      "id": "sample-uncertified-h",
-      "brand": "Sample",
-      "model": "Uncertified Pitcher H",
-      "type": "pitcher",
-      "claims": [],
-      "isUserEntered": false,
-      "source": {
-        "sourceName": "Sample data — not a real product. Replace with a certifier listing.",
-        "needsVerification": true
-      },
-      "ratedLifeMonths": 2,
-      "priceUSD": 15,
-      "annualCostUSD": 60
+        "sourceName": "NSF certified product listing: VIQUA",
+        "sourceURL": "https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=VIQUA&",
+        "lastVerified": "2026-12-23T00:00:00Z",
+        "needsVerification": false
+      }
     }
   ]
 }

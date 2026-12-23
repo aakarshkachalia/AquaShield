@@ -40,8 +40,8 @@ nonisolated enum ReferenceData {
 final class ReferenceDataStore {
     static let shared = ReferenceDataStore()
 
-    /// Bundled sample products. Every one is labeled "Sample" and needs verification; real products are
-    /// entered by the user ("Add my own filter").
+    /// Bundled products: real NSF-certified models, each with its NSF listing URL and the date it was
+    /// checked. Users can add others ("Add my own filter"). (The file keeps its old name.)
     let sampleFilters: [FilterProduct]
     let filterCatalogVersion: Int
 
