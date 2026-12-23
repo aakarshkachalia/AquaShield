@@ -121,7 +121,7 @@ nonisolated struct ContaminantInfo: Sendable, Identifiable {
     let limit: RegulatoryLimit
     let limitSource: String
     let limitType: LimitType
-    /// How the limit is named in sentences ("safe limit", "action level", "guideline").
+    /// How the limit is named in sentences ("EPA limit", "action level", "guideline").
     let limitPhrase: String
     let healthAdvisory: SecondaryLimit?
     let sensitiveGroups: [SensitiveGroup]
@@ -206,7 +206,7 @@ nonisolated extension ContaminantInfo {
                 id: id, name: String(localized: "Arsenic"), unit: .ppb,
                 // SOURCE vr-001 (needs verification, see VerificationRegister.json): EPA MCL 0.010 mg/L (10 ppb), 40 CFR 141.62. NC 15A NCAC 02L groundwater standard is also 10 µg/L.
                 limit: .maximum(10), limitSource: String(localized: "EPA MCL"), limitType: .health,
-                limitPhrase: String(localized: "safe limit"), healthAdvisory: nil,
+                limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-002 (needs verification, see VerificationRegister.json): EPA / CDC list pregnancy and early childhood as sensitive periods for arsenic exposure.
                 sensitiveGroups: [.pregnancy, .children],
                 plainSummary: String(localized: "Arsenic comes from certain bedrock. It has no taste or smell, and long-term exposure raises cancer risk."),
@@ -235,7 +235,7 @@ nonisolated extension ContaminantInfo {
                 id: id, name: String(localized: "Nitrate"), unit: .mgL,
                 // SOURCE vr-005 (needs verification, see VerificationRegister.json): EPA MCL 10 mg/L as nitrogen (40 CFR 141.62). NC 02L standard is also 10 mg/L.
                 limit: .maximum(10), limitSource: String(localized: "EPA MCL (as N)"), limitType: .health,
-                limitPhrase: String(localized: "safe limit"), healthAdvisory: nil,
+                limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-006 (needs verification, see VerificationRegister.json): EPA / CDC: infants under 6 months are most at risk (methemoglobinemia); pregnancy also listed by CDC.
                 sensitiveGroups: [.infants, .pregnancy],
                 plainSummary: String(localized: "Nitrate comes from fertilizer, manure and septic systems. It is most dangerous for babies under 6 months."),
@@ -251,7 +251,7 @@ nonisolated extension ContaminantInfo {
                 id: id, name: String(localized: "Nitrite"), unit: .mgL,
                 // SOURCE vr-008 (needs verification, see VerificationRegister.json): EPA MCL 1 mg/L as nitrogen (40 CFR 141.62).
                 limit: .maximum(1), limitSource: String(localized: "EPA MCL (as N)"), limitType: .health,
-                limitPhrase: String(localized: "safe limit"), healthAdvisory: nil,
+                limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-009 (needs verification, see VerificationRegister.json): same sensitive groups as nitrate (EPA / CDC).
                 sensitiveGroups: [.infants, .pregnancy],
                 plainSummary: String(localized: "Nitrite comes from the same sources as nitrate and is even more harmful at lower levels, especially for babies."),
@@ -265,7 +265,7 @@ nonisolated extension ContaminantInfo {
                 id: id, name: String(localized: "Uranium"), unit: .ppb,
                 // SOURCE vr-010 (needs verification, see VerificationRegister.json): EPA MCL 30 µg/L (ppb), Radionuclides Rule (40 CFR 141.66).
                 limit: .maximum(30), limitSource: String(localized: "EPA MCL"), limitType: .health,
-                limitPhrase: String(localized: "safe limit"), healthAdvisory: nil,
+                limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 sensitiveGroups: [],
                 plainSummary: String(localized: "Uranium comes from granite and other bedrock. Over many years it can harm the kidneys and raise cancer risk."),
                 practicalImpact: nil, practicalImpactHigh: nil, seasonalContext: nil,
@@ -322,7 +322,7 @@ nonisolated extension ContaminantInfo {
                 id: id, name: String(localized: "Fluoride"), unit: .mgL,
                 // SOURCE vr-016 (needs verification, see VerificationRegister.json): EPA MCL 4.0 mg/L (bone effects); EPA SMCL 2.0 mg/L (dental fluorosis in children).
                 limit: .maximum(4.0), limitSource: String(localized: "EPA MCL"), limitType: .health,
-                limitPhrase: String(localized: "safe limit"), healthAdvisory: nil,
+                limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
                 // SOURCE vr-017 (needs verification, see VerificationRegister.json): EPA: children under 9 are at risk of dental fluorosis above 2 mg/L.
                 sensitiveGroups: [.children],
                 plainSummary: String(localized: "Fluoride occurs naturally in some rock. Above 2 mg/L it can spot children's teeth; above 4 mg/L it can affect bones over time."),
@@ -439,7 +439,7 @@ nonisolated extension ContaminantInfo {
         return ContaminantInfo(
             id: id, name: name, unit: .ppt,
             limit: .maximum(limit), limitSource: String(localized: "EPA MCL (2024 PFAS rule)"), limitType: .health,
-            limitPhrase: String(localized: "safe limit"), healthAdvisory: nil,
+            limitPhrase: String(localized: "EPA limit"), healthAdvisory: nil,
             // SOURCE vr-028 (needs verification, see VerificationRegister.json): EPA lists pregnancy, infants and children as sensitive to PFAS exposure.
             sensitiveGroups: [.pregnancy, .infants, .children],
             plainSummary: String(localized: "PFAS are \"forever chemicals\" from industry and some products. They build up in the body, and long-term exposure is linked to some cancers and other health effects."),

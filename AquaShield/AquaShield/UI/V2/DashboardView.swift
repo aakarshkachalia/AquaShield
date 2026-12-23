@@ -358,7 +358,7 @@ struct DashboardView: View {
     private func contaminants(_ drinking: WaterHealthScoreResult, snapshot: WaterSnapshot) -> some View {
         let rows = rows(drinking, snapshot: snapshot)
         return VStack(alignment: .leading, spacing: 10) {
-            M.SectionHeader(title: String(localized: "Contaminants"), note: String(localized: "× of safe limit · log scale"))
+            M.SectionHeader(title: String(localized: "Contaminants"), note: String(localized: "× of EPA limit · log scale"))
             HStack(spacing: 14) {
                 ForEach(M.Zone.allCases, id: \.self) { zone in
                     HStack(spacing: 5) { M.Dot(color: zone.color); Text(zone.label) }

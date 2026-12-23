@@ -59,7 +59,7 @@ nonisolated struct Interpretation: Sendable {
 
     // MARK: Thresholds
 
-    /// Below this share of the limit is "Safe"; at or above the limit is "Above limit".
+    /// Below this share of the limit is "Low"; at or above the limit is "Above limit".
     static let watchFraction = 0.5
 
     // MARK: Numeric readings
@@ -139,7 +139,7 @@ nonisolated struct Interpretation: Sendable {
                 }
             } else {
                 tier = .safe
-                chip = String(localized: "Safe")
+                chip = String(localized: "Low")
                 tail = String(localized: "This is well below the \(info.limitPhrase).")
             }
             return Interpretation(id: info.id, readingText: reading, limitText: info.limitDescription,
@@ -184,7 +184,7 @@ nonisolated struct Interpretation: Sendable {
             let name = id == .eColi ? info.name : info.name.inSentence
             return Interpretation(
                 id: id, readingText: String(localized: "Absent"), limitText: info.limitDescription, percentOfLimit: nil,
-                tier: .safe, chipLabel: String(localized: "Not detected"),
+                tier: .safe, chipLabel: String(localized: "Absent"),
                 sentence: String(localized: "No \(name) was found in this test. Test for bacteria every year and after flooding."),
                 isHealthExceedance: false)
         }

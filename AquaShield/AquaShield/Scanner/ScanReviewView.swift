@@ -161,6 +161,9 @@ private struct ReviewValueEditor: View {
             } else {
                 numericEditor
             }
+            if row.contaminant == .nitrate && row.kind != .notDetected {
+                nitrateBasisPicker
+            }
             if let preview = row.preview {
                 HStack(spacing: Spacing.s) {
                     StatusChip(tier: preview.tier, label: preview.chipLabel)
@@ -169,7 +172,33 @@ private struct ReviewValueEditor: View {
                         .foregroundStyle(Color.textSecondary)
                 }
             }
+            // Basis unknown: show both readings so the user can see why the choice matters.
+            ForEach(row.nitrateAlternatives, id: \.basis) { option in
+                HStack(spacing: Spacing.s) {
+                    StatusChip(tier: option.interpretation.tier, label: option.interpretation.chipLabel)
+                    Text("\(option.basis.label): \(option.interpretation.readingText)")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.textSecondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
         }
+    }
+
+    /// "As N" vs "as NO₃". No selection until the report or the user says which.
+    private var nitrateBasisPicker: some View {
+        Picker("Nitrate reported as", selection: Binding {
+            row.nitrateBasis ?? .unknown
+        } set: { newValue in
+            row.nitrateBasis = newValue
+            row.edited = true
+        }) {
+            Text(LabReportParser.NitrateBasis.asNitrogen.label).tag(LabReportParser.NitrateBasis.asNitrogen)
+            Text(LabReportParser.NitrateBasis.asNitrate.label).tag(LabReportParser.NitrateBasis.asNitrate)
+        }
+        .pickerStyle(.segmented)
+        .frame(minHeight: TapTarget.minimum)
+        .accessibilityLabel(Text("Nitrate reported as"))
     }
 
     private var presencePicker: some View {

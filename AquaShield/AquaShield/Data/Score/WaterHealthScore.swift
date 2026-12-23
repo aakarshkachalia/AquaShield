@@ -12,7 +12,8 @@
 //     Otherwise it reduces nothing, and the reading carries a flag saying why.
 //  2. Scoring starts at 100. Health results take away up to 30 points each (as in WellHealthScore);
 //     taste and staining issues take away 10 points at most, all together.
-//  3. Caps: any health result at or above its limit → 40 or lower; bacteria at a drinking tap → 20 or lower.
+//  3. Caps: any health result at or above its limit → 40 or lower; germs at a drinking tap use the shared
+//     rule (WellHealthScore.germCap): E. coli → 10 or lower, total coliform only → 40 or lower.
 //     Dangerous readings are never averaged away.
 //  4. Missing recommended tests lower confidence, never the score.
 //  5. Home test kits can't show lead, arsenic, PFAS, nitrate or uranium as fine: those results are
@@ -46,6 +47,8 @@ nonisolated struct Reading: Sendable, Equatable {
     /// "Not detected": `value` is the lab's detection limit, and the residual counts as zero.
     var isNonDetect = false
     var method: TestMethod = .certifiedLab
+    /// Bacteria only: the positive result was E. coli (not just total coliform). Drives the shared germ cap.
+    var isEColi = false
 
     static func amount(_ target: ClaimTarget, _ value: Double, unit: ReadingUnit? = nil,
                        method: TestMethod = .certifiedLab, nonDetect: Bool = false) -> Reading? {
@@ -54,8 +57,9 @@ nonisolated struct Reading: Sendable, Equatable {
         return Reading(target: target, value: converted, isNonDetect: nonDetect, method: method)
     }
 
-    static func presence(_ target: ClaimTarget, present: Bool, method: TestMethod = .certifiedLab) -> Reading {
-        Reading(target: target, present: present, method: method)
+    static func presence(_ target: ClaimTarget, present: Bool, method: TestMethod = .certifiedLab,
+                         eColi: Bool = false) -> Reading {
+        Reading(target: target, present: present, method: method, isEColi: eColi && present)
     }
 }
 
@@ -189,7 +193,7 @@ nonisolated struct TargetLimit: Sendable, Equatable {
             guard let id = target.contaminantID else { return nil }
             let info = id.info
             guard case .maximum(let max) = info.limit else { return nil }
-            // Manganese is judged by its health advisory, not its staining guideline.
+            // Manganese: this limit is the health advisory; the staining part is added by the shared manganese rule.
             if let advisory = info.healthAdvisory {
                 return TargetLimit(kind: .health, value: advisory.value, source: advisory.source)
             }
@@ -248,6 +252,11 @@ nonisolated struct TapItem: Sendable, Identifiable, Equatable {
     let appliedFilters: [String]
     let penalty: Double
     let explanation: String
+    /// Germs at this tap were E. coli.
+    var isEColi = false
+    /// Taste/staining penalty for a contaminant that also has a health penalty (manganese). Counted with
+    /// the other aesthetic issues, so all of them together still take at most 10 points.
+    var stainingPenalty = 0.0
 
     var id: ClaimTarget { target }
     var ratio: Double? {
@@ -292,7 +301,6 @@ nonisolated struct WaterHealthScoreResult: Sendable, Equatable {
 // MARK: - Engine
 
 extension WellHealthScore {
-    nonisolated static let tapBacteriaCap = 20
     nonisolated static let tapAestheticMaxTotal = 10.0
 
     nonisolated static func waterHealthScore(tap: TapLocation, source: WaterSource, readings: [Reading],
@@ -316,6 +324,7 @@ extension WellHealthScore {
             case .aesthetic: aestheticPenalty += item.penalty
             case nil: break
             }
+            aestheticPenalty += item.stainingPenalty
         }
         var score = Int(max(0, 100 - healthPenalty - min(aestheticPenalty, tapAestheticMaxTotal)).rounded())
         var capReason: String?
@@ -323,9 +332,13 @@ extension WellHealthScore {
             score = min(score, healthExceedanceCap)
             capReason = String(localized: "A result is above a health limit, so the score can't go above \(healthExceedanceCap).")
         }
-        if !isShower, items.contains(where: { $0.target.isMicrobial && $0.present == true }) {
-            score = min(score, tapBacteriaCap)
-            capReason = String(localized: "Germs were found, so the score can't go above \(tapBacteriaCap).")
+        // Shared germ rule (same as the Well Health Score): E. coli → 10, coliform only → 40. Drinking taps only.
+        let germs = items.filter { $0.target.isMicrobial && $0.present == true }
+        if !isShower, let cap = germCap(eColi: germs.contains(where: \.isEColi), coliform: !germs.isEmpty) {
+            score = min(score, cap)
+            capReason = cap == eColiCap
+                ? String(localized: "E. coli was found, so the score can't go above \(cap).")
+                : String(localized: "Coliform bacteria were found, so the score can't go above \(cap).")
         }
 
         // Confidence.
@@ -378,7 +391,8 @@ extension WellHealthScore {
                     : String(localized: "No germs were found."))
             return TapItem(target: target, influent: nil, residual: nil, present: present, limit: limit, level: level,
                            flags: flags.uniqued(), appliedFilters: applied,
-                           penalty: present ? bacteriaPenalty : 0, explanation: explanation)
+                           penalty: present ? bacteriaPenalty : 0, explanation: explanation,
+                           isEColi: present && reading.isEColi)
         }
 
         guard let influent = reading.value else {
@@ -428,8 +442,9 @@ extension WellHealthScore {
                            explanation: String(localized: "Inconclusive — confirm with a certified lab."))
         }
 
-        let level: TapItem.Level
-        let penalty: Double
+        var level: TapItem.Level
+        var penalty: Double
+        var stainingPenalty = 0.0
         switch limit.kind {
         case .health, .mustBeAbsent:
             penalty = healthWeight * min(ratio, 1)
@@ -437,6 +452,15 @@ extension WellHealthScore {
         case .aesthetic:
             penalty = aestheticWeight * min(ratio, aestheticMaxFraction)
             level = ratio >= 1 ? .poor : .good
+        }
+        // Manganese: shared rule with the Well Health Score (health vs 300 ppb, staining vs 50 ppb).
+        if target == .manganese {
+            let parts = manganesePenalty(ppb: residual)
+            penalty = parts.health
+            stainingPenalty = parts.aesthetic
+            if level == .good, let guideline = ContaminantID.manganese.info.maximumLimit, residual >= guideline {
+                level = .poor
+            }
         }
 
         let limitText = "\(formatNumber(limit.value)) \(unit)"
@@ -453,7 +477,7 @@ extension WellHealthScore {
         }
         return TapItem(target: target, influent: influent, residual: residual, present: nil, limit: limit, level: level,
                        flags: flags.uniqued(), appliedFilters: applied,
-                       penalty: penalty, explanation: explanation)
+                       penalty: penalty, explanation: explanation, stainingPenalty: stainingPenalty)
     }
 
     nonisolated private static func severity(_ item: TapItem) -> Double {

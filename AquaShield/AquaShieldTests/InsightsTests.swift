@@ -32,7 +32,7 @@ final class InterpretationTests: XCTestCase {
         let i = Interpretation.interpret(.nitrate, value: 6)
         XCTAssertEqual(i.tier, .watch)
         XCTAssertEqual(i.percentOfLimit ?? 0, 60, accuracy: 1e-9)
-        XCTAssertEqual(i.sentence, "Your nitrate is 6 mg/L, which is 60% of the safe limit (10 mg/L). This is OK for adults but worth retesting if an infant or someone who is pregnant drinks this water.")
+        XCTAssertEqual(i.sentence, "Your nitrate is 6 mg/L, which is 60% of the EPA limit (10 mg/L). This is OK for adults but worth retesting if an infant or someone who is pregnant drinks this water.")
     }
 
     func testAestheticContaminantsSayNoHealthLimit() {

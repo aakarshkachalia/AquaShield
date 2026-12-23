@@ -60,7 +60,7 @@ struct WaterHealthScoreView: View {
                     .buttonStyle(DS.PrimaryButtonStyle())
                     DS.InfoCard(systemImage: DS.Icon.score, title: String(localized: "How this score works"),
                                 message: String(localized: "It starts at 100. Results near a limit take points away."),
-                                learnMore: String(localized: "Filters count only if certified for that contaminant, tested at or above your level, and not expired. Health results take away up to 30 points each. Taste and staining issues take away 10 at most, all together. Anything over a health limit holds the score at 40 or lower; germs at a drinking tap hold it at 20 or lower."))
+                                learnMore: String(localized: "Filters count only if certified for that contaminant, tested at or above your level, and not expired. Health results take away up to 30 points each. Taste and staining issues take away 10 at most, all together. Anything over a health limit holds the score at 40 or lower; coliform bacteria hold it at 40 or lower, and E. coli at 10 or lower."))
                 } else {
                     DS.EmptyStateView(systemImage: "drop", message: String(localized: "No results for this tap yet."),
                                       actionTitle: String(localized: "Scan a report"), actionImage: DS.Icon.scan) {

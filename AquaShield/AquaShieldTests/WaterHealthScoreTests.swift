@@ -121,11 +121,17 @@ final class WaterHealthScoreTests: XCTestCase {
 
     // MARK: Caps and scoring
 
-    func testBacteriaCapsDrinkingTapAt20() {
+    func testColiformCapsDrinkingTapAt40() {
         let result = score([.presence(.bacteria, present: true), .amount(.nitrate, 1), .amount(.arsenic, 0.5),
                             .amount(.uranium, 1), .amount(.radon, 100), .amount(.manganese, 10)])
-        XCTAssertLessThanOrEqual(result.score, 20)
+        XCTAssertEqual(result.score, WellHealthScore.healthExceedanceCap)
         XCTAssertEqual(result.band, .unsafe)
+    }
+
+    func testEColiCapsDrinkingTapAt10() {
+        let result = score([.presence(.bacteria, present: true, eColi: true), .amount(.nitrate, 1)])
+        XCTAssertLessThanOrEqual(result.score, WellHealthScore.eColiCap)
+        XCTAssertTrue(item(result, .bacteria).isEColi)
     }
 
     func testUnsafeHealthCapsAt40AndIsNotAveragedAway() {

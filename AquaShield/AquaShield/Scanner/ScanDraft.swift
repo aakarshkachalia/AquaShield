@@ -30,12 +30,23 @@ nonisolated struct ReviewRow: Identifiable, Equatable, Codable, Sendable {
     var kind: Kind
     var valueText: String
     var unit: LabReportParser.ReportedUnit?
+    /// Nitrate only: "as N" or "as NO₃". Nil (blank rows) or `.unknown` means the user still has to choose.
+    var nitrateBasis: LabReportParser.NitrateBasis?
     var notes: [String]
     var confidence: Double
     /// Once the user edits a row, it no longer asks to be checked.
     var edited = false
 
-    var needsReview: Bool { contaminant == nil || (!edited && confidence < LabReportParser.reviewThreshold) }
+    var needsReview: Bool {
+        contaminant == nil || needsNitrateBasis || (!edited && confidence < LabReportParser.reviewThreshold)
+    }
+
+    /// A nitrate number whose basis (as N or as NO₃) isn't known yet. It can't be saved until the user
+    /// chooses, because the two readings differ about 4.4 times.
+    var needsNitrateBasis: Bool {
+        contaminant == .nitrate && (kind == .number || kind == .belowDetection)
+            && (nitrateBasis ?? .unknown) == .unknown
+    }
 
     var isPresenceTest: Bool { contaminant?.info.unit == .presence }
 
@@ -45,6 +56,7 @@ nonisolated struct ReviewRow: Identifiable, Equatable, Codable, Sendable {
         notes = parsed.notes.map(\.text)
         confidence = parsed.confidence
         unit = parsed.unit
+        nitrateBasis = parsed.nitrateBasis
         switch parsed.reading {
         case .value(let v): kind = .number; valueText = formatNumber(v)
         case .belowDetection(let limit): kind = .belowDetection; valueText = formatNumber(limit)
@@ -81,15 +93,32 @@ nonisolated struct ReviewRow: Identifiable, Equatable, Codable, Sendable {
         return LabReportParser.repairedNumber(text)?.0
     }
 
-    /// Value or detection limit converted to the app's unit.
+    /// Value or detection limit converted to the app's unit (nitrate: mg/L as N). Nitrate with an
+    /// unknown basis is returned as printed; it is never saved that way (see `isSavable`).
     var normalized: Double? {
+        normalized(basis: nitrateBasis ?? .unknown)
+    }
+
+    func normalized(basis: LabReportParser.NitrateBasis) -> Double? {
         guard let id = contaminant, let number else { return nil }
-        return LabReportParser.normalize(number, from: unit, to: id.info.unit, contaminant: id).0
+        let value = LabReportParser.normalize(number, from: unit, to: id.info.unit, contaminant: id).0
+        return id == .nitrate ? value.map(basis.toNitrogen) : value
+    }
+
+    /// Nitrate with an unknown basis: what the reading would mean each way, so the user can compare.
+    var nitrateAlternatives: [(basis: LabReportParser.NitrateBasis, interpretation: Interpretation)] {
+        guard needsNitrateBasis, let id = contaminant else { return [] }
+        return [LabReportParser.NitrateBasis.asNitrogen, .asNitrate].compactMap { basis in
+            guard let value = normalized(basis: basis) else { return nil }
+            let interpretation: Interpretation = kind == .belowDetection
+                ? .interpretNonDetect(id, detectionLimit: value) : .interpret(id, value: value)
+            return (basis, interpretation)
+        }
     }
 
     /// Live status preview, from the app's classification.
     var preview: Interpretation? {
-        guard let id = contaminant else { return nil }
+        guard let id = contaminant, !needsNitrateBasis else { return nil }
         switch kind {
         case .present: return .interpret(id, present: true)
         case .absent: return .interpret(id, present: false)
@@ -101,7 +130,7 @@ nonisolated struct ReviewRow: Identifiable, Equatable, Codable, Sendable {
 
     /// Whether saving this row stores anything.
     var isSavable: Bool {
-        guard let id = contaminant else { return false }
+        guard let id = contaminant, !needsNitrateBasis else { return false }
         if isPresenceTest { return kind == .present || kind == .absent }
         switch kind {
         case .number, .belowDetection: return normalized != nil && Analyte.allCases.contains { $0.contaminant == id }
@@ -111,7 +140,7 @@ nonisolated struct ReviewRow: Identifiable, Equatable, Codable, Sendable {
     }
 
     /// Writes this row into a result.
-    ///  - "<DL" with a detection limit at or above the safe limit can't confirm safety, so it is not saved as
+    ///  - "<DL" with a detection limit at or above the EPA limit can't confirm safety, so it is not saved as
     ///    a reading (the test stays "missing" in the score) rather than being counted as safe.
     @MainActor
     func apply(to result: LabResult) {

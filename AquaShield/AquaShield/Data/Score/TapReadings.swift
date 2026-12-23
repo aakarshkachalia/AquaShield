@@ -28,7 +28,7 @@ extension LabResult {
         // E. coli counts as the bacteria result when present; otherwise total coliform.
         let bacteria: BacteriaResult? = eColi == .present ? .present : (totalColiform ?? eColi)
         if let bacteria {
-            readings.append(.presence(.bacteria, present: bacteria == .present, method: method))
+            readings.append(.presence(.bacteria, present: bacteria == .present, method: method, eColi: eColi == .present))
         }
         let nonDetects = self.nonDetects
         for analyte in Analyte.allCases {

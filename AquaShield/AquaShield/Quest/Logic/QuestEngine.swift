@@ -59,7 +59,7 @@ nonisolated enum QuestAnswer: String, CaseIterable, Sendable, Codable {
 
     var label: String {
         switch self {
-        case .safe: String(localized: "Safe")
+        case .safe: String(localized: "Low")
         case .watch: String(localized: "Watch")
         case .above: String(localized: "Above limit")
         }

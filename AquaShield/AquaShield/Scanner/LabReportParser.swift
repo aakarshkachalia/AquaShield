@@ -59,6 +59,43 @@ nonisolated enum LabReportParser {
         }
     }
 
+    /// How a lab expressed nitrate. EPA's 10 mg/L limit is "as nitrogen" (nitrate-N); some labs report the
+    /// whole nitrate ion (NO₃), which reads about 4.43 times higher for the same water.
+    enum NitrateBasis: String, Codable, Sendable, CaseIterable, Identifiable {
+        case asNitrogen, asNitrate, unknown
+
+        var id: String { rawValue }
+
+        /// mg/L as NO₃ ÷ 4.43 = mg/L as N (molar masses 62.0 / 14.0).
+        static let nitrateToNitrogen = 4.43
+
+        var label: String {
+            switch self {
+            case .asNitrogen: String(localized: "As nitrogen (N)")
+            case .asNitrate: String(localized: "As nitrate (NO₃)")
+            case .unknown: String(localized: "Not sure")
+            }
+        }
+
+        /// Converts a value in mg/L on this basis to mg/L as N. Unknown is left as reported.
+        func toNitrogen(_ value: Double) -> Double {
+            self == .asNitrate ? value / Self.nitrateToNitrogen : value
+        }
+
+        /// Reads the basis from a report line: "Nitrate as N", "NO3-N", "Nitrate-Nitrogen" → nitrogen;
+        /// "Nitrate as NO3", "(as NO3)" → nitrate ion; plain "Nitrate" or "NO3" → unknown.
+        static func detect(in line: String) -> NitrateBasis {
+            let text = line.lowercased().replacingOccurrences(of: "₃", with: "3")
+            func matches(_ pattern: String) -> Bool { text.range(of: pattern, options: .regularExpression) != nil }
+            if matches(#"\bas\s*no3\b"#) || matches(#"\bas\s+nitrate\b"#) { return .asNitrate }
+            if matches(#"\bas\s*n\b"#) || matches(#"\bas\s+nitrogen\b"#) || matches(#"\bno3\s*-\s*n\b"#)
+                || matches(#"\bno3n\b"#) || matches(#"\bnitrate\s*-\s*n\b"#) || matches(#"\bnitrate[\s-]*nitrogen\b"#) {
+                return .asNitrogen
+            }
+            return .unknown
+        }
+    }
+
     struct Note: Sendable, Equatable, Hashable {
         let text: String
         /// How much this note lowered confidence.
@@ -79,6 +116,9 @@ nonisolated enum LabReportParser {
         var normalizedValue: Double?
         /// Detection limit in ContaminantInfo's unit (below-detection readings only).
         var normalizedDetectionLimit: Double?
+        /// Nitrate only: how the lab expressed it. Normalized values are already converted to "as N";
+        /// `.unknown` keeps the number as printed and needs the user to choose.
+        var nitrateBasis: NitrateBasis?
         var notes: [Note] = []
 
         /// 0…1. Starts at 1 and drops with each repair or guess.
@@ -165,18 +205,30 @@ nonisolated enum LabReportParser {
             notes.append(Note(text: String(localized: "This test usually has a number, but the report shows a word."), penalty: 0.4))
         }
 
+        // Nitrate: the EPA limit is "as N". Convert "as NO₃" and ask when the report doesn't say.
+        let basis: NitrateBasis = id == .nitrate ? NitrateBasis.detect(in: line) : .asNitrogen
+        if id == .nitrate, case .value = reading { row.nitrateBasis = basis }
+        if id == .nitrate, case .belowDetection = reading { row.nitrateBasis = basis }
+        if row.nitrateBasis == .asNitrate {
+            notes.append(Note(text: String(localized: "The lab reported nitrate as NO₃. We converted it to nitrate as nitrogen (÷ 4.43) to compare with the EPA limit."), penalty: 0))
+        } else if row.nitrateBasis == .unknown {
+            notes.append(Note(text: String(localized: "The report doesn't say if nitrate is \"as N\" or \"as NO₃\". Choose the one your lab used."), penalty: 0.35))
+        }
+
         switch reading {
         case .value(let v):
-            let (value, unitNotes) = normalize(v, from: unit, to: info.unit, contaminant: id)
+            let (raw, unitNotes) = normalize(v, from: unit, to: info.unit, contaminant: id)
+            let value = raw.map(basis.toNitrogen)
             row.normalizedValue = value
             notes += unitNotes
             if let value { notes += plausibility(value, info: info) }
         case .belowDetection(let limit):
-            let (value, unitNotes) = normalize(limit, from: unit, to: info.unit, contaminant: id)
+            let (raw, unitNotes) = normalize(limit, from: unit, to: info.unit, contaminant: id)
+            let value = raw.map(basis.toNitrogen)
             row.normalizedDetectionLimit = value
             notes += unitNotes
             if let value, let mcl = info.maximumLimit, value >= mcl {
-                notes.append(Note(text: String(localized: "The lab's detection limit is at or above the safe limit, so this result can't confirm the water is under the limit."), penalty: 0.35))
+                notes.append(Note(text: String(localized: "The lab's detection limit is at or above the EPA limit, so this result can't confirm the water is under the limit."), penalty: 0.35))
             }
         case .notDetected, .present, .absent:
             break

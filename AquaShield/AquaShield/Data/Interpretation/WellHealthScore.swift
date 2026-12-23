@@ -15,14 +15,15 @@ import Foundation
 /// |---------------------------------|------------------------------------------------------|
 /// | Health-based, numeric           | `30 × min(value / limit, 1)`                         |
 /// | Aesthetic guideline, numeric    | `10 × min(value / guideline, 1.5)` (max 15)          |
-/// | Manganese                       | aesthetic penalty vs 50 ppb **plus** health penalty vs the 300 ppb advisory |
+/// | Manganese                       | `10 × value / 50 ppb` (max 10) **plus** `30 × min(value / 300 ppb advisory, 1)` |
 /// | pH outside 6.5–8.5              | `10 × min(pH units outside the range, 1.5)` (max 15) |
 /// | Hardness                        | Hard: 3, Very hard: 5, otherwise 0                   |
 /// | Bacteria detected               | 30                                                   |
 ///
 /// Then apply hard caps, in this order:
 /// 1. Any health-based limit (or health advisory) met or exceeded → score ≤ 40 (always the "Unsafe" band).
-/// 2. E. coli detected → score ≤ 10, and the "Do not drink untreated" banner is shown.
+/// 2. Germs (`germCap`, shared with the Water Health Score): E. coli → score ≤ 10, and the "Do not drink
+///    untreated" banner is shown; total coliform without E. coli → score ≤ 40.
 ///
 /// Missing key tests are **never** scored as zero or as safe. If any key test is missing and no cap
 /// applies, the score is `nil` and the UI shows "Incomplete — X of Y key tests on file". If a cap
@@ -40,6 +41,29 @@ nonisolated enum WellHealthScore {
     static let bacteriaPenalty = 30.0
     static let healthExceedanceCap = 40
     static let eColiCap = 10
+
+    // MARK: Shared rules (Well Health Score and Water Health Score)
+
+    /// The one germ rule both scores use, so they can't drift apart: E. coli → at most 10; total coliform
+    /// without E. coli → at most 40 (a health exceedance). Nil when no germs were found.
+    static func germCap(eColi: Bool, coliform: Bool) -> Int? {
+        if eColi { return eColiCap }
+        if coliform { return healthExceedanceCap }
+        return nil
+    }
+
+    /// The one manganese rule both scores use: a health penalty against the 300 ppb EPA health advisory
+    /// (up to 30), plus a staining/taste penalty against the 50 ppb secondary standard, capped at 10.
+    static let manganeseAestheticCap = 10.0
+
+    static func manganesePenalty(ppb value: Double) -> (health: Double, aesthetic: Double) {
+        let info = ContaminantID.manganese.info
+        guard let guideline = info.maximumLimit, guideline > 0 else { return (0, 0) }
+        let advisory = info.healthAdvisory?.value ?? 0
+        let health = advisory > 0 ? healthWeight * min(value / advisory, 1) : 0
+        let aesthetic = min(aestheticWeight * value / guideline, manganeseAestheticCap)
+        return (health, aesthetic)
+    }
 
     // MARK: Types
 
@@ -152,7 +176,9 @@ nonisolated enum WellHealthScore {
         let raw = max(0, 100 - factors.reduce(0) { $0 + $1.penalty })
         var score = Int(raw.rounded())
         if healthExceeded { score = min(score, healthExceedanceCap) }
-        if eColiPositive { score = min(score, eColiCap) }
+        if let cap = germCap(eColi: eColiPositive, coliform: input.presence[.totalColiform] == true) {
+            score = min(score, cap)
+        }
 
         let missing = KeyTest.allCases.filter { !$0.isSatisfied(by: input) }
         let capped = healthExceeded || eColiPositive
@@ -174,6 +200,10 @@ nonisolated enum WellHealthScore {
     }
 
     static func penalty(for id: ContaminantID, value: Double) -> Double {
+        if id == .manganese {
+            let parts = manganesePenalty(ppb: value)
+            return parts.health + parts.aesthetic
+        }
         let info = id.info
         switch info.limit {
         case .maximum(let limit):

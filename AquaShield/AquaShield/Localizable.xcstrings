@@ -969,10 +969,10 @@
     "→" : {
 
     },
-    "× of limit" : {
+    "× of EPA limit · log scale" : {
 
     },
-    "× of safe limit · log scale" : {
+    "× of limit" : {
 
     },
     "−%lld" : {
@@ -2161,6 +2161,12 @@
     "As it gets closer to the guideline you may start to notice %@." : {
 
     },
+    "As nitrate (NO₃)" : {
+
+    },
+    "As nitrogen (N)" : {
+
+    },
     "Ask whether the lab is certified by the State of North Carolina for drinking water." : {
       "localizations" : {
         "es" : {
@@ -3146,6 +3152,9 @@
     "Coliform bacteria are a warning sign that germs can get into your well, often through a damaged cap or after flooding." : {
 
     },
+    "Coliform bacteria were found, so the score can't go above %lld." : {
+
+    },
     "Coliform bacteria were found. They are a warning sign that germs can get into your well. %@" : {
 
     },
@@ -4026,6 +4035,9 @@
         }
       }
     },
+    "E. coli was found, so the score can't go above %lld." : {
+
+    },
     "E. coli was found. This means human or animal waste is getting into your well. %@" : {
 
     },
@@ -4226,6 +4238,9 @@
 
     },
     "EPA lead sampling guidance" : {
+
+    },
+    "EPA limit" : {
 
     },
     "EPA MCL" : {
@@ -4891,6 +4906,7 @@
 
     },
     "Germs were found, so the score can't go above %lld." : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -6944,6 +6960,9 @@
         }
       }
     },
+    "Nitrate reported as" : {
+
+    },
     "Nitrate, arsenic and other metals" : {
 
     },
@@ -8679,12 +8698,6 @@
         }
       }
     },
-    "Safe" : {
-
-    },
-    "safe limit" : {
-
-    },
     "SAMPLE — Demo Lab" : {
 
     },
@@ -9960,7 +9973,10 @@
     "The lab didn't find any %@ in this sample." : {
 
     },
-    "The lab's detection limit is at or above the safe limit, so this result can't confirm the water is under the limit." : {
+    "The lab reported nitrate as NO₃. We converted it to nitrate as nitrogen (÷ 4.43) to compare with the EPA limit." : {
+
+    },
+    "The lab's detection limit is at or above the EPA limit, so this result can't confirm the water is under the limit." : {
 
     },
     "The name was hard to read; we matched it to the closest test." : {
@@ -9979,6 +9995,9 @@
           }
         }
       }
+    },
+    "The report doesn't say if nitrate is \"as N\" or \"as NO₃\". Choose the one your lab used." : {
+
     },
     "The rock beneath you" : {
       "localizations" : {
