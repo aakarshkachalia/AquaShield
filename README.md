@@ -165,6 +165,12 @@ open AquaShield/AquaShield.xcodeproj
 
 **Run tests:** press **⌘U** with the **AquaShield** scheme. (The **AquaShieldDemo** scheme only records a paced demo tour.)
 
+**Set up Python** (3.10 or later; only the data pipeline needs it):
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
 **Rebuild the water-system boundaries:**
 ```bash
 python DataPipeline/fetch_nc_water_systems.py
@@ -186,4 +192,4 @@ Built by **Aakarsh Kachalia**, Cary, North Carolina.
 
 ## License
 
-<!-- Add a LICENSE file (e.g. MIT) or state "All rights reserved." -->
+AquaShield's code is released under the [MIT License](LICENSE). Bundled public datasets keep their original terms; see the data sources above.

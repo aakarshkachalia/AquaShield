@@ -1,0 +1,8 @@
+# Python 3.10 or later. Only the data pipeline needs these; the iOS app has no third-party packages.
+#   python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+pandas>=2.0,<3   # written against pandas 2.x
+numpy>=1.24
+geopandas>=1.0   # installs pyogrio for reading shapefiles and GeoPackages
+shapely>=2.0
+scikit-learn>=1.3
+matplotlib>=3.7
