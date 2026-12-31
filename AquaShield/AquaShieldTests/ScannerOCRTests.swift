@@ -12,6 +12,7 @@ import XCTest
 
 final class ScannerOCRTests: XCTestCase {
 
+    @MainActor
     func testSampleReportImageIsReadOnDevice() async throws {
         let image = try XCTUnwrap(UIImage(named: "sample_lab_report", in: .main, with: nil), "sample_lab_report.png not bundled")
         let page = try XCTUnwrap(image.visionPage)

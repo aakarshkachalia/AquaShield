@@ -180,7 +180,9 @@ nonisolated enum LabReportParser {
         }
 
         let rest = Array(tokens[valueIndex...])
-        guard var (reading, consumed, repaired) = readValue(rest) else { return nil }
+        guard let parsed = readValue(rest) else { return nil }
+        var reading = parsed.0
+        let (consumed, repaired) = (parsed.1, parsed.2)
         if repaired {
             notes.append(Note(text: String(localized: "Some characters in the number looked like letters, so we corrected them."), penalty: 0.15))
         }

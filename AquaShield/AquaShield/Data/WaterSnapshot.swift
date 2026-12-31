@@ -53,8 +53,10 @@ struct WaterSnapshot {
         return String(localized: "Keep testing every year")
     }
 
+    @MainActor
     static func make(results: [LabResult], systems: [TreatmentSystem], settings: AppSettings,
-                     reference: ReferenceDataStore = .shared, now: Date = .now) -> WaterSnapshot {
+                     reference: ReferenceDataStore? = nil, now: Date = .now) -> WaterSnapshot {
+        let reference = reference ?? .shared
         let source = settings.waterSource
         var readings = results.tapReadings()
         if source.showsCityContent {

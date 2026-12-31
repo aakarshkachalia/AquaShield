@@ -17,7 +17,7 @@ final class AddressSearch: NSObject, MKLocalSearchCompleterDelegate {
     /// Why the last search or lookup didn't work, shown under the field. Nil when fine.
     private(set) var problem: Problem?
 
-    enum Problem: Equatable, Sendable {
+    nonisolated enum Problem: Equatable, Sendable {
         /// Apple Maps couldn't be reached (no connection, airplane mode, server busy).
         case offline
         /// Reached Apple Maps, but no matching address.

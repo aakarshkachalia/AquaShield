@@ -205,7 +205,7 @@ struct LearnArticleView: View {
     /// Leads with the answer: what it is, in one or two sentences.
     private var hero: some View {
         HStack(alignment: .top, spacing: Spacing.m) {
-            DS.IconBadge(systemImage: article.contaminants.first.map(DS.Icon.contaminant) ?? article.symbol)
+            DS.IconBadge(systemImage: article.contaminants.first.map { DS.Icon.contaminant($0) } ?? article.symbol)
             Text(article.contaminants.first?.info.plainSummary ?? "")
                 .font(DS.Typography.body)
                 .foregroundStyle(DS.Colors.textPrimary)

@@ -5,6 +5,7 @@
 
 import CoreLocation
 import Foundation
+import MapKit
 
 /// A tract the user picked, by address, current location, or (later) the map.
 struct AreaSelection: Identifiable, Hashable {
@@ -45,26 +46,21 @@ enum AreaLookupError: LocalizedError {
 }
 
 enum AreaLookup {
-    /// Rough circle around North Carolina, used to bias geocoding toward NC results.
-    private static let ncRegion = CLCircularRegion(
-        center: CLLocationCoordinate2D(latitude: 35.5, longitude: -79.4), radius: 450_000, identifier: "NC")
-
     static func lookup(address: String, in db: TractDatabase) async throws -> AreaSelection {
         let trimmed = address.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw AreaLookupError.emptyAddress }
 
-        let placemarks: [CLPlacemark]
+        // MapKit geocoding, biased toward North Carolina.
+        guard let request = MKGeocodingRequest(addressString: trimmed) else { throw AreaLookupError.emptyAddress }
+        request.region = AddressSearch.ncRegion
+        let items: [MKMapItem]
         do {
-            placemarks = try await CLGeocoder().geocodeAddressString(trimmed, in: ncRegion, preferredLocale: nil)
-        } catch let error as CLError where error.code == .geocodeFoundNoResult || error.code == .geocodeFoundPartialResult {
-            throw AreaLookupError.addressNotFound
+            items = try await request.mapItems
         } catch {
-            throw AreaLookupError.network
+            throw AddressSearch.Problem.classify(error) == .offline ? AreaLookupError.network : AreaLookupError.addressNotFound
         }
-        guard let placemark = placemarks.first, let location = placemark.location else {
-            throw AreaLookupError.addressNotFound
-        }
-        return try await selection(at: location.coordinate, placeName: name(for: placemark) ?? trimmed, in: db)
+        guard let item = items.first else { throw AreaLookupError.addressNotFound }
+        return try await selection(at: item.location.coordinate, placeName: name(for: item) ?? trimmed, in: db)
     }
 
     static func lookupCurrentLocation(using fetcher: LocationFetcher, in db: TractDatabase) async throws -> AreaSelection {
@@ -86,8 +82,10 @@ enum AreaLookup {
         return AreaSelection(tract: tract, coordinate: coordinate, placeName: placeName)
     }
 
-    private static func name(for placemark: CLPlacemark) -> String? {
-        let parts = [placemark.name, placemark.locality].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: ", ")
+    /// "123 Main St, Cary" style: the short address, else the place name.
+    private static func name(for item: MKMapItem) -> String? {
+        let short = item.address?.shortAddress?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let short, !short.isEmpty { return short }
+        return item.name
     }
 }

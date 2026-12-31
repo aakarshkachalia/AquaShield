@@ -17,10 +17,10 @@ import SwiftData
 import SwiftUI
 
 enum UITestSupport {
-    static let suiteName = "AquaShieldUITests"
+    nonisolated static let suiteName = "AquaShieldUITests"
 
     /// True when launched by a UI test (debug builds only).
-    static var isUITesting: Bool {
+    nonisolated static var isUITesting: Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains { $0.hasPrefix("-uiTest") }
         #else
@@ -29,7 +29,7 @@ enum UITestSupport {
     }
 
     /// Where settings live: the real defaults, or the separate test suite during UI tests.
-    static var defaults: UserDefaults {
+    nonisolated static var defaults: UserDefaults {
         isUITesting ? (UserDefaults(suiteName: suiteName) ?? .standard) : .standard
     }
 

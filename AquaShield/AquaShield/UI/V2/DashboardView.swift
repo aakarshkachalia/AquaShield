@@ -395,7 +395,7 @@ struct DashboardView: View {
                                             .offset(x: geo.size.width * M.limitPosition)
                                     }
                                 }
-                            Text(row.ratio.map(M.times) ?? "—")
+                            Text(row.ratio.map { M.times($0) } ?? "—")
                                 .font(M.Font.value)
                                 .foregroundStyle(row.ratio.map { M.Zone(ratio: $0).textColor } ?? M.Colors.muted)
                                 .singleLineUnlessLargeText(minimumScale: 0.7)
