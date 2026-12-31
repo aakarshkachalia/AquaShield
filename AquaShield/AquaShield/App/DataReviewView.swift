@@ -81,6 +81,31 @@ struct DataReviewView: View {
                             detail: "\(info.systems) NC systems · \(info.version) · downloaded \(info.downloaded)",
                             source: info.sourceURL))
         }
+        // Family health: every symptom → water link, so unreviewed ones can be checked before release.
+        for (i, map) in HealthMappings.all.enumerated() {
+            rows.append(Row(id: "health-\(i)", area: "Family health: symptom links",
+                            title: "\(map.factor.name) ← \(map.symptoms.map(\.title).sorted().joined(separator: ", "))",
+                            detail: (map.reviewed ? "Checked. " : "NEEDS REVIEW. ") + map.basis,
+                            source: map.source.sourceName))
+        }
+        // Household check: generate every piece of advice by assuming the worst water and every kind of household.
+        let worst = Dictionary(uniqueKeysWithValues: WaterFactor.allCases.map {
+            ($0, WaterEvidence(factor: $0, status: .aboveLimit, levelText: nil, limitText: nil, fromText: nil))
+        })
+        let allAdvice = EcosystemEngine.advice(kinds: Set(EcosystemKind.allCases), evidence: worst, isCity: true, hasSoftener: true)
+        for advice in allAdvice where !advice.reviewed {
+            rows.append(Row(id: "eco-\(advice.id)", area: "Household check advice", title: advice.title,
+                            detail: advice.detail, source: advice.source.sourceName))
+        }
+        for need in TreatmentNeed.allCases {
+            let plan = FilterEngine.plan(for: need)
+            rows.append(Row(id: "treat-\(need.rawValue)", area: "Filter recommendation engine",
+                            title: "\(need.name): \(plan.standards.joined(separator: ", "))",
+                            detail: "\(plan.treatment) Interim: \(plan.interim)", source: SourceRef.nsfStandards.sourceName))
+        }
+        rows.append(Row(id: "strips", area: "Test-strip screening", title: "Strip reader accuracy",
+                        detail: "Not validated: needs \(StripValidation.requiredSamples) known-value samples.",
+                        source: "Your own validation samples"))
         for entry in VerificationRegister.entries where entry.needsVerification {
             rows.append(Row(id: entry.id, area: "Notes in code (\(entry.file.split(separator: "/").last ?? ""))",
                             title: entry.id, detail: entry.note, source: entry.sourceName))

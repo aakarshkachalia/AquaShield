@@ -128,6 +128,8 @@ nonisolated struct WaterEvidence: Sendable, Equatable {
                 if reading.isNonDetect { status = .belowLimit }
                 else if let limit, limit.kind != .mustBeAbsent, value >= limit.value { status = .aboveLimit }
                 else if factor == .hardness { status = value >= Self.hardWaterMgL ? .present : .belowLimit }
+                // Taste and staining effects start at the guideline, so under it counts as tested fine.
+                else if let limit, limit.kind == .aesthetic { status = .belowLimit }
                 else { status = value > 0 ? .present : .belowLimit }
             } else { continue }
             out[factor] = WaterEvidence(factor: factor, status: status, levelText: level, limitText: limitText, fromText: from)

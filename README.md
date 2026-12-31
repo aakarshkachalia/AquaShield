@@ -75,7 +75,33 @@ AquaShield turns test results, utility data and filter certifications into a cle
 - Short Learn articles with quizzes, and **Report Quest**, a guided, game-style walkthrough of reading a real lab report.
 - Area risk maps for well owners, built from NC census-tract well-testing data (see below).
 
+### Look up any NC water, free
+- **Instant utility lookup** by address or ZIP: lead and copper (90th percentile), health-based violations since 2016, and EPA UCMR 5 PFAS and lithium results for 1,978 NC community water systems, bundled in the app. Raleigh adds its yearly report values. A link to EWG's Tap Water Database is offered, never copied.
+- Private-well addresses get a clear "your well is not in any database" answer and a path to testing.
+
+### Testing near me
+- Wake County's lab and drop-off sites, fees, a **subsidy checker** (at-or-below the county's income limits), a test-picker wizard and a bottle-by-bottle sample guide, each labelled with the date it was verified.
+
+### Community (opt-in)
+- **Community water map**: share a result as ZIP + month + below/near/above only. Areas appear only after 3 shared results.
+- **Sponsor a test** links to a partner's donation page; the app only shows a county total.
+- **Test-strip screening** reads a strip photo against its chart on the phone. It is labelled screening only and is not yet validated.
+- **Event mode** for a library or school testing day: sample IDs, cost split, printable sign-up and intake sheets.
+
+### Family health (pattern screening, not diagnosis)
+- Profiles by nickname; only a parent or guardian adds a child. Optional Face ID / passcode lock.
+- Tap a code-built 3D figure (or a plain list) to log skin, hair and felt symptoms in a few taps.
+- Matches say **"consistent with"** or **"worth testing for"**, never "caused by", and always show the level, the limit and the source. Links not yet checked against a source are labelled **Under expert review**.
+- Urgent signs (blue skin or lips, blood, fainting, severe dehydration, rash with fever) always show a care prompt first.
+- Timeline of symptoms beside water events, and a doctor-visit PDF.
+- Every screen shows: *"AquaShield screens for patterns. It does not diagnose disease. Only a clinician can diagnose you. If you are worried, see a doctor."*
+
+### Household check
+- Plants, pets, garden and farm animals: advice matched to what the water shows, including a chlorine/chloramine warning wherever tap water meets fish or amphibians and a sodium warning for softened water.
+- One household treatment plan by **NSF/ANSI standard** (42, 44, 53, 55, 58), never by brand, each with a low-cost interim step and upkeep.
+
 ### Accessible by default
+- English and Spanish throughout.
 - Dynamic Type, VoiceOver labels on every chart and score, Dark Mode and Reduce Motion support.
 - Status is always shown with an icon and a label, never color alone.
 
@@ -83,9 +109,11 @@ AquaShield turns test results, utility data and filter certifications into a cle
 
 ## Privacy
 
-- **All household and health data stays on your phone.** No accounts, no analytics, no tracking, no server.
-- Your address is sent only to Apple to find its location. The water-system lookup runs entirely on the device.
-- Weather alerts (National Weather Service) and nearby-help search (Apple Maps) are **opt-in** and use the coarsest location that works.
+- **Household and health data stay on your phone.** No accounts, no analytics, no ads, no tracking.
+- **Family health notes** are kept in one file with complete file protection (unreadable while the phone is locked), excluded from iCloud and computer backups, and never sent anywhere. A doctor-visit PDF only leaves if you share it.
+- Your address is sent only to Apple to find its location. The water-system and utility lookups run on the device from bundled data.
+- The only server the app writes to is Apple's **CloudKit public database**, and only if you turn on the community map and tap **Share** on a result. What's shared: ZIP code, month, well or city, and below / near / above per contaminant. Never your address, name, exact values or health notes. You can delete a shared result at any time.
+- Weather alerts (National Weather Service), nearby-help search (Apple Maps) and the community map are **opt-in** and use the coarsest location that works.
 - Every outbound request is listed in **Settings → Privacy & Sources**, and every dataset, with its date and link, in **Settings → Data & Sources**.
 
 ---
@@ -99,6 +127,10 @@ AquaShield turns test results, utility data and filter certifications into a cle
 | Private well test data | [NCWELL database](https://doi.org/10.15139/S3/BDQG9O) (Eaves et al., UNC Superfund Research Program) | Tests 1998–2019, published 2021 |
 | Census tract geometry | U.S. Census TIGER/Line, NC tracts | — |
 | Certified filters | [NSF certified product listings](https://info.nsf.org/Certified/DWTU/) | Checked Dec 23, 2026 |
+| Utility results (lead/copper 90th percentile, violations, UCMR 5) | [EPA Envirofacts SDWIS](https://enviro.epa.gov/) and [EPA UCMR 5 data](https://www.epa.gov/dwucmr/occurrence-data-unregulated-contaminant-monitoring-rule), built by `DataPipeline/build_utility_quality.py` | Built Dec 2026 |
+| Raleigh yearly report values | City of Raleigh 2025 water quality report (`DataPipeline/curated_ccr.json`) | Checked Dec 2026 |
+| Wake County testing sites, fees and subsidy | Wake County Environmental Services, water quality testing | Verified Dec 31, 2026; re-verify by Jan 30, 2027 |
+| Health links shown in Family health | Perkin et al., *J Allergy Clin Immunol* 2016; EPA private-well and secondary-standard pages; CDC/ATSDR nitrate and arsenic pages | Checked Dec 31, 2026; others marked "Under expert review" |
 | Hardness scale | [USGS Water Science School](https://www.usgs.gov/water-science-school/science/hardness-water) | Checked Dec 23, 2026 |
 
 **Source tracking.** Every limit carries its source name, URL and the date it was checked against that page (`ContaminantLimits.json`, with the notes in `VerificationRegister.json`). Lead uses EPA's 10 ppb action level under the Lead and Copper Rule Improvements; radon is compared with EPA's never-finalized 4,000 pCi/L proposal and says so; GenX keeps EPA's 10 ppt limit and notes its proposed rescission.
@@ -116,7 +148,9 @@ AquaShield turns test results, utility data and filter certifications into a cle
 - **Swift Charts** for all visualizations
 - **MapKit** for address search and service-area maps
 - **VisionKit + Vision** for on-device lab report scanning
-- **XCTest** unit and UI tests, including relaunch/persistence tests and automated screenshots
+- **CloudKit** public database for the opt-in community map only
+- **RealityKit** for the code-built body figure
+- **XCTest and Swift Testing** unit and UI tests, including relaunch/persistence tests and automated screenshots
 - **Python** (pandas, geopandas, scikit-learn, matplotlib) for the well risk model and boundary data
 
 ---
@@ -175,6 +209,13 @@ pip install -r requirements.txt
 ```bash
 python DataPipeline/fetch_nc_water_systems.py
 ```
+
+**Rebuild the utility results** (download EPA's UCMR 5 by-state files and `UCMR5_ZIPCodes` first):
+```bash
+python DataPipeline/build_utility_quality.py --ucmr5-dir /path/to/ucmr5
+```
+
+**Set up the community map** (CloudKit, container `iCloud.com.aakarshkachalia.aquashieldnc`): in the CloudKit Console, create record types `SharedResult` (`zip` Queryable and Sortable) and `SponsorTally`, make `SponsorTally` writable only by the maintainer's role, and deploy the schema to Production before release. The record fields are documented at the top of `CommunityStore.swift`.
 
 **Re-run the well risk model:** run `step1_map.py` through `step6_export.py` in order from the repo root.
 
