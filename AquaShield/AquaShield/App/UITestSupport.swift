@@ -65,6 +65,21 @@ enum UITestSupport {
         try? context.save()
     }
 
+    /// Seconds from when the kernel started this process until now, for the launch-time UI test.
+    /// Measured inside the app so the test runner's own launch overhead isn't counted.
+    nonisolated static func secondsSinceProcessStart() -> TimeInterval? {
+        var info = kinfo_proc()
+        var size = MemoryLayout<kinfo_proc>.stride
+        var mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()]
+        guard sysctl(&mib, u_int(mib.count), &info, &size, nil, 0) == 0 else { return nil }
+        let start = info.kp_proc.p_un.__p_starttime
+        let started = TimeInterval(start.tv_sec) + TimeInterval(start.tv_usec) / 1_000_000
+        return Date().timeIntervalSince1970 - started
+    }
+
+    /// Launch-to-dashboard time, taken once when the score dial first appears (UI tests only).
+    static var dashboardLaunchSeconds: TimeInterval?
+
     static func applyLaunchArguments(_ arguments: [String] = ProcessInfo.processInfo.arguments) {
         #if DEBUG
         guard isUITesting else { return }

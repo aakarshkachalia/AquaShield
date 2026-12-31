@@ -4603,12 +4603,12 @@
     "EPA recommends 6.5 to 8.5." : {
 
     },
-    "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent" : {
+    "EPA Revised Total Coliform Rule; NC DHHS: should test absent" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Regla Revisada de Coliformes Totales de la EPA; NC DHHS: en los pozos privados el resultado debe ser ausente"
+            "value" : "Regla Revisada de Coliformes Totales de la EPA; NC DHHS: el resultado debe ser ausente"
           }
         }
       }

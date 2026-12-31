@@ -45,6 +45,13 @@ struct DashboardView: View {
             .filter { $0.severity > .info }
     }
 
+    /// UI tests only: an invisible element whose label is the launch-to-dial time, read by the launch test.
+    @ViewBuilder private var launchTimeProbe: some View {
+        if UITestSupport.isUITesting {
+            LaunchTimeProbe()
+        }
+    }
+
     var body: some View {
         let snapshot = snapshot
         let alerts = appAlerts(snapshot)
@@ -61,6 +68,7 @@ struct DashboardView: View {
                             .buttonStyle(.plain)
                             .padding(.top, 14)
                             .accessibilityIdentifier("dashboard.score")
+                            .background { launchTimeProbe }
                         metrics(drinking, snapshot: snapshot)
                             .padding(.horizontal, 16)
                             .padding(.top, 18)
@@ -683,5 +691,24 @@ struct MiniTrend: View {
                              with: .color(last >= limitValue ? M.Colors.over : M.Colors.ink))
             }
         }
+    }
+}
+
+/// Records the launch-to-dial time the first time the dial appears and exposes it to UI tests.
+private struct LaunchTimeProbe: View {
+    @State private var seconds = UITestSupport.dashboardLaunchSeconds
+
+    var body: some View {
+        Color.clear
+            .frame(width: 1, height: 1)
+            .accessibilityElement()
+            .accessibilityIdentifier("uiTest.launchSeconds")
+            .accessibilityLabel(seconds.map { String(format: "%.3f", $0) } ?? "")
+            .onAppear {
+                if UITestSupport.dashboardLaunchSeconds == nil {
+                    UITestSupport.dashboardLaunchSeconds = UITestSupport.secondsSinceProcessStart()
+                }
+                seconds = UITestSupport.dashboardLaunchSeconds
+            }
     }
 }

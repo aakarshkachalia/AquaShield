@@ -85,7 +85,8 @@ final class AquaShieldUITests: XCTestCase {
     }
 
     /// Target: launch to a usable dashboard (score dial on screen) in under 2 seconds on an iPhone 12-class
-    /// device. Measured from the launch call, so it also counts the test runner's own overhead.
+    /// device. The app measures it itself, from process start to the dial's first appearance, so the test
+    /// runner's own launch overhead isn't counted. The wall-clock time from the launch call is logged too.
     @MainActor
     func testLaunchToDashboardUnderTwoSeconds() throws {
         let app = XCUIApplication()
@@ -101,9 +102,14 @@ final class AquaShieldUITests: XCTestCase {
         app.launch()
         let dial = app.descendants(matching: .any)["dashboard.score"]
         XCTAssertTrue(dial.waitForExistence(timeout: 10), "Dashboard never appeared")
-        let elapsed = Date().timeIntervalSince(start)
-        XCTContext.runActivity(named: "Launch to dashboard: \(String(format: "%.2f", elapsed)) s") { _ in }
-        XCTAssertLessThan(elapsed, 2.0, "Launch to dashboard took \(elapsed) s")
+        let wallClock = Date().timeIntervalSince(start)
+
+        let probe = app.descendants(matching: .any)["uiTest.launchSeconds"]
+        XCTAssertTrue(probe.waitForExistence(timeout: 5), "Launch-time probe missing")
+        let measured = try XCTUnwrap(Double(probe.label), "Probe label '\(probe.label)' is not a number")
+        XCTContext.runActivity(named: String(format: "Launch to dashboard: %.2f s in app, %.2f s including the test runner",
+                                             measured, wallClock)) { _ in }
+        XCTAssertLessThan(measured, 2.0, "Launch to dashboard took \(measured) s (process start to dial)")
     }
 
     @MainActor

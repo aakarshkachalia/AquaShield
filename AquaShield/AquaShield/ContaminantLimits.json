@@ -134,7 +134,7 @@
         "kind": "mustBeAbsent"
       },
       "source": {
-        "sourceName": "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent",
+        "sourceName": "EPA Revised Total Coliform Rule; NC DHHS: should test absent",
         "sourceURL": "https://www.epa.gov/dwreginfo/revised-total-coliform-rule-and-total-coliform-rule",
         "lastVerified": "2026-12-23T00:00:00Z",
         "needsVerification": false

@@ -339,7 +339,7 @@ nonisolated extension ContaminantInfo {
                 id: id, name: String(localized: "Total coliform"), unit: .presence,
                 // SOURCE vr-018 (verified 2026-12-23, see VerificationRegister.json): EPA Revised Total Coliform Rule: presence triggers corrective action; private wells should test absent.
                 limit: .mustBeAbsent,
-                limitSource: String(localized: "EPA Revised Total Coliform Rule; NC DHHS: private wells should test absent"),
+                limitSource: String(localized: "EPA Revised Total Coliform Rule; NC DHHS: should test absent"),
                 limitType: .health,
                 limitPhrase: String(localized: "standard"), healthAdvisory: nil,
                 // SOURCE vr-019 (needs verification, see VerificationRegister.json): CDC: infants, older adults and people with weakened immune systems are most at risk from waterborne germs.
