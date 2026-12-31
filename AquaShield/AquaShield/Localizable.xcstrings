@@ -29,6 +29,16 @@
         }
       }
     },
+    "%@ · %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
     "%@ · due in %lld days" : {
       "localizations" : {
         "en" : {
@@ -235,6 +245,9 @@
     "%@ County is in the lower Cape Fear area, where PFAS from industry has been found in wells. Free testing may be available." : {
 
     },
+    "%@ County well testing" : {
+
+    },
     "%@ covers %@" : {
       "localizations" : {
         "en" : {
@@ -391,6 +404,9 @@
         }
       }
     },
+    "%@ mi" : {
+
+    },
     "%@ mode is on" : {
 
     },
@@ -406,6 +422,9 @@
           }
         }
       }
+    },
+    "%@ people" : {
+
     },
     "%@ results over time" : {
       "localizations" : {
@@ -452,6 +471,16 @@
     },
     "%@ water report" : {
 
+    },
+    "%@ yearly averages by plant (%@). Higher one shown." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ yearly averages by plant (%2$@). Higher one shown."
+          }
+        }
+      }
     },
     "%@–%@ · %@" : {
       "localizations" : {
@@ -505,6 +534,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "%@, mejor resultado"
+          }
+        }
+      }
+    },
+    "%@, checked %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, checked %2$@."
           }
         }
       }
@@ -672,6 +711,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@. Limit %2$@. %3$@"
+          }
+        }
+      }
+    },
+    "%@. Limit for %lld people: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. Limit for %2$lld people: %3$@."
           }
         }
       }
@@ -1014,6 +1063,9 @@
     "−%lld" : {
 
     },
+    "$0" : {
+
+    },
     "0" : {
 
     },
@@ -1034,6 +1086,9 @@
 
     },
     "1 mg/L" : {
+
+    },
+    "1 NTU treatment limit" : {
 
     },
     "1 test" : {
@@ -1062,7 +1117,13 @@
         }
       }
     },
+    "1.3 mg/L action level" : {
+
+    },
     "2 mg/L" : {
+
+    },
+    "2 mg/L can spot children's teeth" : {
 
     },
     "3 min" : {
@@ -1074,7 +1135,13 @@
     "4 mg/L" : {
 
     },
+    "4 mg/L EPA limit" : {
+
+    },
     "4 mg/L is the health limit; 2 mg/L is the cosmetic guideline." : {
+
+    },
+    "4 ppt EPA limit (yearly average)" : {
 
     },
     "6 months" : {
@@ -1091,6 +1158,9 @@
       }
     },
     "6.5–8.5" : {
+
+    },
+    "6.5–8.5 recommended" : {
 
     },
     "7 questions" : {
@@ -1123,6 +1193,9 @@
         }
       }
     },
+    "10 mg/L EPA limit" : {
+
+    },
     "10 mg/L limit" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1154,6 +1227,9 @@
         }
       }
     },
+    "10 ppb action level" : {
+
+    },
     "10 ppb limit" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1164,6 +1240,9 @@
           }
         }
       }
+    },
+    "10 ppt EPA limit (proposed to be removed)" : {
+
     },
     "13–17 years" : {
       "localizations" : {
@@ -1265,6 +1344,9 @@
         }
       }
     },
+    "60 ppb EPA limit (yearly average)" : {
+
+    },
     "60–79" : {
       "localizations" : {
         "es" : {
@@ -1285,6 +1367,9 @@
         }
       }
     },
+    "80 ppb EPA limit (yearly average)" : {
+
+    },
     "80–100" : {
       "localizations" : {
         "es" : {
@@ -1294,6 +1379,9 @@
           }
         }
       }
+    },
+    "90th percentile of homes the utility sampled, %@." : {
+
     },
     "100" : {
 
@@ -1307,6 +1395,9 @@
           }
         }
       }
+    },
+    "250 mg/L taste guideline" : {
+
     },
     "300 ppb (staining only, not a health limit)" : {
       "extractionState" : "stale",
@@ -1351,6 +1442,12 @@
         }
       }
     },
+    "A \"forever chemical\" from industry and consumer products. Linked to cancer and other effects; it builds up in the body." : {
+
+    },
+    "A \"forever chemical\" once used in stain repellents and firefighting foam. It builds up in the body." : {
+
+    },
     "A baby under 1" : {
 
     },
@@ -1363,6 +1460,9 @@
           }
         }
       }
+    },
+    "A byproduct of some disinfectants. Your utility's report lists a health reference level beside it." : {
+
     },
     "a child" : {
 
@@ -1393,7 +1493,13 @@
     "A known problem keeps the score this low, even with tests missing." : {
 
     },
+    "A longer-chain PFAS. EPA has a toxicity assessment but no drinking water number." : {
+
+    },
     "A made-up report for trying the scanner. Not a real test result." : {
+
+    },
+    "A metallic taste can mean lead, copper, iron or low pH." : {
 
     },
     "A model that fills the gaps" : {
@@ -1405,6 +1511,12 @@
           }
         }
       }
+    },
+    "A natural metal in some rock. EPA is studying it; the reference level is for screening, not a limit." : {
+
+    },
+    "A natural mineral. High levels taste bitter and can loosen the stomach." : {
+
     },
     "A new test shows whether the fix worked." : {
       "localizations" : {
@@ -1428,6 +1540,18 @@
           }
         }
       }
+    },
+    "A PFAS made on the Cape Fear River. EPA has proposed removing its limit; the health concern hasn't changed." : {
+
+    },
+    "A PFAS used in firefighting foam. EPA has proposed removing its limit." : {
+
+    },
+    "A PFAS used in making plastics. EPA has proposed removing its limit." : {
+
+    },
+    "A PFAS without enough research yet for EPA to set a number." : {
+
     },
     "A point-of-use filter certified to NSF/ANSI 53 for lead; replace old brass fittings or lead solder where possible." : {
       "localizations" : {
@@ -1458,6 +1582,12 @@
     "A result is above a health limit." : {
 
     },
+    "A rotten-egg smell usually means sulfur bacteria or hydrogen sulfide." : {
+
+    },
+    "A salt. High levels taste salty and can corrode pipes." : {
+
+    },
     "A search word (\"water testing lab\") and the map area you're looking at." : {
 
     },
@@ -1465,6 +1595,15 @@
 
     },
     "A sediment filter" : {
+
+    },
+    "A short-chain PFAS. No federal limit; the screening level is from USGS." : {
+
+    },
+    "A shorter-chain PFAS that leaves the body faster than PFOA or PFOS." : {
+
+    },
+    "A sudden change can mean surface water is getting in." : {
 
     },
     "A water bill" : {
@@ -1647,6 +1786,15 @@
         }
       }
     },
+    "Above the EPA limit. %@" : {
+
+    },
+    "Above the income limit" : {
+
+    },
+    "Above the taste and appearance guideline. %@" : {
+
+    },
     "Above what level can fluoride spot children's teeth?" : {
 
     },
@@ -1710,6 +1858,9 @@
           }
         }
       }
+    },
+    "Add a %@ trip fee whenever county staff collect the sample." : {
+
     },
     "Add a filter" : {
 
@@ -1833,6 +1984,9 @@
         }
       }
     },
+    "Add numbers from your own report" : {
+
+    },
     "Add one to see what it removes" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1919,6 +2073,9 @@
         }
       }
     },
+    "Add your home address in Settings to sort by distance." : {
+
+    },
     "Add your household" : {
 
     },
@@ -1991,6 +2148,15 @@
 
     },
     "Aeration systems remove nearly all radon from water." : {
+
+    },
+    "Affidavit and request form (English)" : {
+
+    },
+    "Affidavit and request form (Spanish)" : {
+
+    },
+    "After a flood or storm" : {
 
     },
     "After filter" : {
@@ -2085,6 +2251,15 @@
 
     },
     "Anion exchange" : {
+
+    },
+    "Another byproduct of disinfecting water. Long-term exposure above the limit raises cancer risk." : {
+
+    },
+    "Antimony" : {
+
+    },
+    "Any lab certified by the NC Division of Public Health can test your well. Some take mail-in samples, others drop-off only: ask the lab before you collect." : {
 
     },
     "Any time of year works. Also test for bacteria after flooding or heavy storms." : {
@@ -2318,6 +2493,9 @@
     "At this level you may notice %@." : {
 
     },
+    "Atrazine" : {
+
+    },
     "Available in your county." : {
 
     },
@@ -2369,6 +2547,9 @@
     "Back" : {
 
     },
+    "back in compliance %@" : {
+
+    },
     "Back to Report Quest" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -2394,6 +2575,9 @@
 
     },
     "Bacteria (coliform, E. coli)" : {
+
+    },
+    "Bacteria (coliform)" : {
 
     },
     "Bacteria (total coliform / E. coli)" : {
@@ -2441,6 +2625,9 @@
           }
         }
       }
+    },
+    "Barium" : {
+
     },
     "Based on %lld tested wells in your census tract plus the model." : {
       "localizations" : {
@@ -2539,6 +2726,9 @@
           }
         }
       }
+    },
+    "Benzene" : {
+
     },
     "Best time to test" : {
 
@@ -2701,6 +2891,9 @@
     "Both a well and city water" : {
 
     },
+    "Bottle and sample guide" : {
+
+    },
     "Brain and nerves" : {
 
     },
@@ -2750,6 +2943,9 @@
         }
       }
     },
+    "Bromate" : {
+
+    },
     "Built by Aakarsh Kachalia" : {
       "localizations" : {
         "es" : {
@@ -2760,6 +2956,12 @@
         }
       }
     },
+    "Bundled in the app on %@. EWG's database is linked, not copied: its terms don't allow reuse." : {
+
+    },
+    "Buying a home" : {
+
+    },
     "By being breathed in after it escapes into the air" : {
 
     },
@@ -2769,7 +2971,13 @@
     "C: Arsenic above the limit" : {
 
     },
+    "Cadmium" : {
+
+    },
     "Calcium and magnesium" : {
+
+    },
+    "Calcium and magnesium. Under 60 mg/L is soft; hard water leaves scale and can dry skin and hair." : {
 
     },
     "Calibration charts: predicted versus actual share of wells above the limit, for four contaminants" : {
@@ -2804,6 +3012,16 @@
     },
     "Call %@" : {
 
+    },
+    "Call %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Call %1$@: %2$@"
+          }
+        }
+      }
     },
     "Call your county health department" : {
       "localizations" : {
@@ -2889,6 +3107,12 @@
       }
     },
     "Cancer risk" : {
+
+    },
+    "Cap it, label it, and keep it cool (not frozen) on the way." : {
+
+    },
+    "Cap, label with the date and time, and return it with payment." : {
 
     },
     "Capacity" : {
@@ -3038,6 +3262,9 @@
       }
     },
     "Check for damage around the wellhead" : {
+
+    },
+    "Check if I pay less" : {
 
     },
     "Check in %lld days" : {
@@ -3206,6 +3433,9 @@
         }
       }
     },
+    "Checks common metals and minerals at once." : {
+
+    },
     "Checks the National Weather Service for flood and hurricane alerts near your home." : {
       "localizations" : {
         "es" : {
@@ -3239,6 +3469,12 @@
 
     },
     "Chloramine" : {
+
+    },
+    "Chlorate" : {
+
+    },
+    "Chloride" : {
 
     },
     "Chlorine" : {
@@ -3306,6 +3542,9 @@
     "City water" : {
 
     },
+    "City water is tested by law. Here's what your utility found." : {
+
+    },
     "Class A" : {
       "localizations" : {
         "es" : {
@@ -3352,6 +3591,9 @@
         }
       }
     },
+    "Cloudy or gritty" : {
+
+    },
     "Cold water" : {
 
     },
@@ -3394,6 +3636,9 @@
 
     },
     "Compare filters" : {
+
+    },
+    "Compare on EWG's Tap Water Database" : {
 
     },
     "Compare them with your report before saving." : {
@@ -3535,6 +3780,9 @@
     "Copper can leave blue-green stains on fixtures." : {
 
     },
+    "Copper comes from home plumbing. Too much can upset the stomach." : {
+
+    },
     "Copper pipes" : {
 
     },
@@ -3661,6 +3909,12 @@
     "County median" : {
 
     },
+    "County staff bring the bottles for solvents, pesticides and radioactivity." : {
+
+    },
+    "County staff collect it" : {
+
+    },
     "County trend data was not found in the app." : {
 
     },
@@ -3685,6 +3939,9 @@
           }
         }
       }
+    },
+    "Cryptosporidium" : {
+
     },
     "Current location" : {
 
@@ -4204,6 +4461,15 @@
     "Drinks from the kitchen tap" : {
 
     },
+    "Drop off" : {
+
+    },
+    "Drop off samples" : {
+
+    },
+    "Drop off your water sample" : {
+
+    },
     "Drought" : {
 
     },
@@ -4627,6 +4893,16 @@
         }
       }
     },
+    "EPA UCMR 5: average %@ over %lld samples (found in %lld), highest %@. Last sampled %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "EPA UCMR 5: average %1$@ over %2$lld samples (found in %3$lld), highest %4$@. Last sampled %5$@."
+          }
+        }
+      }
+    },
     "EPA water system service areas" : {
       "localizations" : {
         "es" : {
@@ -4683,6 +4959,9 @@
     "Estimated daily amount" : {
 
     },
+    "Estimated total" : {
+
+    },
     "Every 2 years" : {
       "localizations" : {
         "es" : {
@@ -4708,6 +4987,9 @@
     "Every well should be tested for bacteria every year." : {
 
     },
+    "Every well should be tested for germs once a year." : {
+
+    },
     "Every year" : {
       "localizations" : {
         "es" : {
@@ -4731,6 +5013,12 @@
 
     },
     "Everyone in the home, especially people who smoke." : {
+
+    },
+    "Everything else (staff collect)" : {
+
+    },
+    "Everything reported is below its limits" : {
 
     },
     "example data" : {
@@ -4997,6 +5285,9 @@
     "Find testing →" : {
 
     },
+    "Find testing near me" : {
+
+    },
     "Find your county health department" : {
 
     },
@@ -5066,6 +5357,9 @@
         }
       }
     },
+    "First time testing this well" : {
+
+    },
     "Fix the numbers marked in red before saving." : {
 
     },
@@ -5104,10 +5398,16 @@
     "Flooding can wash nitrate into wells." : {
 
     },
+    "Floodwater can carry fertilizer and septic waste into a well." : {
+
+    },
     "Floodwater can carry germs and chemicals into your well. Work through these steps in order." : {
 
     },
     "Floodwater can carry germs into a well. Test after disinfecting." : {
+
+    },
+    "Floodwater can carry germs into a well. Test after the well is disinfected, and again later." : {
 
     },
     "Fluoride" : {
@@ -5180,6 +5480,9 @@
         }
       }
     },
+    "For lead, use water that sat in the pipes at least 6 hours: first draw in the morning, before anyone runs water." : {
+
+    },
     "For more acidic water" : {
 
     },
@@ -5225,10 +5528,22 @@
     "Forecasts are predictions from county-wide data, not test results for your well." : {
 
     },
+    "Formed when chlorine meets natural matter in water. Long-term exposure above the limit raises cancer risk." : {
+
+    },
     "found" : {
 
     },
     "Found" : {
+
+    },
+    "Free notary" : {
+
+    },
+    "Free, by address or ZIP" : {
+
+    },
+    "Free, no test needed. Works offline." : {
 
     },
     "Fridge water" : {
@@ -5305,6 +5620,9 @@
         }
       }
     },
+    "General steps. The instructions in your kit come first." : {
+
+    },
     "GenX" : {
 
     },
@@ -5325,6 +5643,9 @@
       }
     },
     "Germs get in through cracked or missing well caps, poor seals, nearby septic systems or animal waste, and especially floodwater." : {
+
+    },
+    "Germs make babies sick fastest." : {
 
     },
     "Germs were found at the source, but %@ is certified to treat them. Retest to confirm." : {
@@ -5360,6 +5681,9 @@
           }
         }
       }
+    },
+    "Get bottles" : {
+
     },
     "Get every stop right in a Report Quest." : {
       "localizations" : {
@@ -5410,6 +5734,9 @@
     "Get your well tested" : {
 
     },
+    "Giardia" : {
+
+    },
     "Glasses of water a day" : {
 
     },
@@ -5449,6 +5776,9 @@
 
     },
     "Granular activated carbon (NSF/ANSI 53, certified for PFAS)" : {
+
+    },
+    "groundwater" : {
 
     },
     "Growth in kids" : {
@@ -5521,7 +5851,34 @@
         }
       }
     },
+    "Have the county collect it" : {
+
+    },
     "Health effects" : {
+
+    },
+    "Health goal: 1.3 mg/L" : {
+
+    },
+    "Health goal: 4 mg/L" : {
+
+    },
+    "Health goal: 10 mg/L" : {
+
+    },
+    "Health goal: 10 ppt" : {
+
+    },
+    "Health goal: zero" : {
+
+    },
+    "Health goals are EPA's levels with no known risk; many are zero." : {
+
+    },
+    "Health guideline" : {
+
+    },
+    "Health reference level: 10 ppb" : {
 
     },
     "Health results take away up to 30 points each. Taste and staining issues like iron, hardness or pH take away 10 at most, all together. Any result at or above a health limit holds the score at 40 or lower; coliform bacteria hold it at 40 or lower, and E. coli at 10 or lower." : {
@@ -5534,7 +5891,19 @@
         }
       }
     },
+    "Health screening level: 3,000 ppt" : {
+
+    },
+    "Health screening level: 6,000 ppt" : {
+
+    },
     "Health-based limit" : {
+
+    },
+    "Health-based value: 2,000 ppt" : {
+
+    },
+    "Health-based violations since 2016" : {
 
     },
     "Heart" : {
@@ -5632,6 +6001,9 @@
         }
       }
     },
+    "Home address or ZIP code" : {
+
+    },
     "Home and plumbing" : {
 
     },
@@ -5720,6 +6092,12 @@
         }
       }
     },
+    "How acidic the water is. Utilities keep it slightly high so it doesn't corrode pipes." : {
+
+    },
+    "How cloudy treated water is. Clear water means the filters are working." : {
+
+    },
     "How do they use the water?" : {
 
     },
@@ -5749,6 +6127,9 @@
 
     },
     "How this score works" : {
+
+    },
+    "How to apply" : {
 
     },
     "How to take a sample" : {
@@ -5837,6 +6218,9 @@
     "If you see blue-green stains or after fixing corrosive water." : {
 
     },
+    "If you're on a low-sodium diet, ask your doctor whether this amount matters for you." : {
+
+    },
     "If your test is high" : {
       "localizations" : {
         "es" : {
@@ -5913,6 +6297,9 @@
 
     },
     "Include people" : {
+
+    },
+    "Includes the trip fee when staff collect. Ask about income-based pricing if cost is a barrier." : {
 
     },
     "Incomplete — %lld of %lld key tests on file" : {
@@ -6382,6 +6769,9 @@
     "Lead (90th percentile)" : {
 
     },
+    "Lead and arsenic matter most during pregnancy and early childhood." : {
+
+    },
     "Lead and copper" : {
 
     },
@@ -6552,6 +6942,9 @@
         }
       }
     },
+    "Legal limit" : {
+
+    },
     "Legal limits (MCLs), action levels and health advisories each result is compared with." : {
       "localizations" : {
         "es" : {
@@ -6666,6 +7059,9 @@
         }
       }
     },
+    "Lithium" : {
+
+    },
     "Liver" : {
 
     },
@@ -6764,6 +7160,15 @@
         }
       }
     },
+    "Look up my water" : {
+
+    },
+    "Look up my water, free →" : {
+
+    },
+    "Look up ZIP %@" : {
+
+    },
     "Look where the water line enters the house." : {
       "localizations" : {
         "es" : {
@@ -6783,6 +7188,12 @@
           }
         }
       }
+    },
+    "Looking up your water…" : {
+
+    },
+    "Looks like a private well" : {
+
     },
     "Low" : {
       "localizations" : {
@@ -6876,6 +7287,9 @@
     "Make PDF" : {
 
     },
+    "Make sure someone can let them reach an outdoor tap or the well." : {
+
+    },
     "Male" : {
       "localizations" : {
         "es" : {
@@ -6915,6 +7329,9 @@
     "Manganese comes from rock and soil. Low levels mostly cause stains, but high levels are a concern for infants." : {
 
     },
+    "Many utilities add a small amount to prevent cavities. Above 2 mg/L it can spot children's teeth." : {
+
+    },
     "Map of %lld places near your home" : {
       "localizations" : {
         "es" : {
@@ -6944,6 +7361,9 @@
           }
         }
       }
+    },
+    "Map of testing locations" : {
+
     },
     "Map: your home" : {
 
@@ -7027,7 +7447,22 @@
     "Medium confidence" : {
 
     },
+    "Meets health limits; a taste or appearance guideline is exceeded" : {
+
+    },
+    "Meets legal limits; some results are above health goals" : {
+
+    },
+    "Mercury" : {
+
+    },
+    "Metallic or bitter taste" : {
+
+    },
     "Metals" : {
+
+    },
+    "Metals and minerals (inorganics)" : {
 
     },
     "Metals and nitrate test" : {
@@ -7095,6 +7530,9 @@
         }
       }
     },
+    "monitoring period ending %@" : {
+
+    },
     "Month" : {
 
     },
@@ -7130,6 +7568,9 @@
     "More than 3 years ago" : {
 
     },
+    "More than one utility serves this area. Check your water bill." : {
+
+    },
     "More topics" : {
 
     },
@@ -7153,6 +7594,9 @@
       }
     },
     "Must be absent · %@" : {
+
+    },
+    "Must reach the lab within about a day. Check your lab's limit." : {
 
     },
     "my" : {
@@ -7205,6 +7649,9 @@
     "My well flooded" : {
 
     },
+    "Name on your water bill, e.g. Cary" : {
+
+    },
     "Name, for example \"Iron filter\"" : {
       "localizations" : {
         "es" : {
@@ -7251,6 +7698,9 @@
 
     },
     "NC DHHS private well sampling guidance" : {
+
+    },
+    "NC DHHS well testing questions" : {
 
     },
     "NC DHHS: private well safety" : {
@@ -7308,7 +7758,13 @@
         }
       }
     },
+    "Nearest to you" : {
+
+    },
     "Never" : {
+
+    },
+    "New baby or pregnancy" : {
 
     },
     "New badge" : {
@@ -7394,6 +7850,9 @@
     "Nitrate and nitrite" : {
 
     },
+    "Nitrate comes from fertilizer and wastewater. It is most dangerous for babies under 6 months." : {
+
+    },
     "Nitrate comes from fertilizer, manure and septic systems." : {
 
     },
@@ -7422,6 +7881,9 @@
           }
         }
       }
+    },
+    "Nitrate is most dangerous for babies under 6 months, including formula made with well water." : {
+
     },
     "Nitrate is most dangerous for babies under 6 months. Test your well for nitrate before using it to mix infant formula, and use bottled water for formula until you know your result. Never boil water to remove nitrate; boiling concentrates it." : {
       "localizations" : {
@@ -7490,6 +7952,9 @@
     "No affiliate links. %@ earns nothing from these products." : {
 
     },
+    "No amount of lead is safe. This number comes from homes the utility sampled, not yours; lead usually comes from a home's own pipes." : {
+
+    },
     "No certification claims: it won't lower anything in your score." : {
 
     },
@@ -7505,6 +7970,15 @@
           }
         }
       }
+    },
+    "No federal limit" : {
+
+    },
+    "No federal limit or health value yet" : {
+
+    },
+    "No federal limit yet" : {
+
     },
     "No filters added" : {
       "localizations" : {
@@ -7605,6 +8079,9 @@
     "No limit (USGS hardness scale)" : {
 
     },
+    "No limit: a taste and scale issue" : {
+
+    },
     "No location saved" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7630,6 +8107,9 @@
       }
     },
     "No programs match this filter" : {
+
+    },
+    "No public test results bundled for this utility" : {
 
     },
     "No report yet? Try the scanner with a made-up sample report." : {
@@ -7679,6 +8159,12 @@
     "No sign at all, ever" : {
 
     },
+    "No single health goal; dichloroacetic acid's goal is zero" : {
+
+    },
+    "No single health goal; two of the four chemicals have a goal of zero" : {
+
+    },
     "No treatment systems yet" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7691,6 +8177,9 @@
       }
     },
     "No unit was found, so we assumed %@." : {
+
+    },
+    "No utility listed for this ZIP" : {
 
     },
     "No wells in your census tract have been tested. This is the model's estimate from geology and nearby areas." : {
@@ -7744,7 +8233,13 @@
     "none detected" : {
 
     },
+    "None on record with EPA." : {
+
+    },
     "None or not sure" : {
+
+    },
+    "None set" : {
 
     },
     "None yet" : {
@@ -7855,6 +8350,9 @@
         }
       }
     },
+    "not marked resolved" : {
+
+    },
     "Not now" : {
       "localizations" : {
         "es" : {
@@ -7945,6 +8443,9 @@
         }
       }
     },
+    "Not tested in 5+ years" : {
+
+    },
     "Not yet checked" : {
       "localizations" : {
         "es" : {
@@ -7989,6 +8490,9 @@
       }
     },
     "Nothing to fix right now" : {
+
+    },
+    "Nothing to return." : {
 
     },
     "Nothing; it's fixed for good" : {
@@ -8200,6 +8704,12 @@
         }
       }
     },
+    "Open the bottle without touching the inside or the cap's rim. Fill to the line." : {
+
+    },
+    "Open Wake County's well testing page" : {
+
+    },
     "Open website" : {
 
     },
@@ -8220,6 +8730,9 @@
         }
       }
     },
+    "Orange or brown water usually means iron or sediment." : {
+
+    },
     "Orange stains or a metallic taste can mean iron." : {
 
     },
@@ -8227,6 +8740,12 @@
 
     },
     "orange-brown stains, a metallic taste and clogged plumbing" : {
+
+    },
+    "Orange, brown or rusty" : {
+
+    },
+    "Order \"Well Water Sampling – Existing Well\" on the Wake County Permit Portal." : {
 
     },
     "Order a replacement now." : {
@@ -8252,6 +8771,9 @@
 
     },
     "Our household may qualify for income-based help" : {
+
+    },
+    "Our utility data covers North Carolina. You can still see your ZIP on EWG's site." : {
 
     },
     "Our water system maps only cover North Carolina. Choose your water source on the next screen." : {
@@ -8366,6 +8888,9 @@
     "Oxidation/filtration (iron filter)" : {
 
     },
+    "Pay the invoice. Staff call to schedule a visit." : {
+
+    },
     "Pay to fix" : {
 
     },
@@ -8379,6 +8904,9 @@
 
     },
     "PDF" : {
+
+    },
+    "People in household: %lld" : {
 
     },
     "Perfect Read" : {
@@ -8415,10 +8943,34 @@
     "PFAS come from industry and some products, like firefighting foam. In North Carolina, PFAS including GenX from a chemical plant near Fayetteville have been found in private wells in the lower Cape Fear area." : {
 
     },
+    "PFBA" : {
+
+    },
+    "PFBS" : {
+
+    },
+    "PFDA" : {
+
+    },
+    "PFHpA" : {
+
+    },
+    "PFHxA" : {
+
+    },
+    "PFHxS" : {
+
+    },
+    "PFNA" : {
+
+    },
     "PFOA" : {
 
     },
     "PFOS" : {
+
+    },
+    "PFPeA" : {
 
     },
     "pH" : {
@@ -8447,6 +8999,9 @@
 
     },
     "Pick all that apply." : {
+
+    },
+    "Pick up bottles" : {
 
     },
     "Pick up where you left off?" : {
@@ -8520,6 +9075,9 @@
           }
         }
       }
+    },
+    "Plastic bottle from the lab, sometimes with a small amount of preservative. Don't rinse it." : {
+
     },
     "Plastic pipes" : {
 
@@ -8733,6 +9291,9 @@
     "Question %lld of 4" : {
 
     },
+    "Questions?" : {
+
+    },
     "Quick actions" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8814,6 +9375,9 @@
     "Read as: %@" : {
 
     },
+    "Read the full %@ report" : {
+
+    },
     "Read this before anything else." : {
       "localizations" : {
         "es" : {
@@ -8853,6 +9417,9 @@
     "recommended range" : {
 
     },
+    "Recommended tests" : {
+
+    },
     "Red line: the limit" : {
 
     },
@@ -8878,6 +9445,9 @@
         }
       }
     },
+    "Remind me to drop it off" : {
+
+    },
     "Remind me when it's time to test" : {
       "localizations" : {
         "es" : {
@@ -8887,6 +9457,9 @@
           }
         }
       }
+    },
+    "Reminder set" : {
+
     },
     "Reminders" : {
       "localizations" : {
@@ -8933,6 +9506,9 @@
           }
         }
       }
+    },
+    "Remove the aerator. Use a cold tap with no filter or softener before it." : {
+
     },
     "Remove the faucet aerator and run cold water for 2 to 3 minutes." : {
 
@@ -9257,6 +9833,12 @@
         }
       }
     },
+    "river and lake water" : {
+
+    },
+    "Rotten-egg smell" : {
+
+    },
     "Rough guesses are fine." : {
 
     },
@@ -9530,7 +10112,13 @@
     "Search a certifier's listing, then add the product here." : {
 
     },
+    "Search by utility name" : {
+
+    },
     "Search counties" : {
+
+    },
+    "Search the state's certified lab list" : {
 
     },
     "Searches Apple Maps for labs, plumbers and filter dealers near you." : {
@@ -9635,6 +10223,12 @@
         }
       }
     },
+    "See EPA's record for this system" : {
+
+    },
+    "See EWG's Tap Water Database" : {
+
+    },
     "See fixes" : {
 
     },
@@ -9698,6 +10292,9 @@
     "Selected" : {
 
     },
+    "Selenium" : {
+
+    },
     "Send it the same day. Radon escapes from water quickly." : {
 
     },
@@ -9740,6 +10337,9 @@
 
     },
     "Series" : {
+
+    },
+    "Serves about %@ people" : {
 
     },
     "Set your county in Settings to see local programs." : {
@@ -9808,6 +10408,9 @@
 
     },
     "Should I test?" : {
+
+    },
+    "Show" : {
 
     },
     "Show all" : {
@@ -9955,7 +10558,19 @@
         }
       }
     },
+    "Slimy orange growth in the toilet tank points to iron bacteria." : {
+
+    },
+    "Small sterile bottle, often with a white tablet or powder inside. Don't rinse it out." : {
+
+    },
+    "Smaller systems aren't in EPA's national sampling. Ask your utility for its yearly report, or add its numbers yourself." : {
+
+    },
     "Soda ash injection" : {
+
+    },
+    "Sodium" : {
 
     },
     "Soft" : {
@@ -9992,6 +10607,9 @@
     "someone with a weakened immune system" : {
 
     },
+    "Something else" : {
+
+    },
     "Something happened?" : {
       "localizations" : {
         "es" : {
@@ -10001,6 +10619,9 @@
           }
         }
       }
+    },
+    "Something is above an EPA limit" : {
+
     },
     "Something went wrong" : {
       "localizations" : {
@@ -10029,6 +10650,12 @@
 
     },
     "Squares: your own test results" : {
+
+    },
+    "staff collect" : {
+
+    },
+    "Staff handle the timing." : {
 
     },
     "standard" : {
@@ -10075,6 +10702,9 @@
         }
       }
     },
+    "State-certified labs" : {
+
+    },
     "Statewide: %@" : {
       "localizations" : {
         "es" : {
@@ -10107,6 +10737,9 @@
           }
         }
       }
+    },
+    "Stays on this phone. Nothing is sent to the county until you mail the form yourself." : {
+
     },
     "steady" : {
 
@@ -10196,6 +10829,9 @@
         }
       }
     },
+    "Strange taste, smell or color" : {
+
+    },
     "Street address" : {
 
     },
@@ -10218,6 +10854,9 @@
           }
         }
       }
+    },
+    "Sulfate" : {
+
     },
     "Summer" : {
       "localizations" : {
@@ -10246,6 +10885,9 @@
       }
     },
     "Take the first water out of the tap after it sat 6 hours or more, like first thing in the morning." : {
+
+    },
+    "Take the sample on a weekday morning so it reaches the lab the same day." : {
 
     },
     "Takes about a minute" : {
@@ -10388,6 +11030,9 @@
     "Test the air in your home for radon, too." : {
 
     },
+    "Test your own tap for lead" : {
+
+    },
     "Test your water to see your score." : {
 
     },
@@ -10398,6 +11043,9 @@
 
     },
     "Tested %@" : {
+
+    },
+    "Tested and not found" : {
 
     },
     "Tested at (%@)" : {
@@ -10457,6 +11105,9 @@
         }
       }
     },
+    "Testing near me" : {
+
+    },
     "tests" : {
 
     },
@@ -10471,6 +11122,9 @@
       }
     },
     "Tests still needed" : {
+
+    },
+    "Tests: %@" : {
 
     },
     "That location is outside North Carolina. %@ only has well data for North Carolina." : {
@@ -10519,6 +11173,9 @@
           }
         }
       }
+    },
+    "The county recommends a full first test if a well has never been tested or it's been more than 5 years: germs, metals like arsenic and lead, nitrate, solvents and pesticides." : {
+
     },
     "The estimated share of wells near you above the %@ limit is about %@ times the statewide rate." : {
       "localizations" : {
@@ -10591,6 +11248,16 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "El límite de detección del laboratorio es igual o mayor que el límite de la EPA, así que este resultado no puede confirmar que el agua esté por debajo del límite."
+          }
+        }
+      }
+    },
+    "The limit for %lld people is %@. Regular prices still start at $25 for bacteria." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The limit for %1$lld people is %2$@. Regular prices still start at $25 for bacteria."
           }
         }
       }
@@ -10816,6 +11483,9 @@
     "This is well below the %@." : {
 
     },
+    "This is your utility's system average, not a test of your tap. Lead from your own pipes and well water cannot be seen here." : {
+
+    },
     "THIS MONTH" : {
 
     },
@@ -10957,6 +11627,9 @@
         }
       }
     },
+    "treated with chloramine" : {
+
+    },
     "Treatment options" : {
 
     },
@@ -11052,7 +11725,13 @@
     "Try All to see every program for your county." : {
 
     },
+    "Try your full street address, or type your utility's name from your water bill." : {
+
+    },
     "TTHM" : {
+
+    },
+    "Turbidity (cloudiness)" : {
 
     },
     "Turn off Demo Mode to reset your real data." : {
@@ -11336,6 +12015,9 @@
     "Use my current location" : {
 
     },
+    "Use my home address" : {
+
+    },
     "Use my location" : {
       "localizations" : {
         "es" : {
@@ -11350,6 +12032,9 @@
 
     },
     "Use only the lab's PFAS bottle. Wash your hands and skip lotion first." : {
+
+    },
+    "Use the kitchen cold tap, no filter. Fill to the line." : {
 
     },
     "Use the lab's vial. Fill it slowly with no air bubbles." : {
@@ -11393,6 +12078,9 @@
     "Usually no short-term symptoms at levels found in tap water." : {
 
     },
+    "Usually several days, but nitrate should reach the lab within 2 days." : {
+
+    },
     "Utilities post this every year, often called a Consumer Confidence Report." : {
       "localizations" : {
         "es" : {
@@ -11402,6 +12090,9 @@
           }
         }
       }
+    },
+    "Utility" : {
+
     },
     "Utility name" : {
       "localizations" : {
@@ -11468,6 +12159,19 @@
     "Value" : {
 
     },
+    "Verified %@ with %@ County" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Verified %1$@ with %2$@ County"
+          }
+        }
+      }
+    },
+    "Verified %@. May be out of date: confirm with the county." : {
+
+    },
     "Very hard" : {
 
     },
@@ -11499,6 +12203,12 @@
 
     },
     "VOCs" : {
+
+    },
+    "Wake County Water Quality Lab, Mon–Fri 9–4." : {
+
+    },
+    "Wake County Water Quality Lab, Mon–Fri 9–4. Not the day before a holiday." : {
 
     },
     "Was your well drilled before 2008?" : {
@@ -11710,6 +12420,9 @@
 
     },
     "We don't recognize this test" : {
+
+    },
+    "We have detailed prices for Wake County so far. Every NC county health department can help you test." : {
 
     },
     "We only mention a symptom if it matches something high or untested here." : {
@@ -11934,6 +12647,9 @@
     "What color stains does iron leave?" : {
 
     },
+    "What do you notice?" : {
+
+    },
     "What does E. coli in your well mean?" : {
 
     },
@@ -11965,6 +12681,9 @@
     "What is the recommended pH range?" : {
 
     },
+    "What it costs" : {
+
+    },
     "What it means" : {
 
     },
@@ -11978,6 +12697,9 @@
 
     },
     "What often causes copper in tap water?" : {
+
+    },
+    "What should I test?" : {
 
     },
     "What sign can copper leave?" : {
@@ -12022,6 +12744,9 @@
     "What treats hard water?" : {
 
     },
+    "What was found" : {
+
+    },
     "What we found" : {
       "localizations" : {
         "es" : {
@@ -12033,6 +12758,9 @@
       }
     },
     "What's due" : {
+
+    },
+    "What's going on?" : {
 
     },
     "What's pulling it down" : {
@@ -12170,6 +12898,9 @@
     "Where your water likely comes from" : {
 
     },
+    "Where, cost, help paying" : {
+
+    },
     "Which county do you live in?" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -12298,6 +13029,9 @@
         }
       }
     },
+    "Wipe the faucet with rubbing alcohol, then run cold water 3–5 minutes." : {
+
+    },
     "With weight, we can estimate a daily amount. Without it, we skip that." : {
 
     },
@@ -12327,6 +13061,9 @@
           }
         }
       }
+    },
+    "Within the legal limit but above the health goal. %@" : {
+
     },
     "Without it, check weather.gov or local news during storms." : {
       "localizations" : {
@@ -12364,6 +13101,9 @@
     "Worth checking" : {
 
     },
+    "Wrong? If you pay a water bill, you're on city water. Search your utility below." : {
+
+    },
     "Year drilled" : {
       "localizations" : {
         "es" : {
@@ -12385,6 +13125,9 @@
       }
     },
     "Yearly cost" : {
+
+    },
+    "Yearly household income" : {
 
     },
     "Yearly report" : {
@@ -12459,6 +13202,9 @@
         }
       }
     },
+    "You can collect only these yourself: %@." : {
+
+    },
     "You can now read %lld of %lld results on your report." : {
       "localizations" : {
         "es" : {
@@ -12468,6 +13214,9 @@
           }
         }
       }
+    },
+    "you collect" : {
+
     },
     "You get a water bill from a city, county or company." : {
       "localizations" : {
@@ -12516,10 +13265,16 @@
     "You haven't added test results yet, and this is the place to start." : {
 
     },
+    "You likely qualify: %@" : {
+
+    },
     "You live in %@ County, which this program serves." : {
 
     },
     "You may notice %@." : {
+
+    },
+    "you or staff collect" : {
 
     },
     "You probably won't notice scale at this level." : {
@@ -12793,6 +13548,9 @@
     "Your county health department or a state-certified lab can do these." : {
 
     },
+    "Your county health department tests wells" : {
+
+    },
     "Your current location" : {
       "localizations" : {
         "es" : {
@@ -12969,6 +13727,9 @@
         }
       }
     },
+    "Your utility's results" : {
+
+    },
     "Your utility's yearly Consumer Confidence Report" : {
       "localizations" : {
         "es" : {
@@ -12988,6 +13749,9 @@
           }
         }
       }
+    },
+    "Your water is not in any public database — private wells are not tested by any utility. Only a lab test of your well can tell you what's in it." : {
+
     },
     "Your water is on track" : {
       "extractionState" : "stale",
@@ -13055,6 +13819,9 @@
       }
     },
     "Zero" : {
+
+    },
+    "ZIP %@" : {
 
     }
   },

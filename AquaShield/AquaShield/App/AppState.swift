@@ -270,6 +270,24 @@ final class AppSettings {
         set { setCodable(newValue, forScopedKey: RetestEvent.storageKey); scopedRevision += 1 }
     }
 
+    /// City water: the utility the user picked in the instant lookup (EPA PWSID). Its bundled results feed
+    /// the score until the household has its own lab results.
+    var selectedUtilityPWSID: String? {
+        get { _ = scopedRevision; return codable(String.self, forScopedKey: "selectedUtilityPWSID") }
+        set { setCodable(newValue, forScopedKey: "selectedUtilityPWSID"); scopedRevision += 1 }
+    }
+
+    /// Feature data stored as JSON for the current scope (real or demo), observed through `scopedRevision`.
+    func scopedValue<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
+        _ = scopedRevision
+        return codable(type, forScopedKey: key)
+    }
+
+    func setScopedValue<T: Encodable>(_ value: T?, _ key: String) {
+        setCodable(value, forScopedKey: key)
+        scopedRevision += 1
+    }
+
     /// The county to use: the one chosen in settings or onboarding, else the saved home's county.
     func effectiveCounty(savedWellCounty: String?) -> String? {
         county ?? savedWellCounty

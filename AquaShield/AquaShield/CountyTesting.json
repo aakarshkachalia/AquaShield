@@ -1,0 +1,102 @@
+{
+  "note": "Well testing options by NC county. Every price, address, hour and rule is copied from the county's own pages; re-verify within 30 days of each release (see reverifyBy). Add a county by copying the Wake block.",
+  "certifiedLabSearchURL": "https://slphreporting.dph.ncdhhs.gov/Certification/CertifiedLaboratory.asp",
+  "ncdhhsFAQURL": "https://epi.dph.ncdhhs.gov/oee/wellwater/faqs.html",
+  "counties": [
+    {
+      "county": "Wake",
+      "lastVerified": "2026-12-31",
+      "reverifyBy": "2027-01-30",
+      "sources": {
+        "testing": "https://www.wake.gov/departments-government/onsite-water-protection/groundwater-protection-and-wells/well-water-testing",
+        "fees": "https://www.wake.gov/departments-government/onsite-water-protection/groundwater-protection-and-wells/well-water-testing/available-well-water-tests-and-fees",
+        "lab": "https://www.wake.gov/departments-government/onsite-water-protection/wake-county-water-quality-lab",
+        "assistance": "https://www.wake.gov/departments-government/water-quality-programs/programs-help-your-septic-repairs-well-repairs-water-treatment-well-testing",
+        "facts": "https://www.wake.gov/news/wake-county-highlights-importance-well-water-testing",
+        "naturalContamination": "https://www.wake.gov/departments-government/onsite-water-protection/groundwater-protection-and-wells/well-water-testing/naturally-occurring-contamination"
+      },
+      "facts": {
+        "wellHouseholds": "more than 40,000 households rely on private wells (Wake County, March 13, 2025)",
+        "eastern": "In Eastern Wake County the county expects one in five wells to have unsafe levels of naturally occurring contamination, such as uranium and radium."
+      },
+      "contacts": [
+        {"name": "Well Water Information Specialist", "phone": "919-856-7482", "email": "wellwater@wake.gov", "purpose": "Help choosing tests and reading results"},
+        {"name": "Wake County Water Quality Lab", "phone": "919-250-4437", "email": null, "purpose": "Bottles, drop-off and sample questions"}
+      ],
+      "locations": [
+        {
+          "id": "wake-lab", "name": "Wake County Water Quality Lab",
+          "address": "200 Swinburne St., Raleigh, NC 27610", "room": "Public Health Center, 2nd floor, Room 2051",
+          "kinds": ["dropOff", "bottlePickup"], "hours": "Mon–Fri 9 a.m.–4 p.m.",
+          "rules": ["No bacteria samples the day before a holiday."],
+          "phone": "919-250-4437",
+          "tests": ["Coliform and E. coli bacteria", "Inorganics", "Iron bacteria", "Sulfur bacteria"]
+        },
+        {
+          "id": "wake-eastern", "name": "Eastern Regional Center", "address": "1002 Dogwood Dr., Zebulon, NC 27597", "room": null,
+          "kinds": ["bottlePickup", "notary"], "hours": null, "rules": ["Bottles only. Return samples to the Water Quality Lab in Raleigh."],
+          "phone": null, "tests": []
+        },
+        {
+          "id": "wake-northern", "name": "Northern Regional Center", "address": "350 E. Holding Ave., Wake Forest, NC 27587", "room": null,
+          "kinds": ["bottlePickup", "notary"], "hours": null, "rules": ["Bottles only. Return samples to the Water Quality Lab in Raleigh."],
+          "phone": null, "tests": []
+        },
+        {
+          "id": "wake-southern", "name": "Southern Regional Center", "address": "130 N. Judd Pkwy. NE, Fuquay-Varina, NC 27526", "room": null,
+          "kinds": ["bottlePickup", "notary"], "hours": null, "rules": ["Bottles only. Return samples to the Water Quality Lab in Raleigh."],
+          "phone": null, "tests": []
+        },
+        {
+          "id": "wake-office", "name": "Waverly F. Akins Wake County Office Building", "address": "336 Fayetteville St., Raleigh, NC 27601",
+          "room": "Environmental Services Customer Support, 6th floor (notary)",
+          "kinds": ["bottlePickup", "notary"], "hours": null, "rules": ["Bottles only. Return samples to the Water Quality Lab."],
+          "phone": null, "tests": []
+        }
+      ],
+      "staffCollected": {
+        "how": "Create a Wake County Permit Portal account, then apply for \"Well Water Sampling – Existing Well\". Staff invoice you, schedule a visit and collect the samples.",
+        "portalURL": "https://www.wake.gov/departments-government/onsite-water-protection/groundwater-protection-and-wells/well-water-testing",
+        "tripFee": 50,
+        "selfCollectAllowed": ["Coliform bacteria", "Inorganics"]
+      },
+      "fees": [
+        {"id": "bacteria", "name": "Bacteria (coliform)", "price": 25, "collection": "either", "includes": "Coliform bacteria (germs)", "frequency": "Every year"},
+        {"id": "single", "name": "Single inorganic test", "price": 20, "collection": "either", "includes": "One analyte, such as lead or arsenic", "frequency": "As needed"},
+        {"id": "nitrate", "name": "Nitrate / nitrite", "price": 25, "collection": "either", "includes": "Nitrate and nitrite", "frequency": "As needed"},
+        {"id": "ironSediment", "name": "Iron / sediment", "price": 20, "collection": "either", "includes": "Iron and sediment", "frequency": "As needed"},
+        {"id": "inorganic", "name": "Full inorganic panel", "price": 50, "collection": "either", "includes": "Arsenic, lead, copper, nitrate, nitrite, fluoride, hardness, pH, uranium, mercury and more", "frequency": "Every 2–5 years"},
+        {"id": "firstTimer", "name": "First Timer's Package", "price": 175, "collection": "staff", "includes": "Bacteria, full inorganic panel, VOCs (solvents and fuels), pesticides", "frequency": "If never tested, or more than 5 years ago"},
+        {"id": "rads", "name": "Rads Package", "price": 120, "collection": "staff", "includes": "Gross alpha and beta, radon in water, uranium, and a radon-in-air test kit", "frequency": "Every 5 years"},
+        {"id": "firstTimerRads", "name": "First Timer's + Rads", "price": 275, "collection": "staff", "includes": "Everything in both packages", "frequency": "If never tested"},
+        {"id": "vocs", "name": "Volatile organic compounds", "price": 50, "collection": "staff", "includes": "Solvents, degreasers, fuels", "frequency": "Every 5 years"},
+        {"id": "pesticides", "name": "Pesticides", "price": 50, "collection": "staff", "includes": "Common pesticides", "frequency": "Every 5 years"},
+        {"id": "sulfurBacteria", "name": "Sulfur bacteria", "price": 50, "collection": "staff", "includes": "Rotten-egg smell bacteria", "frequency": "As needed"},
+        {"id": "ironBacteria", "name": "Iron bacteria", "price": 50, "collection": "staff", "includes": "Slimy orange growth bacteria", "frequency": "As needed"}
+      ],
+      "subsidy": {
+        "name": "Wake County income-based well testing",
+        "covers": "Testing for the most common contaminants",
+        "basis": "federal poverty level",
+        "tiers": [
+          {"multiplier": 1.0, "price": 73, "label": "At or below the federal poverty level"},
+          {"multiplier": 2.5, "price": 182.5, "label": "Up to 2.5 times the federal poverty level"}
+        ],
+        "povertyLevels": [15960, 21640, 27320, 33000, 38680, 44360, 50040, 55720],
+        "povertyIncrementPerPerson": 5680,
+        "steps": [
+          "Print and fill out the request for testing and the affidavit of eligibility.",
+          "Sign the affidavit only in front of a notary. Bring a state-issued photo ID. Free notarization is offered at the county's regional centers.",
+          "Mail the request, the notarized affidavit and a check or money order for the full amount to: Wake County Onsite Water Protection, Well Testing, P.O. Box 550, Raleigh, NC 27602.",
+          "A receipt comes by mail within about two weeks. The county calls you to schedule testing."
+        ],
+        "formURLs": {
+          "en": "https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-public/documents/2026-03/Affidavit%20for%20Discounted%20Well%20Testing%20-%20English%20-%202026.pdf",
+          "es": "https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-public/documents/2026-03/Affidavit%20for%20Discounted%20Well%20Testing%20-%20Spanish%20-%202026.pdf"
+        },
+        "mailingAddress": "Wake County Onsite Water Protection, Well Testing, P.O. Box 550, Raleigh, NC 27602",
+        "notaryLocationIDs": ["wake-eastern", "wake-northern", "wake-southern", "wake-office"]
+      }
+    }
+  ]
+}

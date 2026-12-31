@@ -415,6 +415,11 @@ struct OnboardingView: View {
            let name = draft.estimate?.systemName {
             settings.utilityReport.utilityName = name
         }
+        // ...and its public results (bundled), so the score has something before any lab test.
+        if draft.source?.hasUtility == true, settings.selectedUtilityPWSID == nil,
+           let pwsid = draft.estimate?.pwsid, UtilityQuality.entry(pwsid: pwsid)?.hasResults == true {
+            settings.selectedUtilityPWSID = pwsid
+        }
         if let county = draft.county ?? draft.location?.county { settings.county = county }
         settings.drafts.discard(draftKey)
         if mode == .firstLaunch {

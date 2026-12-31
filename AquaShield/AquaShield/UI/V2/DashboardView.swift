@@ -96,7 +96,7 @@ struct DashboardView: View {
                 case .score: WaterHealthScoreView(tap: .kitchen)
                 case .taps: WaterHealthScoresListView()
                 case .filters: FiltersView()
-                case .findTesting: FindTestingView()
+                case .findTesting: TestingNearMeView()
                 case .modes: ModesView()
                 case .household: HouseholdView()
                 case .remediation: RemediationView()
@@ -445,6 +445,9 @@ struct DashboardView: View {
                  : String(localized: "Test your water to see your score."))
                 .font(.system(.title2, weight: .light))
             if snapshot.source.showsCityContent {
+                NavigationLink { UtilityLookupView() } label: { Text("Look up my water, free →") }
+                    .buttonStyle(M.InkButtonStyle())
+                    .accessibilityIdentifier("dashboard.lookup")
                 NavigationLink { UtilityReportView() } label: { Text("Add utility report →") }
                     .buttonStyle(M.InkButtonStyle())
             }

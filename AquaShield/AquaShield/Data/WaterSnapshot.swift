@@ -62,6 +62,11 @@ struct WaterSnapshot {
         if source.showsCityContent {
             let have = Set(readings.map(\.target))
             readings += settings.utilityReport.tapReadings().filter { !have.contains($0.target) }
+            // Then the utility's public results from the instant lookup, for anything still missing.
+            if let pwsid = settings.selectedUtilityPWSID, let entry = UtilityQuality.entry(pwsid: pwsid) {
+                let haveNow = Set(readings.map(\.target))
+                readings += UtilityRows.readings(for: entry).filter { !haveNow.contains($0.target) }
+            }
         }
         let filters = systems.map { $0.installed(product: reference.product(id: $0.productID, custom: settings.customFilterProducts)) }
 

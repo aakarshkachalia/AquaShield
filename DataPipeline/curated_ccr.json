@@ -1,0 +1,35 @@
+{
+  "note": "Values copied by hand from each utility's own annual water quality report. 'values' lists each treatment plant's average, in report order. Units are converted only where stated. Re-check every release.",
+  "reports": {
+    "NC0392010": {
+      "title": "City of Raleigh 2025 Drinking Water Quality Report",
+      "dataYear": 2025,
+      "url": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR25/annual-water-quality-report-2025.pdf",
+      "lastVerified": "2026-12-30",
+      "plants": ["E.M. Johnson", "D.E. Benton"],
+      "disinfectant": "chloramine",
+      "rows": [
+        {"id": "haa5", "unit": "ppb", "values": [31.0, 6.0]},
+        {"id": "tthm", "unit": "ppb", "values": [19.4, 12.8]},
+        {"id": "nitrate", "unit": "mg/L", "values": [0.110, 0.115]},
+        {"id": "fluoride", "unit": "mg/L", "values": [0.71, 0.14]},
+        {"id": "pfoa", "unit": "ppt", "values": [2.69, 2.45]},
+        {"id": "pfos", "unit": "ppt", "values": [2.60, 1.80]},
+        {"id": "pfhxs", "unit": "ppt", "values": [0.78, 0.77]},
+        {"id": "pfbs", "unit": "ppt", "values": [2.92, 2.73]},
+        {"id": "pfba", "unit": "ppt", "values": [3.34, 3.26]},
+        {"id": "pfhxa", "unit": "ppt", "values": [1.88, 2.95]},
+        {"id": "pfhpa", "unit": "ppt", "values": [1.09, 1.27]},
+        {"id": "pfpea", "unit": "ppt", "values": [2.11, 3.04]},
+        {"id": "chlorate", "unit": "ppb", "values": [97, 110]},
+        {"id": "hardness", "unit": "mg/L", "values": [25.5, 24.7]},
+        {"id": "pH", "unit": "pH", "values": [8.40, 8.41]},
+        {"id": "sodium", "unit": "mg/L", "values": [22.8, 24.3]},
+        {"id": "chloride", "unit": "mg/L", "values": [11.8, 14.1]},
+        {"id": "sulfate", "unit": "mg/L", "values": [46.3, 37.6]},
+        {"id": "turbidity", "unit": "NTU", "values": [0.02, 0.04]}
+      ],
+      "notDetected": ["arsenic", "bromate", "nitrite", "iron", "manganese", "genx", "pfna", "antimony", "barium", "cadmium", "mercury", "selenium", "benzene", "atrazine", "cryptosporidium", "giardia"]
+    }
+  }
+}

@@ -368,6 +368,11 @@ struct MyWaterView: View {
             }
             TileGrid(columns: 2, spacing: DS.Space.m) {
                 if waterSource.showsCityContent {
+                    NavigationLink { UtilityLookupView() } label: {
+                        ShortcutTile(title: String(localized: "Look up my water"), systemImage: "magnifyingglass",
+                                     caption: String(localized: "Your utility's results"))
+                    }
+                    .buttonStyle(DS.PressableCardStyle())
                     NavigationLink { UtilityReportView() } label: {
                         ShortcutTile(title: String(localized: "My water utility"), systemImage: "building.2",
                                      caption: String(localized: "Yearly report"))

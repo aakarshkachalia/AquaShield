@@ -34,11 +34,16 @@ struct GetHelpView: View {
                     .padding(.horizontal, 16)
 
                     TileGrid(columns: 2, spacing: 8) {
-                        NavigationLink { FindTestingView() } label: {
-                            cell("testtube.2", String(localized: "Find testing"), String(localized: "Who to call"))
+                        NavigationLink { TestingNearMeView() } label: {
+                            cell("testtube.2", String(localized: "Testing near me"), String(localized: "Where, cost, help paying"))
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("getHelp.findTesting")
+                        NavigationLink { UtilityLookupView() } label: {
+                            cell("magnifyingglass", String(localized: "Look up my water"), String(localized: "Free, by address or ZIP"))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("getHelp.lookup")
                         if source.showsWellCare {
                             Button { router.showingRiskCheck = true } label: {
                                 cell("checklist", String(localized: "Should I test?"), String(localized: "7 questions"))
