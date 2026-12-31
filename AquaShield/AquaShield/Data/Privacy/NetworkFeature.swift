@@ -10,6 +10,8 @@ import Foundation
 
 nonisolated enum NetworkFeature: String, Codable, CaseIterable, Sendable, Identifiable {
     case stormAlerts, helpNearYou, addressLookup
+    /// Opt-in, anonymous sharing of test results by ZIP code to the community map (Apple CloudKit).
+    case communityMap
 
     var id: Self { self }
 
@@ -18,6 +20,7 @@ nonisolated enum NetworkFeature: String, Codable, CaseIterable, Sendable, Identi
         case .stormAlerts: String(localized: "Storm and flood alerts")
         case .helpNearYou: String(localized: "Help near you")
         case .addressLookup: String(localized: "Address lookup")
+        case .communityMap: String(localized: "Community water map")
         }
     }
 
@@ -26,6 +29,7 @@ nonisolated enum NetworkFeature: String, Codable, CaseIterable, Sendable, Identi
         case .stormAlerts: "cloud.bolt.rain.fill"
         case .helpNearYou: "mappin.and.ellipse"
         case .addressLookup: "magnifyingglass"
+        case .communityMap: "person.3.fill"
         }
     }
 
@@ -38,6 +42,8 @@ nonisolated enum NetworkFeature: String, Codable, CaseIterable, Sendable, Identi
             String(localized: "Searches Apple Maps for labs, plumbers and filter dealers near you.")
         case .addressLookup:
             String(localized: "Uses Apple to turn an address into a spot on the map, so we can find your area's well risk.")
+        case .communityMap:
+            String(localized: "Shows neighbors' shared results by ZIP code, and lets you share yours anonymously. Nothing is shared until you tap Share on a result.")
         }
     }
 
@@ -53,6 +59,9 @@ nonisolated enum NetworkFeature: String, Codable, CaseIterable, Sendable, Identi
         case .addressLookup:
             (String(localized: "Apple (geocoder)"),
              String(localized: "The address or place name you type."))
+        case .communityMap:
+            (String(localized: "Apple iCloud (CloudKit public database)"),
+             String(localized: "Only results you choose to share: your ZIP code, the month tested, well or city water, and whether each contaminant was below, near or above its limit. Never your address, name, exact values or health notes."))
         }
     }
 
@@ -61,6 +70,7 @@ nonisolated enum NetworkFeature: String, Codable, CaseIterable, Sendable, Identi
         case .stormAlerts: String(localized: "Without it, check weather.gov or local news during storms.")
         case .helpNearYou: String(localized: "Without it, use the county health department list in Get Help.")
         case .addressLookup: String(localized: "Without it, pick your county from the list instead.")
+        case .communityMap: String(localized: "Without it, everything else in the app still works.")
         }
     }
 
@@ -80,7 +90,7 @@ extension AppSettings {
         defaults.set(true, forKey: marker)
         let key = realScope + "networkOptIns"
         guard defaults.object(forKey: key) == nil else { return }
-        let granted: Set<NetworkFeature> = (defaults.bool(forKey: StorageKey.hasOnboarded) || defaults.bool(forKey: onboardingKey)) ? Set(NetworkFeature.allCases) : []
+        let granted: Set<NetworkFeature> = (defaults.bool(forKey: StorageKey.hasOnboarded) || defaults.bool(forKey: onboardingKey)) ? [.stormAlerts, .helpNearYou, .addressLookup] : []
         defaults.set(try? JSONEncoder().encode(granted), forKey: key)
     }
 

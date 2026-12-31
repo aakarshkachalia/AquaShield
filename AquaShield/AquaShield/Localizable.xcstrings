@@ -19,6 +19,16 @@
     "%@" : {
 
     },
+    "%@ — %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ — %2$@"
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "es" : {
@@ -35,6 +45,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ · %lld samples" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ · %3$lld samples"
           }
         }
       }
@@ -650,6 +670,16 @@
         }
       }
     },
+    "%@: above the limit in %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: above the limit in %2$lld of %3$lld"
+          }
+        }
+      }
+    },
     "%@: include in a standard metals and nitrate panel every 2 years." : {
       "localizations" : {
         "es" : {
@@ -965,6 +995,26 @@
         }
       }
     },
+    "%lld tests · latest %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld tests · latest %2$@"
+          }
+        }
+      }
+    },
+    "%lld tests sponsored in %@ County" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld tests sponsored in %2$@ County"
+          }
+        }
+      }
+    },
     "%lld to check" : {
 
     },
@@ -1117,6 +1167,9 @@
         }
       }
     },
+    "1. Tap the %@ pad on the strip." : {
+
+    },
     "1.3 mg/L action level" : {
 
     },
@@ -1124,6 +1177,9 @@
 
     },
     "2 mg/L can spot children's teeth" : {
+
+    },
+    "2. Tap each chart square in the %@ row, then enter its value. Two or more." : {
 
     },
     "3 min" : {
@@ -1493,6 +1549,9 @@
     "A known problem keeps the score this low, even with tests missing." : {
 
     },
+    "A local partner hasn't been set up yet. Check back soon." : {
+
+    },
     "A longer-chain PFAS. EPA has a toxicity assessment but no drinking water number." : {
 
     },
@@ -1603,6 +1662,9 @@
     "A shorter-chain PFAS that leaves the body faster than PFOA or PFOS." : {
 
     },
+    "A simple way for a student or volunteer to run a testing day. Bottles come from the county lab; people collect at home and bring them back the same morning, or county staff collect them in one trip." : {
+
+    },
     "A sudden change can mean surface water is getting in." : {
 
     },
@@ -1650,6 +1712,16 @@
     },
     "About %@" : {
 
+    },
+    "About %@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "About %1$@ %2$@"
+          }
+        }
+      }
     },
     "about 1 in %lld" : {
       "localizations" : {
@@ -1876,6 +1948,9 @@
         }
       }
     },
+    "Add a lab result first." : {
+
+    },
     "Add a person" : {
 
     },
@@ -2073,6 +2148,9 @@
         }
       }
     },
+    "Add your home address (with ZIP) in Settings to share." : {
+
+    },
     "Add your home address in Settings to sort by distance." : {
 
     },
@@ -2212,6 +2290,9 @@
         }
       }
     },
+    "Alkalinity" : {
+
+    },
     "All" : {
 
     },
@@ -2290,6 +2371,9 @@
           }
         }
       }
+    },
+    "Apple iCloud (CloudKit public database)" : {
+
     },
     "Apple Maps" : {
       "localizations" : {
@@ -2433,6 +2517,9 @@
           }
         }
       }
+    },
+    "Ask about income-based pricing for anyone who needs it." : {
+
     },
     "Ask whether the lab is certified by the State of North Carolina for drinking water." : {
       "localizations" : {
@@ -2594,6 +2681,12 @@
       }
     },
     "Bacteria and nitrate test" : {
+
+    },
+    "Bacteria samples must reach the lab the same day they're collected, and not the day before a holiday." : {
+
+    },
+    "Bacteria samples must reach the lab the same day. Ask the lab to send each household its own results." : {
 
     },
     "Bacteria test (total coliform / E. coli)" : {
@@ -2962,6 +3055,9 @@
     "Buying a home" : {
 
     },
+    "Buying strips" : {
+
+    },
     "By being breathed in after it escapes into the air" : {
 
     },
@@ -3022,6 +3118,9 @@
           }
         }
       }
+    },
+    "Call the county lab a week ahead to say how many bottles you need and when you'll drop them off." : {
+
     },
     "Call your county health department" : {
       "localizations" : {
@@ -3085,6 +3184,9 @@
           }
         }
       }
+    },
+    "Can't reach iCloud. Check your connection." : {
+
     },
     "Can't scan on this device" : {
       "localizations" : {
@@ -3591,10 +3693,16 @@
         }
       }
     },
+    "Closest chart square: %@" : {
+
+    },
     "Cloudy or gritty" : {
 
     },
     "Cold water" : {
+
+    },
+    "Coliform bacteria" : {
 
     },
     "Coliform bacteria are a warning sign that germs can get into your well, often through a damaged cap or after flooding." : {
@@ -3627,6 +3735,12 @@
       }
     },
     "Common NC well tests" : {
+
+    },
+    "Community" : {
+
+    },
+    "Community water map" : {
 
     },
     "Compare" : {
@@ -3912,6 +4026,12 @@
     "County staff bring the bottles for solvents, pesticides and radioactivity." : {
 
     },
+    "County staff collect (one trip for everyone)" : {
+
+    },
+    "County staff collect (one trip)" : {
+
+    },
     "County staff collect it" : {
 
     },
@@ -4157,6 +4277,9 @@
         }
       }
     },
+    "Dip, wait the time on the bottle, then photograph within a minute in daylight, with the strip next to the chart." : {
+
+    },
     "Directions" : {
       "localizations" : {
         "es" : {
@@ -4359,6 +4482,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "No use esta agua para la fórmula"
+          }
+        }
+      }
+    },
+    "Donations go to %@, not to %@. The app collects no payment and no names." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Donations go to %1$@, not to %2$@. The app collects no payment and no names."
           }
         }
       }
@@ -4592,6 +4725,12 @@
       }
     },
     "E. coli was found. This means human or animal waste is getting into your well. %@" : {
+
+    },
+    "e.g. 7.2" : {
+
+    },
+    "e.g. 10 %@" : {
 
     },
     "Each feature is off until you turn it on. Location is rounded before it's sent." : {
@@ -4960,6 +5099,9 @@
 
     },
     "Estimated total" : {
+
+    },
+    "Event name, e.g. Library Test Your Tap Day" : {
 
     },
     "Every 2 years" : {
@@ -5438,6 +5580,9 @@
     "For %@" : {
 
     },
+    "For a library, school or church" : {
+
+    },
     "For boil notices, lead pipes or a change in your water." : {
 
     },
@@ -5535,6 +5680,12 @@
 
     },
     "Found" : {
+
+    },
+    "Free chlorine" : {
+
+    },
+    "Free first look with a store-bought strip" : {
 
     },
     "Free notary" : {
@@ -6181,6 +6332,9 @@
     "I don't know" : {
 
     },
+    "I know the real value (for checking accuracy)" : {
+
+    },
     "I understand" : {
       "localizations" : {
         "es" : {
@@ -6370,6 +6524,9 @@
         }
       }
     },
+    "Intake list" : {
+
+    },
     "Iron" : {
       "localizations" : {
         "es" : {
@@ -6535,6 +6692,9 @@
         }
       }
     },
+    "Known value" : {
+
+    },
     "Lab name (optional)" : {
       "localizations" : {
         "es" : {
@@ -6546,6 +6706,9 @@
       }
     },
     "Lab results and scanned reports" : {
+
+    },
+    "Label every bottle with its sample ID before handing it out." : {
 
     },
     "Labs & plumbers" : {
@@ -7102,6 +7265,9 @@
         }
       }
     },
+    "Log" : {
+
+    },
     "Log a test 12 months or more after your last one." : {
       "localizations" : {
         "es" : {
@@ -7287,6 +7453,9 @@
     "Make PDF" : {
 
     },
+    "Make printable sign-up sheet and intake list" : {
+
+    },
     "Make sure someone can let them reach an outdoor tap or the well." : {
 
     },
@@ -7365,6 +7534,12 @@
     "Map of testing locations" : {
 
     },
+    "Map of ZIP codes with shared results" : {
+
+    },
+    "Map, sponsor, strips, events" : {
+
+    },
     "Map: your home" : {
 
     },
@@ -7416,6 +7591,16 @@
     },
     "Marks this step done" : {
 
+    },
+    "Matched the known value within one chart square in %lld of %lld test samples (%lld%%)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Matched the known value within one chart square in %1$lld of %2$lld test samples (%3$lld%%)."
+          }
+        }
+      }
     },
     "MATCHES YOUR RESULT" : {
 
@@ -7593,6 +7778,9 @@
         }
       }
     },
+    "Multi-parameter drinking water strips cost roughly $0.20–$0.50 each in bulk. Pick ones that list the things you want to screen (pH, hardness, chlorine, nitrate/nitrite, and lead if offered) and check the expiration date." : {
+
+    },
     "Must be absent · %@" : {
 
     },
@@ -7647,6 +7835,12 @@
       }
     },
     "My well flooded" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name (first name and last initial is fine)" : {
 
     },
     "Name on your water bill, e.g. Cary" : {
@@ -7761,6 +7955,9 @@
     "Nearest to you" : {
 
     },
+    "Neighbor results are a guide, not a guarantee — water can differ house to house." : {
+
+    },
     "Never" : {
 
     },
@@ -7776,6 +7973,9 @@
           }
         }
       }
+    },
+    "New event" : {
+
     },
     "Next" : {
       "localizations" : {
@@ -7955,7 +8155,13 @@
     "No amount of lead is safe. This number comes from homes the utility sampled, not yours; lead usually comes from a home's own pipes." : {
 
     },
+    "No area has %lld shared results yet. Areas appear once they do, so no single home can be picked out." : {
+
+    },
     "No certification claims: it won't lower anything in your score." : {
+
+    },
+    "No community results yet." : {
 
     },
     "No county matches \"%@\"" : {
@@ -8148,6 +8354,9 @@
       }
     },
     "No risk flags right now" : {
+
+    },
+    "No shared result was above a limit." : {
 
     },
     "No short-term symptoms at levels found in wells." : {
@@ -8363,6 +8572,9 @@
         }
       }
     },
+    "Not paid" : {
+
+    },
     "Not part of this score" : {
 
     },
@@ -8412,6 +8624,9 @@
     "Not set" : {
 
     },
+    "Not shared" : {
+
+    },
     "Not sure" : {
       "localizations" : {
         "es" : {
@@ -8456,6 +8671,16 @@
         }
       }
     },
+    "Not yet validated: checked against %lld of %lld known samples. Treat any reading as a rough guess." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Not yet validated: checked against %1$lld of %2$lld known samples. Treat any reading as a rough guess."
+          }
+        }
+      }
+    },
     "Not yet, help me decide" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8466,6 +8691,12 @@
           }
         }
       }
+    },
+    "Notes" : {
+
+    },
+    "Notes for the organizer" : {
+
     },
     "Nothing above typical" : {
       "extractionState" : "stale",
@@ -8488,6 +8719,9 @@
           }
         }
       }
+    },
+    "Nothing is shared until you tap Share. Shared: ZIP, month, well or city, and below / near / above for each result. You can delete any time." : {
+
     },
     "Nothing to fix right now" : {
 
@@ -8607,6 +8841,9 @@
     "Once, when the well is drilled" : {
 
     },
+    "One staff trip fee (%@) is split across everyone. Confirm with the county that one trip can cover the event." : {
+
+    },
     "Only %lld tested wells in your census tract, so this is mostly the model's estimate." : {
       "localizations" : {
         "en" : {
@@ -8679,6 +8916,9 @@
       }
     },
     "Only products certified for %@ at your levels. Sorted by coverage, then yearly cost." : {
+
+    },
+    "Only results you choose to share: your ZIP code, the month tested, well or city water, and whether each contaminant was below, near or above its limit. Never your address, name, exact values or health notes." : {
 
     },
     "Open" : {
@@ -8872,6 +9112,9 @@
         }
       }
     },
+    "Owes" : {
+
+    },
     "Oxidation/filtration (greensand)" : {
 
     },
@@ -8886,6 +9129,15 @@
       }
     },
     "Oxidation/filtration (iron filter)" : {
+
+    },
+    "Pad" : {
+
+    },
+    "Paid" : {
+
+    },
+    "Pay for a neighbor's $25 bacteria test. You'll only ever see a county total, never who was helped." : {
 
     },
     "Pay the invoice. Staff call to schedule a visit." : {
@@ -8998,6 +9250,15 @@
     "pH tells you how acidic or basic your water is. It has no health limit, but acidic water can corrode pipes." : {
 
     },
+    "Phone" : {
+
+    },
+    "Phone for results (optional)" : {
+
+    },
+    "Photo of the test strip. Tap a pad or chart square." : {
+
+    },
     "Pick all that apply." : {
 
     },
@@ -9042,6 +9303,9 @@
           }
         }
       }
+    },
+    "Place" : {
+
     },
     "Places within about 25 miles of %@." : {
       "localizations" : {
@@ -9373,6 +9637,9 @@
 
     },
     "Read as: %@" : {
+
+    },
+    "Read it" : {
 
     },
     "Read the full %@ report" : {
@@ -9842,6 +10109,9 @@
     "Rough guesses are fine." : {
 
     },
+    "Run a Test Your Tap event" : {
+
+    },
     "Run cold water for a few minutes, then fill the lab's bottle." : {
 
     },
@@ -9915,6 +10185,9 @@
     "Sample entry: tests samples sent by county health departments." : {
 
     },
+    "Sample ID" : {
+
+    },
     "Sample lab report" : {
 
     },
@@ -9949,6 +10222,9 @@
           }
         }
       }
+    },
+    "Samples" : {
+
     },
     "Save" : {
       "localizations" : {
@@ -10104,6 +10380,9 @@
 
     },
     "Scores" : {
+
+    },
+    "Screening only — this is not a lab result. If anything reads high, get a lab test." : {
 
     },
     "Search \"%@\"" : {
@@ -10295,6 +10574,9 @@
     "Selenium" : {
 
     },
+    "Self-collected bacteria and inorganic tests have no trip fee." : {
+
+    },
     "Send it the same day. Radon escapes from water quickly." : {
 
     },
@@ -10358,10 +10640,22 @@
     "Sex" : {
 
     },
+    "Share" : {
+
+    },
     "Share a report" : {
 
     },
+    "Share or print PDF" : {
+
+    },
     "Share PDF" : {
+
+    },
+    "Share what you learn. Help a neighbor test." : {
+
+    },
+    "Shared to ZIP %@" : {
 
     },
     "Shock chlorinate the well" : {
@@ -10470,6 +10764,9 @@
     "Shows alerts" : {
 
     },
+    "Shows neighbors' shared results by ZIP code, and lets you share yours anonymously. Nothing is shared until you tap Share on a result." : {
+
+    },
     "Shows programs that may test or pay for treatment" : {
 
     },
@@ -10487,6 +10784,12 @@
 
     },
     "Shows your water source on a map" : {
+
+    },
+    "Sign in to iCloud in Settings to share. You can still view the map." : {
+
+    },
+    "Sign-up sheet" : {
 
     },
     "Skin" : {
@@ -10634,6 +10937,12 @@
       }
     },
     "Sources" : {
+
+    },
+    "Sponsor a test" : {
+
+    },
+    "Sponsor through %@" : {
 
     },
     "Spring" : {
@@ -10855,6 +11164,9 @@
         }
       }
     },
+    "Strips can't detect PFAS, VOCs (solvents and fuels), radon, uranium or other radioactivity. Only a lab can." : {
+
+    },
     "Sulfate" : {
 
     },
@@ -10872,6 +11184,9 @@
 
     },
     "Take a photo of each page of your lab report, or pick photos you already have. %@ reads it on your phone and lets you check every number before saving." : {
+
+    },
+    "Take photo" : {
 
     },
     "Take short, lukewarm showers, not hot ones." : {
@@ -11033,6 +11348,9 @@
     "Test your own tap for lead" : {
 
     },
+    "Test Your Tap events" : {
+
+    },
     "Test your water to see your score." : {
 
     },
@@ -11040,6 +11358,9 @@
 
     },
     "Test your well for these %lld" : {
+
+    },
+    "Test-strip screening" : {
 
     },
     "Tested %@" : {
@@ -11111,6 +11432,19 @@
     "tests" : {
 
     },
+    "Tests" : {
+
+    },
+    "Tests %@ + trip fee %@ = %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tests %1$@ + trip fee %2$@ = %3$@"
+          }
+        }
+      }
+    },
     "Tests from 1998–2019, published 2021" : {
       "localizations" : {
         "es" : {
@@ -11173,6 +11507,9 @@
           }
         }
       }
+    },
+    "The community map isn't available right now." : {
+
     },
     "The county recommends a full first test if a well has never been tested or it's been more than 5 years: germs, metals like arsenic and lead, nitrate, solvents and pesticides." : {
 
@@ -11278,6 +11615,9 @@
           }
         }
       }
+    },
+    "The pad didn't closely match any square. Retake the photo in daylight, without shadows, right after dipping." : {
+
     },
     "The report doesn't say if nitrate is \"as N\" or \"as NO₃\". Choose the one your lab used." : {
       "localizations" : {
@@ -11442,6 +11782,9 @@
     "This device can't scan documents. Choose a photo or enter results manually." : {
 
     },
+    "This event was deleted." : {
+
+    },
     "This happens on your phone. Nothing is uploaded." : {
 
     },
@@ -11487,6 +11830,12 @@
 
     },
     "THIS MONTH" : {
+
+    },
+    "This reads high. Get a lab test" : {
+
+    },
+    "This result has nothing to share." : {
 
     },
     "This sample was made for the %@ app demo. It is not a real lab result." : {
@@ -11606,6 +11955,12 @@
     "Top 10%" : {
 
     },
+    "Total" : {
+
+    },
+    "Total chlorine" : {
+
+    },
     "Total coliform" : {
       "localizations" : {
         "es" : {
@@ -11692,6 +12047,9 @@
         }
       }
     },
+    "Trip fee" : {
+
+    },
     "Trouble concentrating" : {
       "localizations" : {
         "es" : {
@@ -11737,6 +12095,9 @@
     "Turn off Demo Mode to reset your real data." : {
 
     },
+    "Turn off Demo Mode to share. Sample results are never shared." : {
+
+    },
     "Turn on" : {
       "localizations" : {
         "es" : {
@@ -11756,6 +12117,9 @@
           }
         }
       }
+    },
+    "Turn on the community map to see the sponsor count." : {
+
     },
     "Type" : {
       "localizations" : {
@@ -11933,6 +12297,9 @@
       }
     },
     "Use a lab test from your county health department once the chlorine has been flushed out." : {
+
+    },
+    "Use a sample with a known value, such as a lab-tested bottle or a standard solution." : {
 
     },
     "Use a state-certified lab" : {
@@ -12157,6 +12524,9 @@
       }
     },
     "Value" : {
+
+    },
+    "Value printed under this square" : {
 
     },
     "Verified %@ with %@ County" : {
@@ -12628,6 +12998,9 @@
     "Wells should usually be at least %lld feet from a septic system. Ask your county health department." : {
 
     },
+    "What are you reading?" : {
+
+    },
     "What are your pipes made of?" : {
       "localizations" : {
         "es" : {
@@ -13074,6 +13447,9 @@
           }
         }
       }
+    },
+    "Without it, everything else in the app still works." : {
+
     },
     "Without it, pick your county from the list instead." : {
       "localizations" : {
@@ -13561,6 +13937,9 @@
         }
       }
     },
+    "Your events" : {
+
+    },
     "Your filter" : {
 
     },
@@ -13679,6 +14058,9 @@
 
     },
     "Your score is less certain without it." : {
+
+    },
+    "Your shared results" : {
 
     },
     "Your streak counts years in a row with at least one water test. Opening the app doesn't count. Testing does." : {
@@ -13819,6 +14201,9 @@
       }
     },
     "Zero" : {
+
+    },
+    "ZIP" : {
 
     },
     "ZIP %@" : {

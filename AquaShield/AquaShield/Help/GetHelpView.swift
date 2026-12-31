@@ -44,6 +44,11 @@ struct GetHelpView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("getHelp.lookup")
+                        NavigationLink { CommunityView() } label: {
+                            cell("person.3.fill", String(localized: "Community"), String(localized: "Map, sponsor, strips, events"))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("getHelp.community")
                         if source.showsWellCare {
                             Button { router.showingRiskCheck = true } label: {
                                 cell("checklist", String(localized: "Should I test?"), String(localized: "7 questions"))
