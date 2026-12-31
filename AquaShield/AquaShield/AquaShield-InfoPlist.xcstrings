@@ -10,6 +10,12 @@
             "state" : "new",
             "value" : "AquaShield"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AquaShield"
+          }
         }
       }
     },
@@ -40,6 +46,12 @@
             "state" : "new",
             "value" : "AquaShield uses the camera to scan your water test report or test strip. The photo is read on your phone and is not uploaded."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AquaShield usa la cámara para escanear su informe de análisis del agua o una tira de prueba. La foto se lee en su teléfono y no se sube."
+          }
         }
       }
     },
@@ -51,6 +63,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "AquaShield can lock your family's health notes with Face ID. They stay on this phone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AquaShield puede bloquear con Face ID las notas de salud de su familia. Se quedan en este teléfono."
           }
         }
       }
@@ -81,6 +99,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "AquaShield can save its sample lab report to your photos so you can try the scanner."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AquaShield puede guardar su informe de laboratorio de muestra en sus fotos para que pruebe el escáner."
           }
         }
       }

@@ -85,7 +85,7 @@ nonisolated enum FilterEngine {
             TreatmentPlan(need: need, treatment: String(localized: "Reverse osmosis (NSF/ANSI 58) or adsorptive media (NSF/ANSI 53), certified for arsenic."),
                           standards: ["NSF/ANSI 58", "NSF/ANSI 53"], whereText: String(localized: "Kitchen tap for drinking and cooking"),
                           interim: String(localized: "Use bottled water for drinking and cooking. Boiling doesn't remove arsenic."),
-                          cautions: [String(localized: "Arsenic comes in two forms; ask the lab which you have, since some systems only remove one well.")],
+                          cautions: [String(localized: "Arsenic comes in two forms; ask the lab which you have, since some systems only remove one form well.")],
                           maintenance: String(localized: "Retest treated water every year."))
         case .nitrate:
             TreatmentPlan(need: need, treatment: String(localized: "Reverse osmosis (NSF/ANSI 58) or ion exchange, certified for nitrate."),
