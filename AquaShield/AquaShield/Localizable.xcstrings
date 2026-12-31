@@ -7,6 +7,9 @@
     " · sample data" : {
 
     },
+    " (under expert review)" : {
+
+    },
     "—" : {
 
     },
@@ -55,6 +58,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ · %2$@ · %3$lld samples"
+          }
+        }
+      }
+    },
+    "%@ · %@ · made %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ · made %3$@"
           }
         }
       }
@@ -395,6 +408,9 @@
     "%@ is high" : {
 
     },
+    "%@ is severe. See a doctor today; don't wait for a water test." : {
+
+    },
     "%@ is worth discussing with your doctor. It can be linked to %@, which is high or untested here." : {
       "localizations" : {
         "en" : {
@@ -548,6 +564,9 @@
         }
       }
     },
+    "%@, back" : {
+
+    },
     "%@, best" : {
       "localizations" : {
         "es" : {
@@ -606,6 +625,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@%3$@"
           }
         }
       }
@@ -755,6 +784,9 @@
         }
       }
     },
+    "%@'s timeline" : {
+
+    },
     "%@/yr" : {
 
     },
@@ -816,6 +848,9 @@
       }
     },
     "%lld key tests missing" : {
+
+    },
+    "%lld logged" : {
 
     },
     "%lld need a quick check. Compare them with your report and fix anything we misread." : {
@@ -1167,6 +1202,9 @@
         }
       }
     },
+    "1–12" : {
+
+    },
     "1. Tap the %@ pad on the strip." : {
 
     },
@@ -1300,6 +1338,9 @@
     "10 ppt EPA limit (proposed to be removed)" : {
 
     },
+    "13–17" : {
+
+    },
     "13–17 years" : {
       "localizations" : {
         "es" : {
@@ -1341,6 +1382,9 @@
           }
         }
       }
+    },
+    "18–64" : {
+
     },
     "18–64 years" : {
       "localizations" : {
@@ -1422,6 +1466,9 @@
           }
         }
       }
+    },
+    "65+" : {
+
     },
     "80 ppb EPA limit (yearly average)" : {
 
@@ -1517,6 +1564,9 @@
         }
       }
     },
+    "A baby with blue-tinged skin or lips needs emergency care now. Call 911. Don't wait for a water test, and don't give tap or well water until a doctor says it's safe." : {
+
+    },
     "A byproduct of some disinfectants. Your utility's report lists a health reference level beside it." : {
 
     },
@@ -1532,6 +1582,9 @@
           }
         }
       }
+    },
+    "A filter certified to NSF/ANSI 53 for lead, or reverse osmosis (NSF/ANSI 58)." : {
+
     },
     "A filter without certification lowers nothing in your score." : {
 
@@ -1577,6 +1630,9 @@
     "A natural mineral. High levels taste bitter and can loosen the stomach." : {
 
     },
+    "A new filter, a storm or a flood. They appear on each person's timeline beside symptoms. Lab results you add appear automatically." : {
+
+    },
     "A new test shows whether the fix worked." : {
       "localizations" : {
         "es" : {
@@ -1610,6 +1666,12 @@
 
     },
     "A PFAS without enough research yet for EPA to set a number." : {
+
+    },
+    "A pitcher certified to NSF/ANSI 53 for lead. Use only cold water for drinking and cooking. Don't boil to remove lead." : {
+
+    },
+    "A pitcher certified to NSF/ANSI 53 for PFOA/PFOS. Boiling doesn't remove PFAS." : {
 
     },
     "A point-of-use filter certified to NSF/ANSI 53 for lead; replace old brass fittings or lead solder where possible." : {
@@ -1662,10 +1724,19 @@
     "A shorter-chain PFAS that leaves the body faster than PFOA or PFOS." : {
 
     },
+    "A shower filter won't soften water. Wiping fixtures with vinegar removes scale in the meantime." : {
+
+    },
     "A simple way for a student or volunteer to run a testing day. Bottles come from the county lab; people collect at home and bring them back the same morning, or county staff collect them in one trip." : {
 
     },
     "A sudden change can mean surface water is getting in." : {
+
+    },
+    "A sudden severe rash with fever needs medical care now." : {
+
+    },
+    "A UK study of infants linked hard water and higher chlorine at home with eczema (atopic dermatitis)." : {
 
     },
     "A water bill" : {
@@ -1918,6 +1989,12 @@
     "Activated alumina" : {
 
     },
+    "Activated carbon (NSF/ANSI 53) or reverse osmosis (NSF/ANSI 58), certified for PFOA and PFOS." : {
+
+    },
+    "Activated carbon certified to NSF/ANSI 42 for chlorine." : {
+
+    },
     "Active near your home." : {
 
     },
@@ -1932,6 +2009,9 @@
       }
     },
     "Add a %@ trip fee whenever county staff collect the sample." : {
+
+    },
+    "Add a family member" : {
 
     },
     "Add a filter" : {
@@ -1991,6 +2071,9 @@
           }
         }
       }
+    },
+    "Add a water event" : {
+
     },
     "Add at least %lld of your own %@ results to see them on this chart." : {
       "localizations" : {
@@ -2083,6 +2166,9 @@
           }
         }
       }
+    },
+    "Add salt regularly; have the resin checked every few years." : {
+
     },
     "Add showers and sinks" : {
 
@@ -2213,6 +2299,9 @@
     "Adsorptive media (iron-based)" : {
 
     },
+    "Adult" : {
+
+    },
     "Adults" : {
 
     },
@@ -2277,6 +2366,9 @@
         }
       }
     },
+    "Age" : {
+
+    },
     "Alert" : {
 
     },
@@ -2319,6 +2411,9 @@
     "All tests were well under the %@." : {
 
     },
+    "All the time" : {
+
+    },
     "An expired filter stops protecting you." : {
 
     },
@@ -2326,6 +2421,9 @@
 
     },
     "An infant or pregnant person lives in your home, and nitrate is most dangerous for babies under 6 months." : {
+
+    },
+    "An ion-exchange water softener." : {
 
     },
     "an older adult" : {
@@ -2429,6 +2527,9 @@
         }
       }
     },
+    "AquaShield screens for patterns. It does not diagnose disease. Only a clinician can diagnose you. If you are worried, see a doctor." : {
+
+    },
     "Are farm fields, animals or a septic system near your well?" : {
 
     },
@@ -2442,6 +2543,9 @@
           }
         }
       }
+    },
+    "Arms" : {
+
     },
     "Arsenic" : {
       "localizations" : {
@@ -2467,6 +2571,9 @@
       }
     },
     "Arsenic comes from natural bedrock. In North Carolina it is most common in wells on the Carolina Slate Belt, a band of rock across the central Piedmont." : {
+
+    },
+    "Arsenic comes in two forms; ask the lab which you have, since some systems only remove one well." : {
 
     },
     "Arsenic follows geology. Tracts on the Carolina Slate Belt's metasedimentary rock have about 12% of wells over the arsenic limit, roughly 5 times the state average." : {
@@ -2583,13 +2690,25 @@
     "Atrazine" : {
 
     },
+    "ATSDR: long-term arsenic can darken skin and cause small corns or warts on the palms, soles and torso." : {
+
+    },
+    "ATSDR: swallowing arsenic can cause nausea and vomiting." : {
+
+    },
     "Available in your county." : {
 
     },
     "Available to households anywhere in North Carolina." : {
 
     },
+    "Away from home" : {
+
+    },
     "B: Clean report to scan" : {
+
+    },
+    "Babies can get dehydrated quickly. Call your pediatrician today about %@." : {
 
     },
     "Babies under 6 months" : {
@@ -2647,6 +2766,9 @@
           }
         }
       }
+    },
+    "Backwash and regenerate on the manufacturer's schedule." : {
+
     },
     "Bacteria" : {
       "localizations" : {
@@ -2804,6 +2926,9 @@
         }
       }
     },
+    "Before you start" : {
+
+    },
     "Below detection (<)" : {
 
     },
@@ -2826,6 +2951,12 @@
     "Best time to test" : {
 
     },
+    "Better away from home" : {
+
+    },
+    "Better when away from home?" : {
+
+    },
     "Black or brown stains" : {
 
     },
@@ -2838,7 +2969,16 @@
     "Black stains" : {
 
     },
+    "Blisters" : {
+
+    },
     "Blood" : {
+
+    },
+    "Blood in stool or vomit" : {
+
+    },
+    "Blood in stool or vomit needs medical care today. Go to urgent care or the emergency room." : {
 
     },
     "Blue stains" : {
@@ -2853,6 +2993,12 @@
     "Blue-green stains or a sour taste can mean acidic water that corrodes pipes." : {
 
     },
+    "Blue-tinged skin or lips" : {
+
+    },
+    "Blue-tinged skin or lips needs emergency care now. Call 911." : {
+
+    },
     "Bluish lips or skin" : {
       "localizations" : {
         "es" : {
@@ -2862,6 +3008,9 @@
           }
         }
       }
+    },
+    "Boil drinking water for 1 minute, or use bottled water, until a retest is clear." : {
+
     },
     "Boil notices, lead" : {
 
@@ -3036,6 +3185,9 @@
         }
       }
     },
+    "Brittle nails" : {
+
+    },
     "Bromate" : {
 
     },
@@ -3118,6 +3270,9 @@
           }
         }
       }
+    },
+    "Call 911" : {
+
     },
     "Call the county lab a week ahead to say how many bottles you need and when you'll drop them off." : {
 
@@ -3220,6 +3375,9 @@
     "Capacity" : {
 
     },
+    "Carbon cartridges usually need changing every 2–6 months." : {
+
+    },
     "Carbon filter" : {
       "localizations" : {
         "es" : {
@@ -3229,6 +3387,12 @@
           }
         }
       }
+    },
+    "Catalytic carbon certified to NSF/ANSI 42 for chloramine." : {
+
+    },
+    "Catalytic carbon wears out faster than for chlorine; follow the label." : {
+
     },
     "Caution" : {
       "localizations" : {
@@ -3244,6 +3408,9 @@
 
     },
     "CDC: Private water systems" : {
+
+    },
+    "CDC/ATSDR: nitrate can cause blue skin around the eyes and mouth in babies under about 6 months (blue baby syndrome)." : {
 
     },
     "Census tract %@" : {
@@ -3293,6 +3460,12 @@
       }
     },
     "Change address or water source" : {
+
+    },
+    "Change carbon on schedule; used carbon can release PFAS back." : {
+
+    },
+    "Change the lock for family health" : {
 
     },
     "Change where your home's water comes from" : {
@@ -3548,6 +3721,9 @@
         }
       }
     },
+    "Child" : {
+
+    },
     "Children" : {
 
     },
@@ -3573,6 +3749,9 @@
     "Chloramine" : {
 
     },
+    "Chloramine doesn't escape by letting water sit. A vitamin C (ascorbic acid) shower filter or dechlorinating drops neutralize it." : {
+
+    },
     "Chlorate" : {
 
     },
@@ -3580,6 +3759,9 @@
 
     },
     "Chlorine" : {
+
+    },
+    "Chlorine can dry out hair. This link hasn't been checked against a source yet." : {
 
     },
     "Choose a test" : {
@@ -3677,6 +3859,9 @@
         }
       }
     },
+    "Class B UV units are not for unsafe water." : {
+
+    },
     "Clear checklist" : {
 
     },
@@ -3733,6 +3918,9 @@
           }
         }
       }
+    },
+    "Comes and goes" : {
+
     },
     "Common NC well tests" : {
 
@@ -3827,6 +4015,12 @@
 
     },
     "Consider testing in %@ to catch the high point." : {
+
+    },
+    "Consistent with %@ above the limit in your water" : {
+
+    },
+    "Consistent with %@ in your water" : {
 
     },
     "Contact: %@, below." : {
@@ -4050,6 +4244,9 @@
     "Covers %@" : {
 
     },
+    "Cracked skin" : {
+
+    },
     "Cracks or a loose cap let surface water and insects in." : {
       "localizations" : {
         "es" : {
@@ -4069,6 +4266,9 @@
     "Cysts" : {
 
     },
+    "Daily" : {
+
+    },
     "daily amount from drinking" : {
 
     },
@@ -4081,6 +4281,9 @@
           }
         }
       }
+    },
+    "Dark patches or discoloration" : {
+
     },
     "Dark patches or thick skin on palms or soles: see a doctor and test for arsenic." : {
       "localizations" : {
@@ -4186,6 +4389,9 @@
           }
         }
       }
+    },
+    "Delete %@" : {
+
     },
     "Delete all %@ data on this device?" : {
 
@@ -4330,6 +4536,9 @@
       }
     },
     "Distillation" : {
+
+    },
+    "Dizziness" : {
 
     },
     "Do not drink untreated" : {
@@ -4606,6 +4815,12 @@
     "Drought" : {
 
     },
+    "Dry or brittle hair" : {
+
+    },
+    "Dry or flaky skin" : {
+
+    },
     "Dry, itchy skin" : {
       "localizations" : {
         "es" : {
@@ -4772,6 +4987,9 @@
 
     },
     "Eczema" : {
+
+    },
+    "Eczema flare-up" : {
 
     },
     "Edit" : {
@@ -4973,6 +5191,12 @@
         }
       }
     },
+    "EPA lists a metallic taste for copper above its guideline." : {
+
+    },
+    "EPA lists a metallic taste for iron above its guideline." : {
+
+    },
     "EPA MCL" : {
 
     },
@@ -5052,6 +5276,9 @@
         }
       }
     },
+    "EPA: germs in well water can cause stomach and intestinal illness." : {
+
+    },
     "EPA: Lead in drinking water" : {
 
     },
@@ -5077,6 +5304,15 @@
 
     },
     "EPA: your water quality report" : {
+
+    },
+    "Erase" : {
+
+    },
+    "Erase all health data" : {
+
+    },
+    "Erase every profile, symptom and water event on this phone?" : {
 
     },
     "Estimated %@ wells in your area are above %@." : {
@@ -5163,6 +5399,9 @@
     "Everything reported is below its limits" : {
 
     },
+    "Everything you log stays on this phone. It isn't backed up, shared, or used for ads or analytics." : {
+
+    },
     "example data" : {
       "localizations" : {
         "es" : {
@@ -5223,6 +5462,9 @@
     "Eyesight" : {
 
     },
+    "Face" : {
+
+    },
     "Faded: no wells tested in that tract (model estimate only)" : {
       "localizations" : {
         "es" : {
@@ -5232,6 +5474,12 @@
           }
         }
       }
+    },
+    "Fainting" : {
+
+    },
+    "Fainting needs medical care now. Call 911 if they don't wake quickly or have trouble breathing." : {
+
     },
     "Fair" : {
 
@@ -5252,7 +5500,19 @@
     "falling" : {
 
     },
+    "Family" : {
+
+    },
+    "Family health" : {
+
+    },
+    "Family health is locked" : {
+
+    },
     "Farm fields, livestock and septic systems can raise nitrate." : {
+
+    },
+    "Fatigue" : {
 
     },
     "Faucet mount" : {
@@ -5267,6 +5527,9 @@
           }
         }
       }
+    },
+    "Feet" : {
+
     },
     "Female" : {
       "localizations" : {
@@ -5326,6 +5589,9 @@
           }
         }
       }
+    },
+    "Filter installed" : {
+
     },
     "Filter life" : {
 
@@ -5498,6 +5764,9 @@
           }
         }
       }
+    },
+    "First name or nickname" : {
+
     },
     "First time testing this well" : {
 
@@ -5697,6 +5966,9 @@
     "Free, no test needed. Works offline." : {
 
     },
+    "Frequent thirst" : {
+
+    },
     "Fridge water" : {
 
     },
@@ -5731,6 +6003,9 @@
           }
         }
       }
+    },
+    "Front" : {
+
     },
     "Full report" : {
       "localizations" : {
@@ -5834,6 +6109,9 @@
       }
     },
     "Get bottles" : {
+
+    },
+    "Get care now" : {
 
     },
     "Get every stop right in a Report Quest." : {
@@ -5941,13 +6219,22 @@
     "HAA5" : {
 
     },
+    "Hair thinning or loss" : {
+
+    },
     "Haloacetic acids" : {
 
     },
     "Haloacetic acids (HAA5)" : {
 
     },
+    "Hands and nails" : {
+
+    },
     "Hard" : {
+
+    },
+    "Hard water" : {
 
     },
     "Hard water can make eczema feel worse." : {
@@ -5959,6 +6246,9 @@
           }
         }
       }
+    },
+    "Hard-water minerals can leave hair and nails dry. This link hasn't been checked against a source yet." : {
+
     },
     "Hardness" : {
 
@@ -5985,6 +6275,9 @@
     "Has a flood or hurricane reached your well?" : {
 
     },
+    "Has a logged symptom" : {
+
+    },
     "Has risk flags" : {
 
     },
@@ -6003,6 +6296,9 @@
       }
     },
     "Have the county collect it" : {
+
+    },
+    "Headaches" : {
 
     },
     "Health effects" : {
@@ -6142,6 +6438,9 @@
     "History" : {
 
     },
+    "Hives" : {
+
+    },
     "Home" : {
       "localizations" : {
         "es" : {
@@ -6169,6 +6468,9 @@
       }
     },
     "Home test kits and strips can show a problem, but can't clear lead, arsenic, PFAS, nitrate or uranium." : {
+
+    },
+    "Home water: what's known" : {
 
     },
     "Homes built before 1986 may have lead pipes or solder." : {
@@ -6246,6 +6548,9 @@
     "How acidic the water is. Utilities keep it slightly high so it doesn't corrode pipes." : {
 
     },
+    "How bad, how often" : {
+
+    },
     "How cloudy treated water is. Clear water means the filters are working." : {
 
     },
@@ -6266,6 +6571,9 @@
       }
     },
     "How long does it last?" : {
+
+    },
+    "How often" : {
 
     },
     "How often should you test for bacteria?" : {
@@ -6344,6 +6652,9 @@
           }
         }
       }
+    },
+    "I'm this child's parent or guardian" : {
+
     },
     "If water sat for hours, run cold water 30 seconds to 2 minutes, until it feels colder." : {
       "localizations" : {
@@ -6478,6 +6789,9 @@
           }
         }
       }
+    },
+    "Infant" : {
+
     },
     "Infants" : {
 
@@ -6628,6 +6942,12 @@
         }
       }
     },
+    "Itching" : {
+
+    },
+    "Joint pain" : {
+
+    },
     "Keep checking your results" : {
 
     },
@@ -6672,6 +6992,12 @@
         }
       }
     },
+    "Kitchen tap for drinking and cooking" : {
+
+    },
+    "Kitchen tap, or a shower filter for skin" : {
+
+    },
     "Know what's in your water, and what to do about it." : {
       "localizations" : {
         "es" : {
@@ -6704,6 +7030,9 @@
           }
         }
       }
+    },
+    "Lab result added" : {
+
     },
     "Lab results and scanned reports" : {
 
@@ -6985,6 +7314,9 @@
     "Lead is most harmful during pregnancy and for babies and young children." : {
 
     },
+    "Lead is often linked with headaches and tiredness, but these symptoms have many causes. This link hasn't been checked against a source yet." : {
+
+    },
     "Lead pipes and plumbing" : {
       "localizations" : {
         "es" : {
@@ -7118,6 +7450,18 @@
         }
       }
     },
+    "Legs" : {
+
+    },
+    "Less likely, based on your tests" : {
+
+    },
+    "Less likely: %@ tested below the limit" : {
+
+    },
+    "Let a jug of tap water sit uncovered for 24 hours; free chlorine mostly escapes." : {
+
+    },
     "Let's get your water tested" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7128,6 +7472,19 @@
           }
         }
       }
+    },
+    "Level: %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Level: %1$@%2$@"
+          }
+        }
+      }
+    },
+    "Level: not tested yet" : {
+
     },
     "Levels found in wells rarely cause short-term symptoms." : {
 
@@ -7255,6 +7612,9 @@
         }
       }
     },
+    "Lock with Face ID or passcode" : {
+
+    },
     "Locked" : {
       "localizations" : {
         "es" : {
@@ -7268,6 +7628,9 @@
     "Log" : {
 
     },
+    "Log a symptom here" : {
+
+    },
     "Log a test 12 months or more after your last one." : {
       "localizations" : {
         "es" : {
@@ -7278,7 +7641,13 @@
         }
       }
     },
+    "Logged" : {
+
+    },
     "Logged %@" : {
+
+    },
+    "Longer" : {
 
     },
     "Look for a loose cap, cracks or debris. Don't use electricity or the pump near standing water." : {
@@ -7311,6 +7680,9 @@
       }
     },
     "Look for reverse osmosis or carbon filters certified for PFAS reduction." : {
+
+    },
+    "Look for the standard and the contaminant on the product's NSF listing. AquaShield doesn't recommend brands and isn't paid by any." : {
 
     },
     "Look for these" : {
@@ -7446,6 +7818,9 @@
           }
         }
       }
+    },
+    "Make a doctor-visit summary (PDF)" : {
+
     },
     "Make a PDF to share with a doctor, landlord, contractor or utility." : {
 
@@ -7644,6 +8019,9 @@
     "Metallic or bitter taste" : {
 
     },
+    "Metallic taste in mouth" : {
+
+    },
     "Metals" : {
 
     },
@@ -7684,6 +8062,9 @@
     "mg/L as CaCO₃" : {
 
     },
+    "Mild" : {
+
+    },
     "Minerals" : {
 
     },
@@ -7697,6 +8078,9 @@
 
     },
     "Model" : {
+
+    },
+    "Moderate" : {
 
     },
     "Moderate, at lower levels" : {
@@ -7961,6 +8345,9 @@
     "Never" : {
 
     },
+    "Never boil water to remove lead or nitrate. Boiling doesn't remove lead, and it concentrates nitrate." : {
+
+    },
     "New baby or pregnancy" : {
 
     },
@@ -7975,6 +8362,9 @@
       }
     },
     "New event" : {
+
+    },
+    "New water test" : {
 
     },
     "Next" : {
@@ -8261,6 +8651,9 @@
     "No install" : {
 
     },
+    "No known water link for: %@. If it continues or worries you, see a doctor." : {
+
+    },
     "No lab results yet" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -8271,6 +8664,9 @@
           }
         }
       }
+    },
+    "No last names, birthdays or photos needed." : {
+
     },
     "No level of lead is known to be safe for children. Test your tap, and use a filter certified for lead if it's found." : {
       "localizations" : {
@@ -8389,6 +8785,12 @@
 
     },
     "No utility listed for this ZIP" : {
+
+    },
+    "No water pattern matched the logged symptoms." : {
+
+    },
+    "No water pattern matches what's logged." : {
 
     },
     "No wells in your census tract have been tested. This is the model's estimate from geology and nearby areas." : {
@@ -8661,6 +9063,9 @@
     "Not tested in 5+ years" : {
 
     },
+    "Not unlocked. Try again." : {
+
+    },
     "Not yet checked" : {
       "localizations" : {
         "es" : {
@@ -8692,7 +9097,13 @@
         }
       }
     },
+    "Note (optional)" : {
+
+    },
     "Notes" : {
+
+    },
+    "Notes (optional)" : {
 
     },
     "Notes for the organizer" : {
@@ -8721,6 +9132,9 @@
       }
     },
     "Nothing is shared until you tap Share. Shared: ZIP, month, well or city, and below / near / above for each result. You can delete any time." : {
+
+    },
+    "Nothing logged yet." : {
 
     },
     "Nothing to fix right now" : {
@@ -8832,6 +9246,12 @@
         }
       }
     },
+    "On a trip or at someone else's house for a few days." : {
+
+    },
+    "Once" : {
+
+    },
     "Once, and again if you install treatment. Also test the air in your home." : {
 
     },
@@ -8891,6 +9311,9 @@
       }
     },
     "Only a lab test can tell you what's in your water." : {
+
+    },
+    "Only a parent or guardian can add a child's profile." : {
 
     },
     "Only certified claims count" : {
@@ -9007,6 +9430,9 @@
     "Other tests" : {
 
     },
+    "Other water event" : {
+
+    },
     "Our best guess" : {
 
     },
@@ -9115,6 +9541,9 @@
     "Owes" : {
 
     },
+    "Oxidation and filtration (such as greensand), or a softener rated for it at low levels." : {
+
+    },
     "Oxidation/filtration (greensand)" : {
 
     },
@@ -9134,7 +9563,13 @@
     "Pad" : {
 
     },
+    "Page %lld · Made with AquaShield on the family's phone. Not a diagnosis." : {
+
+    },
     "Paid" : {
+
+    },
+    "Patches" : {
 
     },
     "Pay for a neighbor's $25 bacteria test. You'll only ever see a county total, never who was helped." : {
@@ -9413,6 +9848,9 @@
     "POOR" : {
 
     },
+    "Possible water patterns" : {
+
+    },
     "ppb" : {
       "localizations" : {
         "es" : {
@@ -9475,6 +9913,9 @@
 
     },
     "Primary" : {
+
+    },
+    "Privacy" : {
 
     },
     "Privacy & Sources" : {
@@ -9620,6 +10061,9 @@
         }
       }
     },
+    "Rash" : {
+
+    },
     "Rash or irritation" : {
       "localizations" : {
         "es" : {
@@ -9688,6 +10132,9 @@
 
     },
     "Red line: the limit" : {
+
+    },
+    "Redness" : {
 
     },
     "Reduces levels in standing water" : {
@@ -9804,6 +10251,9 @@
     "Replace %@" : {
 
     },
+    "Replace cartridges on the label's schedule; an old cartridge can stop removing lead." : {
+
+    },
     "Replace every %lld months" : {
       "localizations" : {
         "en" : {
@@ -9909,6 +10359,9 @@
         }
       }
     },
+    "Replace the UV lamp yearly and clean the sleeve." : {
+
+    },
     "Replacement cost per year (US dollars)" : {
 
     },
@@ -9982,6 +10435,9 @@
         }
       }
     },
+    "Retest after fixing corrosion." : {
+
+    },
     "Retest after the chlorine is flushed out" : {
 
     },
@@ -10013,6 +10469,9 @@
           }
         }
       }
+    },
+    "Retest treated water every year." : {
+
     },
     "Retest with your next metals panel." : {
 
@@ -10046,6 +10505,18 @@
 
     },
     "Reverse osmosis (NSF/ANSI 58)" : {
+
+    },
+    "Reverse osmosis (NSF/ANSI 58) or a filter certified to NSF/ANSI 53 for copper; check for corrosive water." : {
+
+    },
+    "Reverse osmosis (NSF/ANSI 58) or activated alumina, certified for fluoride." : {
+
+    },
+    "Reverse osmosis (NSF/ANSI 58) or adsorptive media (NSF/ANSI 53), certified for arsenic." : {
+
+    },
+    "Reverse osmosis (NSF/ANSI 58) or ion exchange, certified for nitrate." : {
 
     },
     "Reverse osmosis and anion exchange remove most uranium." : {
@@ -10112,6 +10583,9 @@
     "Run a Test Your Tap event" : {
 
     },
+    "Run cold water for 30 seconds before drinking when it has sat in the pipes." : {
+
+    },
     "Run cold water for a few minutes, then fill the lab's bottle." : {
 
     },
@@ -10130,6 +10604,12 @@
           }
         }
       }
+    },
+    "Run the tap until the water clears before using it." : {
+
+    },
+    "Same away from home" : {
+
     },
     "SAMPLE — Demo Lab" : {
 
@@ -10334,6 +10814,9 @@
     "scale on faucets, kettles and water heaters, and less soap lather" : {
 
     },
+    "Scalp and hair" : {
+
+    },
     "Scan" : {
 
     },
@@ -10502,6 +10985,9 @@
         }
       }
     },
+    "See a doctor today" : {
+
+    },
     "See EPA's record for this system" : {
 
     },
@@ -10539,6 +11025,9 @@
       }
     },
     "See risks for each person who drinks this water" : {
+
+    },
+    "See water patterns" : {
 
     },
     "See what to do now on your results." : {
@@ -10637,6 +11126,18 @@
         }
       }
     },
+    "Severe" : {
+
+    },
+    "Severe dehydration" : {
+
+    },
+    "Severe dehydration needs medical care now, especially for babies, young children and older adults." : {
+
+    },
+    "Severity" : {
+
+    },
     "Sex" : {
 
     },
@@ -10647,6 +11148,9 @@
 
     },
     "Share or print PDF" : {
+
+    },
+    "Share or print the summary" : {
 
     },
     "Share PDF" : {
@@ -10761,6 +11265,12 @@
     "Showing programs for %@ County." : {
 
     },
+    "Showing the back. Drag to turn, tap a part to log it." : {
+
+    },
+    "Showing the front. Drag to turn, tap a part to log it." : {
+
+    },
     "Shows alerts" : {
 
     },
@@ -10792,6 +11302,15 @@
     "Sign-up sheet" : {
 
     },
+    "Signs that need care now are always shown first." : {
+
+    },
+    "Since" : {
+
+    },
+    "since %@" : {
+
+    },
     "Skin" : {
       "localizations" : {
         "es" : {
@@ -10803,6 +11322,9 @@
       }
     },
     "Skin care" : {
+
+    },
+    "Skin changes like these should be checked by a clinician promptly, whatever the water shows." : {
 
     },
     "Skip" : {
@@ -10879,6 +11401,9 @@
     "Soft" : {
 
     },
+    "Softened water is high in sodium: not for people on low-sodium diets, and don't use it on plants or gardens." : {
+
+    },
     "Softeners remove hardness. Look for NSF/ANSI 44 certification." : {
       "localizations" : {
         "es" : {
@@ -10893,6 +11418,9 @@
 
     },
     "Some characters in the number looked like letters, so we corrected them." : {
+
+    },
+    "Some people report skin irritation from chloramine. This link hasn't been checked against a source yet." : {
 
     },
     "Some plumbing" : {
@@ -10932,6 +11460,19 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Algo salió mal"
+          }
+        }
+      }
+    },
+    "Something you feel" : {
+
+    },
+    "Source: %@%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source: %1$@%2$@"
           }
         }
       }
@@ -10990,6 +11531,9 @@
       }
     },
     "Start with your county health department. Many test wells for free or low cost." : {
+
+    },
+    "Started" : {
 
     },
     "Started %@" : {
@@ -11105,6 +11649,9 @@
         }
       }
     },
+    "Stomach upset" : {
+
+    },
     "Stop %lld of %lld" : {
       "localizations" : {
         "es" : {
@@ -11125,6 +11672,9 @@
         }
       }
     },
+    "Stored only on this phone, encrypted while it's locked, and left out of iCloud and computer backups. Never sent anywhere, never used for analytics or ads." : {
+
+    },
     "Storm" : {
 
     },
@@ -11137,6 +11687,9 @@
           }
         }
       }
+    },
+    "Storm or flood" : {
+
     },
     "Strange taste, smell or color" : {
 
@@ -11167,6 +11720,9 @@
     "Strips can't detect PFAS, VOCs (solvents and fuels), radon, uranium or other radioactivity. Only a lab can." : {
 
     },
+    "Sudden severe rash with fever" : {
+
+    },
     "Sulfate" : {
 
     },
@@ -11180,7 +11736,16 @@
         }
       }
     },
+    "Symptom" : {
+
+    },
+    "Symptom and water notes: %@" : {
+
+    },
     "Symptoms (optional)" : {
+
+    },
+    "Symptoms and water patterns" : {
 
     },
     "Take a photo of each page of your lab report, or pick photos you already have. %@ reads it on your phone and lets you check every number before saving." : {
@@ -11237,6 +11802,9 @@
       }
     },
     "Tap to see guidance or turn it off." : {
+
+    },
+    "Tap where it is" : {
 
     },
     "Taste, color or smell changed" : {
@@ -11321,6 +11889,9 @@
           }
         }
       }
+    },
+    "Test next" : {
+
     },
     "Test regardless" : {
       "localizations" : {
@@ -11619,6 +12190,9 @@
     "The pad didn't closely match any square. Retake the photo in daylight, without shadows, right after dipping." : {
 
     },
+    "The PDF is made on this phone. It only leaves if you share it." : {
+
+    },
     "The report doesn't say if nitrate is \"as N\" or \"as NO₃\". Choose the one your lab used." : {
       "localizations" : {
         "es" : {
@@ -11829,7 +12403,13 @@
     "This is your utility's system average, not a test of your tap. Lead from your own pipes and well water cannot be seen here." : {
 
     },
+    "This month" : {
+
+    },
     "THIS MONTH" : {
+
+    },
+    "This profile was removed." : {
 
     },
     "This reads high. Get a lab test" : {
@@ -11927,6 +12507,9 @@
         }
       }
     },
+    "Timeline" : {
+
+    },
     "Tip: lay the report flat in good light. Multi-page reports are fine." : {
 
     },
@@ -11953,6 +12536,9 @@
 
     },
     "Top 10%" : {
+
+    },
+    "Torso" : {
 
     },
     "Total" : {
@@ -12167,6 +12753,12 @@
     "Unchecked products are marked \"needs verification\"." : {
 
     },
+    "Under 1" : {
+
+    },
+    "Under expert review" : {
+
+    },
     "Under-sink carbon" : {
 
     },
@@ -12216,6 +12808,12 @@
       }
     },
     "Unit?" : {
+
+    },
+    "Unlock" : {
+
+    },
+    "Unlock your family's health notes" : {
 
     },
     "Unsafe" : {
@@ -12286,6 +12884,18 @@
         }
       }
     },
+    "Urgent signs" : {
+
+    },
+    "Urgent signs logged: %@" : {
+
+    },
+    "Use a different water source for infant formula if manganese is high." : {
+
+    },
+    "Use a first name or nickname. Only a parent or guardian adds a child." : {
+
+    },
     "Use a gentle, fragrance-free cleanser instead of harsh soap." : {
       "localizations" : {
         "es" : {
@@ -12306,6 +12916,12 @@
 
     },
     "Use another water source for drinking, especially for children, and retest." : {
+
+    },
+    "Use bottled water for drinking and cooking. Boiling doesn't remove arsenic." : {
+
+    },
+    "Use bottled water for drinking, and always for baby formula. Never boil to remove nitrate: boiling concentrates it." : {
 
     },
     "Use bottled water for drinking, cooking, brushing teeth and baby formula until your well is tested." : {
@@ -12333,6 +12949,9 @@
           }
         }
       }
+    },
+    "Use bottled water low in fluoride for young children's drinking water." : {
+
     },
     "Use bottled water or a certified reverse osmosis or anion exchange system for drinking water, then retest." : {
 
@@ -12429,6 +13048,9 @@
     "Used for county facts, the seasonal outlook and matching help programs. Stored only on this device." : {
 
     },
+    "Used to disinfect your water" : {
+
+    },
     "Uses Apple to turn an address into a spot on the map, so we can find your area's well risk." : {
       "localizations" : {
         "es" : {
@@ -12523,6 +13145,9 @@
         }
       }
     },
+    "UV purification plus a sediment filter before it, after the well is disinfected and the source of germs is fixed." : {
+
+    },
     "Value" : {
 
     },
@@ -12603,6 +13228,12 @@
     "Water Care" : {
 
     },
+    "Water event" : {
+
+    },
+    "Water events" : {
+
+    },
     "Water Health Score" : {
       "localizations" : {
         "es" : {
@@ -12622,6 +13253,9 @@
           }
         }
       }
+    },
+    "Water patterns" : {
+
     },
     "Water Record" : {
       "localizations" : {
@@ -12900,6 +13534,9 @@
         }
       }
     },
+    "Weekly" : {
+
+    },
     "Weight in kg (optional)" : {
 
     },
@@ -13039,6 +13676,9 @@
         }
       }
     },
+    "What happened" : {
+
+    },
     "What is a common sign of manganese?" : {
 
     },
@@ -13049,6 +13689,9 @@
 
     },
     "What is it certified to reduce?" : {
+
+    },
+    "What is it?" : {
 
     },
     "What is the recommended pH range?" : {
@@ -13130,6 +13773,9 @@
         }
       }
     },
+    "What you can do now" : {
+
+    },
     "What's due" : {
 
     },
@@ -13153,6 +13799,9 @@
 
     },
     "What's your home address?" : {
+
+    },
+    "When did it start?" : {
 
     },
     "When levels in your county usually rise or fall, and what to expect next." : {
@@ -13205,6 +13854,9 @@
           }
         }
       }
+    },
+    "Where" : {
+
     },
     "Where does lead in well water usually come from?" : {
 
@@ -13343,6 +13995,9 @@
     "White scale or poor soap lather can mean hard water." : {
 
     },
+    "Who" : {
+
+    },
     "Who is most affected by high fluoride?" : {
 
     },
@@ -13371,6 +14026,9 @@
 
     },
     "Whole house" : {
+
+    },
+    "Whole house, where water enters" : {
 
     },
     "Why are PFAS called \"forever chemicals\"?" : {
@@ -13475,6 +14133,9 @@
 
     },
     "Worth checking" : {
+
+    },
+    "Worth testing for %@" : {
 
     },
     "Wrong? If you pay a water bill, you're on city water. Search your utility below." : {
@@ -13657,6 +14318,9 @@
 
     },
     "You said flooding or a hurricane affected your well." : {
+
+    },
+    "You said it's better away from home, which fits something at home, such as water, but also soaps, pets or air." : {
 
     },
     "You said your household may qualify for income-based help." : {
@@ -13946,6 +14610,12 @@
     "Your filter doesn't count here: %@." : {
 
     },
+    "Your health journal couldn't be opened. Nothing was sent anywhere." : {
+
+    },
+    "Your health journal couldn't be saved on this phone." : {
+
+    },
     "Your home" : {
       "localizations" : {
         "es" : {
@@ -14066,6 +14736,9 @@
     "Your streak counts years in a row with at least one water test. Opening the app doesn't count. Testing does." : {
 
     },
+    "Your test" : {
+
+    },
     "Your test plan" : {
       "localizations" : {
         "es" : {
@@ -14075,6 +14748,9 @@
           }
         }
       }
+    },
+    "Your utility" : {
+
     },
     "Your utility can tell you if your street has a lead service line, the pipe from the main to your house. Inside, older solder and brass faucets can add lead. Run cold water for 30 seconds before drinking, use only cold water for cooking, and test your own tap." : {
       "localizations" : {
@@ -14108,6 +14784,9 @@
           }
         }
       }
+    },
+    "Your utility's report" : {
+
     },
     "Your utility's results" : {
 
