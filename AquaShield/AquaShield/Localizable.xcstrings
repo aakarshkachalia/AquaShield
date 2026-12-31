@@ -2075,6 +2075,9 @@
     "Add a water event" : {
 
     },
+    "Add a water test or look up your utility to get a plan." : {
+
+    },
     "Add at least %lld of your own %@ results to see them on this chart." : {
       "localizations" : {
         "en" : {
@@ -2638,6 +2641,9 @@
         }
       }
     },
+    "Ask your county Extension office about safe levels for your animals and their feed." : {
+
+    },
     "Ask your utility about a lead service line" : {
       "localizations" : {
         "es" : {
@@ -2955,6 +2961,9 @@
 
     },
     "Better when away from home?" : {
+
+    },
+    "Birds" : {
 
     },
     "Black or brown stains" : {
@@ -3721,6 +3730,9 @@
         }
       }
     },
+    "Chickens or other poultry" : {
+
+    },
     "Child" : {
 
     },
@@ -3759,6 +3771,9 @@
 
     },
     "Chlorine" : {
+
+    },
+    "Chlorine and chloramine in tap water are toxic to fish and amphibians. Use a water conditioner labelled for chlorine and chloramine every time you add tap water, including for a frog's or turtle's soaking water." : {
 
     },
     "Chlorine can dry out hair. This link hasn't been checked against a source yet." : {
@@ -4618,6 +4633,9 @@
         }
       }
     },
+    "Dogs or cats" : {
+
+    },
     "Don't boil for nitrate, lead, arsenic or PFAS. It can concentrate them." : {
       "localizations" : {
         "es" : {
@@ -4694,6 +4712,12 @@
           }
         }
       }
+    },
+    "Don't wash or water vegetables you eat raw with this water" : {
+
+    },
+    "Don't water plants with softened water" : {
+
     },
     "Donations go to %@, not to %@. The app collects no payment and no names." : {
       "localizations" : {
@@ -5509,6 +5533,12 @@
     "Family health is locked" : {
 
     },
+    "Family health: symptoms and water patterns" : {
+
+    },
+    "Farm" : {
+
+    },
     "Farm fields, livestock and septic systems can raise nitrate." : {
 
     },
@@ -5771,6 +5801,9 @@
     "First time testing this well" : {
 
     },
+    "Fish tank or pond" : {
+
+    },
     "Fix the numbers marked in red before saving." : {
 
     },
@@ -5828,6 +5861,9 @@
 
     },
     "Fluoride occurs naturally in some rock. Some NC wells have more than others." : {
+
+    },
+    "Flush pots with plenty of water now and then so minerals don't build up in the soil." : {
 
     },
     "Follow any boil-water notice from your water utility." : {
@@ -5930,6 +5966,9 @@
         }
       }
     },
+    "For your plants, pets and animals" : {
+
+    },
     "For your score" : {
 
     },
@@ -5970,6 +6009,9 @@
 
     },
     "Fridge water" : {
+
+    },
+    "Frogs, turtles or reptiles" : {
 
     },
     "From %@ liters a day." : {
@@ -6071,6 +6113,9 @@
     "Germs get in through cracked or missing well caps, poor seals, nearby septic systems or animal waste, and especially floodwater." : {
 
     },
+    "Germs in the water" : {
+
+    },
     "Germs make babies sick fastest." : {
 
     },
@@ -6107,6 +6152,9 @@
           }
         }
       }
+    },
+    "Germs were found. Use safe water to rinse produce, and water at the soil, not the leaves, until a retest is clear." : {
+
     },
     "Get bottles" : {
 
@@ -6164,6 +6212,9 @@
 
     },
     "Giardia" : {
+
+    },
+    "Give pets the same safe water you drink" : {
 
     },
     "Glasses of water a day" : {
@@ -6235,6 +6286,9 @@
 
     },
     "Hard water" : {
+
+    },
+    "Hard water can leave a white crust" : {
 
     },
     "Hard water can make eczema feel worse." : {
@@ -6325,6 +6379,9 @@
     "Health guideline" : {
 
     },
+    "Health notes stay locked in Family health and aren't shown here." : {
+
+    },
     "Health reference level: 10 ppb" : {
 
     },
@@ -6407,6 +6464,9 @@
 
     },
     "High manganese is a concern for infants." : {
+
+    },
+    "High nitrate can harm animals too" : {
 
     },
     "high-pH water can taste bitter and leave scale" : {
@@ -6532,7 +6592,13 @@
         }
       }
     },
+    "Household check" : {
+
+    },
     "Household members, symptoms and health answers" : {
+
+    },
+    "Houseplants" : {
 
     },
     "How accurate is it?" : {
@@ -6946,6 +7012,9 @@
 
     },
     "Joint pain" : {
+
+    },
+    "Keep animals and manure away from the wellhead, and clean waterers often." : {
 
     },
     "Keep checking your results" : {
@@ -7583,6 +7652,9 @@
 
     },
     "Liver" : {
+
+    },
+    "Livestock" : {
 
     },
     "Loading well data…" : {
@@ -8388,6 +8460,9 @@
         }
       }
     },
+    "Next step for the household" : {
+
+    },
     "Next step: %@" : {
 
     },
@@ -9131,6 +9206,9 @@
         }
       }
     },
+    "Nothing in your results needs treatment right now. Keep testing on schedule." : {
+
+    },
     "Nothing is shared until you tap Share. Shared: ZIP, month, well or city, and below / near / above for each result. You can delete any time." : {
 
     },
@@ -9259,6 +9337,9 @@
 
     },
     "Once, when the well is drilled" : {
+
+    },
+    "One plan for the whole household" : {
 
     },
     "One staff trip fee (%@) is split across everyone. Confirm with the county that one trip can cover the event." : {
@@ -9763,6 +9844,12 @@
       }
     },
     "Plan for %@" : {
+
+    },
+    "Plants and garden" : {
+
+    },
+    "Plants, pets, garden, one plan" : {
 
     },
     "Plastic (PEX or PVC)" : {
@@ -12568,6 +12655,9 @@
         }
       }
     },
+    "Treat tap water before it touches fish or amphibians" : {
+
+    },
     "treated with chloramine" : {
 
     },
@@ -12915,6 +13005,9 @@
     "Use a state-certified lab" : {
 
     },
+    "Use an outdoor spigot that bypasses the softener, or rainwater." : {
+
+    },
     "Use another water source for drinking, especially for children, and retest." : {
 
     },
@@ -13152,6 +13245,9 @@
 
     },
     "Value printed under this square" : {
+
+    },
+    "Vegetable garden" : {
 
     },
     "Verified %@ with %@ County" : {
@@ -14022,6 +14118,9 @@
     "Who to call" : {
 
     },
+    "Who uses your water?" : {
+
+    },
     "Who's most exposed" : {
 
     },
@@ -14801,6 +14900,9 @@
         }
       }
     },
+    "Your water is above the limit for %@. Until it's fixed, use the same bottled or treated water for pets' bowls." : {
+
+    },
     "Your water is hard. A water softener can help dry skin." : {
       "localizations" : {
         "es" : {
@@ -14826,6 +14928,9 @@
       }
     },
     "Your water source" : {
+
+    },
+    "Your water uses chloramine. It's toxic to fish and amphibians and doesn't go away by letting water sit. Use a water conditioner labelled for chloramine every time you add tap water." : {
 
     },
     "Your water utility is your first call" : {

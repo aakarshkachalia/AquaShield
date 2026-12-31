@@ -139,10 +139,7 @@ struct MemberHealthView: View {
     /// What this home's water shows, for the pattern screen.
     private var evidence: [WaterFactor: WaterEvidence] {
         _ = settings.scopedRevision
-        let snapshot = WaterSnapshot.make(results: results, systems: systems, settings: settings)
-        let disinfectant = settings.selectedUtilityPWSID.flatMap { UtilityQuality.entry(pwsid: $0) }?.system.ccr?.disinfectant
-        return WaterEvidence.gather(readings: snapshot.readings, isCity: settings.waterSource == .publicWater,
-                                    disinfectant: disinfectant)
+        return WaterEvidence.current(results: results, systems: systems, settings: settings).evidence
     }
 }
 
